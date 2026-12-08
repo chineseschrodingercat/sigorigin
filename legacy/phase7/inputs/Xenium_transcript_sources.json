@@ -1,0 +1,50 @@
+[
+  {
+    "region": "run2_crc_e_c",
+    "url": "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/208/S-BIAD2208/Files/xenium/crca_xenium_slide3/run2_crc_e_c/transcripts.parquet",
+    "bytes": 178583248,
+    "sha256": "25d0e36afd4851881998cf960ba09c3dc7e420bca431b11321f2c6150fdadafa"
+  },
+  {
+    "region": "run2_crc_f_c",
+    "url": "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/208/S-BIAD2208/Files/xenium/crca_xenium_slide3/run2_crc_f_c/transcripts.parquet",
+    "bytes": 492134103,
+    "sha256": "07091e81a642d177c79638760c56fcd138d6e0fad384f7836cb09771cd07d0fc"
+  },
+  {
+    "region": "run2_crc_g_c",
+    "url": "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/208/S-BIAD2208/Files/xenium/crca_xenium_slide4/run2_crc_g_c/transcripts.parquet",
+    "bytes": 18887277,
+    "sha256": "c36ea2ca952d34ddb5273907f005af63e8ddb0bc623c7331f074d88a10edfa01"
+  },
+  {
+    "region": "run2_crc_h_c",
+    "url": "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/208/S-BIAD2208/Files/xenium/crca_xenium_slide4/run2_crc_h_c/transcripts.parquet",
+    "bytes": 396414661,
+    "sha256": "d9ffd97b78fc9670fdd4337fdcd9593b1603b5036d3b30529652f8a7bb82e30e"
+  },
+  {
+    "region": "run2_crc_i_c",
+    "url": "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/208/S-BIAD2208/Files/xenium/crca_xenium_slide4/run2_crc_i_c/transcripts.parquet",
+    "bytes": 388749316,
+    "sha256": "01ad95132289fd984425cf6a96c52af3a1e761fde53174e626339ae4c7160a6b"
+  },
+  {
+    "region": "slide2_region1",
+    "url": "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/208/S-BIAD2208/Files/xenium/crca_xenium_slide2/slide2_region1/transcripts.parquet",
+    "bytes": 795628853,
+    "sha256": "5c37b56d94a4c11fb9f7d21263e2248a0a1eb6b576cea56909e8d02334858d4d"
+  },
+  {
+    "region": "slide5_region1",
+    "url": "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/208/S-BIAD2208/Files/xenium/crca_xenium_slide5/slide5_region1/transcripts.parquet",
+    "bytes": 1949320900,
+    "sha256": "27d00bfcd0725fa913e2ce113826cb50d88d23d6843d0ed3613754c65f4a8515"
+  },
+  {
+    "region": "slide6_region1",
+    "url": "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/208/S-BIAD2208/Files/xenium/crca_xenium_slide6/slide6_region1/transcripts.parquet",
+    "bytes": 3883909491,
+    "sha256": "61b5409adbd053fbb150332d4cf30f302c90042bde503d5ee4caa9e91edf38b9"
+  }
+]

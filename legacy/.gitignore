@@ -1,0 +1,15 @@
+# Keep locally acquired study inputs and regenerated outputs outside version control.
+*
+!*/
+!*.py
+!*.R
+!README.md
+!METHODS.md
+!requirements.txt
+!.gitignore
+!replay_input_hashes.json
+!phase6/inputs/reviewer_downloads.json
+!phase7/inputs/EcoTyper_sources.json
+!phase7/inputs/IMvigor_cds_provenance.json
+!phase7/inputs/Xenium_transcript_sources.json
+__pycache__/

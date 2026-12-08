@@ -1,0 +1,17 @@
+{
+  "study": "Luca et al., Cell 2021",
+  "doi": "10.1016/j.cell.2021.09.014",
+  "revision": "11408e71900e15829cf4f33e1331ce47c053472d",
+  "tables": [
+    {
+      "family": "Fibroblasts",
+      "url": "https://raw.githubusercontent.com/digitalcytometry/ecotyper/11408e71900e15829cf4f33e1331ce47c053472d/EcoTyper/Carcinoma/Carcinoma_Fractions/Cell_States/discovery/Fibroblasts/12/gene_info.txt",
+      "sha256": "a644a15ca828742f59d083c06c32ac6083e11c9924508d52d0f27f4b53292e5a"
+    },
+    {
+      "family": "Monocytes.and.Macrophages",
+      "url": "https://raw.githubusercontent.com/digitalcytometry/ecotyper/11408e71900e15829cf4f33e1331ce47c053472d/EcoTyper/Carcinoma/Carcinoma_Fractions/Cell_States/discovery/Monocytes.and.Macrophages/13/gene_info.txt",
+      "sha256": "2d114c507b71f86ecb7a4bb2f05e63502889355bc7e14985a4154dc17cb7f023"
+    }
+  ]
+}

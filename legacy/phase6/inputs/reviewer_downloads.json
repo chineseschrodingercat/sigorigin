@@ -1,0 +1,22 @@
+[
+  {
+    "file": "lanes/capture/data_mrna_seq_tpm.txt",
+    "url": "https://media.githubusercontent.com/media/cBioPortal/datahub/master/public/blca_iatlas_imvigor210_2017/data_mrna_seq_tpm.txt",
+    "sha256": "e13445ffecb9f77b97c3ee0c50b8a2c591e79b0daef55ebbd009bdde6905228c"
+  },
+  {
+    "file": "lanes/capture/JAVELIN_tables.xlsx",
+    "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41591-020-1044-8/MediaObjects/41591_2020_1044_MOESM3_ESM.xlsx",
+    "sha256": "673c5fd66813e3267b3a514074ac22d090a258b1094b45119d592405d5f663ed"
+  },
+  {
+    "file": "phase6/inputs/IMC_data_aggregated_crc_atlas.csv",
+    "url": "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/208/S-BIAD2208/Files/IMC/IMC_data_aggregated_crc_atlas.csv",
+    "sha256": "dddbb54fe82f99731ad96206361c02dc81ea2e5a9368fc5635e5d5ca905c1f34"
+  },
+  {
+    "file": "phase6/inputs/Benci_mmc1.pdf",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0092867419307846-mmc1.pdf",
+    "sha256": "6e4b08e0a148381851bf743a83d022ad373218f524ca0625b1675c9eb7829335"
+  }
+]

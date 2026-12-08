@@ -1,0 +1,20 @@
+library(Matrix)
+rargs <- commandArgs(trailingOnly=FALSE)
+script <- normalizePath(sub("^--file=","",grep("^--file=",rargs,value=TRUE)))
+root <- Sys.getenv("NEUTIFN_ATTRIBUTION_DATA", unset=file.path(dirname(dirname(dirname(script))),"data","tumor_attribution"))
+x <- readRDS(file.path(root,"melanoma.rds"))
+cat("Object fields:",names(attributes(x)),"\n")
+d <- attr(x,"meta.data");print(dim(d));print(names(d))
+a <- attr(x,"assays");print(names(a));print(names(attributes(a[[1]])))
+mat <- attr(a[["RNA"]],"counts");print(dim(mat))
+stopifnot(inherits(mat,"dgCMatrix"),identical(colnames(mat),rownames(d)),all(mat@x>=0),all(mat@x==trunc(mat@x)))
+panel <- strsplit("IFIT1 MX1 HERC5 IFI6 ISG15 IFIT3 RSAD2 GBP1 IFIT2 XAF1 PARP9 UBE2L6 IRF7 PARP14 APOL6"," ")[[1]]
+markers <- strsplit("FCGR3B CSF3R CEACAM8 CXCR2 PTPRC PMEL MLANA SOX10 MITF EPCAM KRT8 KRT18 KRT19 FCER1G CTSS LST1 TYROBP CD3D CD3E NKG7 KLRD1 CD79A CD79B MS4A1 MZB1 PECAM1 VWF CLDN5 EMCN COL1A1 COL1A2 DCN LUM"," ")[[1]]
+print(setdiff(c(panel,markers),rownames(mat)));stopifnot(all(panel %in% rownames(mat)))
+for(n in colnames(d)) if(length(unique(d[[n]]))<60) print(list(n=n,values=head(sort(table(d[[n]]),decreasing=TRUE),42)))
+cols<-intersect(c(panel,markers),rownames(mat))
+stopifnot(!anyDuplicated(rownames(d)),!anyDuplicated(colnames(d)))
+tab<-cbind(d,as.matrix(t(mat[cols,,drop=FALSE])))
+conn<-gzfile(file.path(root,"melanoma_counts_metadata.tsv.gz"),"wt");write.table(tab,conn,sep="\t",quote=FALSE,row.names=TRUE,col.names=NA)
+
+close(conn)

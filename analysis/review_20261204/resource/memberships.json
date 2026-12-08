@@ -1,0 +1,108 @@
+{
+  "Neutrophil abundance": {
+    "genes": [
+      "CA4",
+      "CEACAM3",
+      "CXCR1",
+      "CXCR2",
+      "CYP4F3",
+      "FCGR3B",
+      "HAL",
+      "KCNJ15",
+      "MEGF9",
+      "SLC25A37",
+      "STEAP4",
+      "TECPR2",
+      "TLE3",
+      "TNFRSF10C",
+      "VNN3"
+    ],
+    "source": "https://doi.org/10.1186/s13059-016-1070-5"
+  },
+  "IFN-gamma-6": {
+    "genes": [
+      "IDO1",
+      "CXCL10",
+      "CXCL9",
+      "HLA-DRA",
+      "STAT1",
+      "IFNG"
+    ],
+    "source": "https://doi.org/10.1172/JCI91190"
+  },
+  "ISG.RS": {
+    "genes": [
+      "IFI27",
+      "IRF7",
+      "USP18",
+      "BST2",
+      "CXCL10",
+      "DDX60",
+      "HERC6",
+      "HLA-B",
+      "HLA-G",
+      "IFI35",
+      "IFI44",
+      "IFI44L",
+      "IFIT1",
+      "IFIT3",
+      "ISG15",
+      "LGALS3BP",
+      "LY6E",
+      "MX1",
+      "MX2",
+      "OAS3",
+      "OASL",
+      "PLSCR1",
+      "STAT1",
+      "TRIM14",
+      "HSD17B1",
+      "OAS1",
+      "CA2",
+      "CCNA1",
+      "CXCL1",
+      "GALC",
+      "IFI6",
+      "IFITM1",
+      "LAMP3",
+      "MCL1",
+      "ROBO1",
+      "SLC6A15",
+      "THBS1",
+      "TIMP3"
+    ],
+    "source": "https://doi.org/10.1016/j.cell.2019.07.019"
+  },
+  "IMmotion150 Angio": {
+    "genes": [
+      "VEGFA",
+      "KDR",
+      "ESM1",
+      "PECAM1",
+      "ANGPTL4",
+      "CD34"
+    ],
+    "source": "https://doi.org/10.1038/s41591-018-0053-3"
+  },
+  "IMmotion150 Teff": {
+    "genes": [
+      "CD8A",
+      "EOMES",
+      "PRF1",
+      "IFNG",
+      "CD274"
+    ],
+    "source": "https://doi.org/10.1038/s41591-018-0053-3"
+  },
+  "IMmotion150 Myeloid": {
+    "genes": [
+      "IL6",
+      "CXCL1",
+      "CXCL2",
+      "CXCL3",
+      "CXCL8",
+      "PTGS2"
+    ],
+    "source": "https://doi.org/10.1038/s41591-018-0053-3"
+  }
+}

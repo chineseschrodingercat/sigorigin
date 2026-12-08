@@ -1,0 +1,12 @@
+{
+  "neutrophil_column": "auto",
+  "threads": 4,
+  "group_subsamples": 30,
+  "group_mean_file": "unfiltered",
+  "simulated_NR": 230,
+  "simulated_R": 68,
+  "simulation_seed": 20261124,
+  "quantile_normalization": false,
+  "fraction_scope": "cohort",
+  "gsva_log2p1": true
+}

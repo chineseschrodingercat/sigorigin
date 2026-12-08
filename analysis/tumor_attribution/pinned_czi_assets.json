@@ -1,0 +1,44 @@
+[
+  {
+    "dataset_id": "5af90777-6760-4003-9dba-8f945fec6fdf",
+    "dataset_version_id": "8784de63-bec2-49ae-b147-8f16108cecce",
+    "collection_id": "f7cecffa-00b4-4560-a29a-8ad626b8ee08",
+    "title": "Single-cell transcriptomic datasets of Renal cell carcinoma patients",
+    "assets": [
+      {
+        "filesize": 1624330103,
+        "filetype": "H5AD",
+        "url": "https://datasets.cellxgene.cziscience.com/8784de63-bec2-49ae-b147-8f16108cecce.h5ad"
+      }
+    ],
+    "citation": "Publication: https://doi.org/10.1016/j.ccell.2022.11.001 Dataset Version: https://datasets.cellxgene.cziscience.com/8784de63-bec2-49ae-b147-8f16108cecce.h5ad curated and distributed by CZ CELLxGENE Discover in Collection: https://cellxgene.cziscience.com/collections/f7cecffa-00b4-4560-a29a-8ad626b8ee08"
+  },
+  {
+    "dataset_id": "232f6a5a-a04c-4758-a6e8-88ab2e3a6e69",
+    "dataset_version_id": "46e0287b-9a33-4e83-99f3-8c044131bfdc",
+    "collection_id": "edb893ee-4066-4128-9aec-5eb2b03f8287",
+    "title": "The single-cell lung cancer atlas (LuCA) -- core atlas",
+    "assets": [
+      {
+        "filesize": 12897440967,
+        "filetype": "H5AD",
+        "url": "https://datasets.cellxgene.cziscience.com/46e0287b-9a33-4e83-99f3-8c044131bfdc.h5ad"
+      }
+    ],
+    "citation": "Publication: https://doi.org/10.1016/j.ccell.2022.10.008 Dataset Version: https://datasets.cellxgene.cziscience.com/46e0287b-9a33-4e83-99f3-8c044131bfdc.h5ad curated and distributed by CZ CELLxGENE Discover in Collection: https://cellxgene.cziscience.com/collections/edb893ee-4066-4128-9aec-5eb2b03f8287"
+  },
+  {
+    "dataset_id": "1e6a6ef9-7ec9-4c90-bbfb-2ad3c3165fd1",
+    "dataset_version_id": "5b319723-5f04-40b9-b044-1683e8a913e5",
+    "collection_id": "edb893ee-4066-4128-9aec-5eb2b03f8287",
+    "title": "The single-cell lung cancer atlas (LuCA) -- extended atlas",
+    "assets": [
+      {
+        "filesize": 17616543376,
+        "filetype": "H5AD",
+        "url": "https://datasets.cellxgene.cziscience.com/5b319723-5f04-40b9-b044-1683e8a913e5.h5ad"
+      }
+    ],
+    "citation": "Publication: https://doi.org/10.1016/j.ccell.2022.10.008 Dataset Version: https://datasets.cellxgene.cziscience.com/5b319723-5f04-40b9-b044-1683e8a913e5.h5ad curated and distributed by CZ CELLxGENE Discover in Collection: https://cellxgene.cziscience.com/collections/edb893ee-4066-4128-9aec-5eb2b03f8287"
+  }
+]

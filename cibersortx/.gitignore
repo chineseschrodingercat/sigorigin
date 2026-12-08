@@ -1,0 +1,7 @@
+incoming/*
+runs/
+__pycache__/
+*.credential.xml
+data/
+qa/*.json
+*.part
