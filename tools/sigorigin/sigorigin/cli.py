@@ -3,7 +3,7 @@ sigorigin.cli — Command-line interface for pre-deployment bulk tumor signature
 
 Commands:
   sigorigin audit       Audit cellular provenance (Axis 1) + state-preserving pruning + optional Axis 2 stats gate.
-  sigorigin bulk-audit  Zero-single-cell NNLS abundance estimation directly from a bulk matrix + Eq. (1) audit.
+  sigorigin bulk-audit  Zero-single-cell abundance estimation (median-ratio or NNLS) directly from a bulk matrix + Eq. (1) audit.
   sigorigin gate-sim    Standalone Axis 2 evaluation-unit & response-group simulation-bias gate (Eq. 2).
 """
 from __future__ import annotations
@@ -110,8 +110,8 @@ def _cmd_bulk_audit(args) -> int:
     atlas = ReferenceAtlas(args.ref_bundle)
     expr_df = _load_expr(args.bulk_expr)
     par = normalize_lineage(args.parent)
-    nnls_est = atlas.estimate_bulk_f_nnls(expr_df, log_input=args.log_input)
-    f_hat = max(min(float(nnls_est["median_f_hat"].get(par, 0.0)), 0.9999), 1e-6)
+    est_res = atlas.estimate_bulk_f(expr_df, estimator=args.estimator, log_input=args.log_input)
+    f_hat = max(min(float(est_res["median_f_hat"].get(par, 0.0)), 0.9999), 1e-6)
     res = atlas.audit_signature(
         genes=genes,
         parent_lineage=par,
@@ -120,14 +120,15 @@ def _cmd_bulk_audit(args) -> int:
         prune_R_min=args.prune_r_min,
         prune_k_min=args.prune_k_min,
     )
-    res["bulk_nnls_abundance"] = nnls_est
+    res["bulk_composition_estimate"] = est_res
+    res["bulk_nnls_abundance"] = est_res  # backward-compatible key
     stats_res = None
     if args.labels:
         stats_res = _run_stats(args.bulk_expr, args.labels, genes, args.id_col, args.label_col, not args.log_input)
 
     ov = res["target_override"]
-    print(f"=== SigOrigin Zero-scRNA Bulk Audit: {res['signature_name']} ===")
-    print(f"  Bulk cohort  : {nnls_est['n_samples']} samples ({nnls_est['n_markers_used']} NNLS markers)")
+    print(f"=== SigOrigin Zero-scRNA Bulk Audit ({est_res['estimator']}): {res['signature_name']} ===")
+    print(f"  Bulk cohort  : {est_res['n_samples']} samples ({est_res['n_markers_used']} markers)")
     print(f"  Estimated f  : {par} f_hat = {100*f_hat:.2f}% (Eq. 1 R50 = {ov['R50_required']:.1f}x)")
     print(f"  Bulk Verdict : {ov['traffic_light']}  (predicted mol share = {100*ov['mol_share_parent']:.1f}%, ref R = {ov['R_parent']:.2f}x)")
     _emit_outputs(res, stats_res, args)
@@ -179,9 +180,11 @@ def build_parser() -> argparse.ArgumentParser:
     a.add_argument("--out-genes-tsv", type=str, default=None, help="Write per-gene contaminant table as TSV.")
     a.set_defaults(func=_cmd_audit)
 
-    # 2. bulk-audit (zero-scRNA NNLS f_hat)
-    b = sub.add_parser("bulk-audit", help="Estimate target f_hat directly from a bulk matrix via NNLS (zero target scRNA) and audit Eq. (1).")
+    # 2. bulk-audit (zero-scRNA median-ratio or NNLS f_hat)
+    b = sub.add_parser("bulk-audit", help="Estimate target f_hat directly from a bulk matrix (zero target scRNA) and audit Eq. (1).")
     b.add_argument("--bulk-expr", type=str, required=True, help="Bulk expression matrix (genes x samples; linear TPM/CPM by default).")
+    b.add_argument("--estimator", type=str, choices=["median_ratio", "nnls"], default="median_ratio",
+                   help="Composition estimator: 'median_ratio' (default, robust on RSEM/cross-platform bulk) or 'nnls'.")
     b.add_argument("--log-input", action="store_true", help="Set if --bulk-expr is already log2(1+x) transformed.")
     b.add_argument("--genes", type=str, default=None, help="Comma-separated gene symbols.")
     b.add_argument("--genes-file", type=str, default=None, help="Path to text/CSV file containing gene symbols.")

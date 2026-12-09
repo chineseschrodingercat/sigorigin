@@ -138,6 +138,43 @@ class TestSigOrigin(unittest.TestCase):
             self.assertEqual(rc2, 0)
             self.assertTrue(oj2.exists())
 
+    def test_median_ratio_recovers_rare_and_major_lineages(self):
+        # Synthetic CRC bulk mixture with rare T_NK (2%), B (1%), Neutrophil (0.5%) + major epithelial (70%), stroma (21.5%), myeloid (5%)
+        ci = self.atlas.cancers.index("CRC")
+        true_f = np.zeros(7)
+        true_f[self.atlas.lineages.index("epithelial")] = 0.70
+        true_f[self.atlas.lineages.index("stroma")] = 0.215
+        true_f[self.atlas.lineages.index("myeloid")] = 0.05
+        true_f[self.atlas.lineages.index("T_NK")] = 0.02
+        true_f[self.atlas.lineages.index("B")] = 0.01
+        true_f[self.atlas.lineages.index("Neutrophil")] = 0.005
+        mix = true_f @ self.atlas.cancer_cpm[ci]
+        df = pd.DataFrame({f"S{k}": mix * (1.0 + 0.03 * k) for k in range(5)}, index=self.atlas.genes)
+        est = self.atlas.estimate_bulk_f(df, estimator="median_ratio", exclude_cancers=["CRC"])
+        self.assertEqual(est["estimator"], "median_ratio")
+        self.assertGreater(est["median_f_hat"]["epithelial"], 0.45)
+        self.assertGreater(est["median_f_hat"]["T_NK"], 0.005)
+        self.assertGreater(est["median_f_hat"]["B"], 0.002)
+
+    def test_cli_bulk_audit_nnls_and_median_ratio(self):
+        from sigorigin.cli import main as cli_main
+        with tempfile.TemporaryDirectory() as td:
+            td_p = Path(td)
+            ci = self.atlas.cancers.index("CRC")
+            true_f = np.array([0.01, 0.08, 0.65, 0.10, 0.04, 0.12, 0.0])
+            mix = true_f @ self.atlas.cancer_cpm[ci]
+            df = pd.DataFrame({f"P{k}": mix for k in range(4)}, index=self.atlas.genes)
+            expr_p = td_p / "bulk.tsv"
+            df.iloc[:4000].to_csv(expr_p, sep="\t")
+            for est in ("median_ratio", "nnls"):
+                oj = td_p / f"out_{est}.json"
+                rc = cli_main([
+                    "bulk-audit", "--bulk-expr", str(expr_p), "--estimator", est,
+                    "--genes", "CD3D,CD3E,CD3G,CD2,CD5,ITK", "--parent", "T_NK", "--out-json", str(oj),
+                ])
+                self.assertEqual(rc, 0)
+                self.assertTrue(oj.exists())
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

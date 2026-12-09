@@ -70,6 +70,14 @@ def update_supplementary_data_1():
             "LOCO traffic-light & pruning",
             "LOCO traffic-light (1,260 out-of-cancer predictions across 9 held-out solid cancers with exact scRNA and zero-scRNA bulk-NNLS f_hat), LOCO pruning summary (140 signatures), Pruning state-pres. (14 state-preserving rescues vs 6 lineage-abundance collapses vs 4 pure rare anchors), Cross-pat GSVA bridge (8 scRNA cancers, n=134 tumors) and Pruning 4-modal val report independent out-of-cancer validation of the pre-deployment standard packaged in sigorigin (Figs. 1 and 6, Supplementary Tables 14-15).",
         ),
+        (
+            "Pan-TCGA dual non-RNA validation",
+            "TCGA 141-sig DualDNA (141 signatures across 22 epithelial carcinomas n=7,179 [12 unseen n=3,109] vs DNA ABSOLUTE purity and 450K DNA-methylation leukocyte fraction), TCGA 30-cancer Calib (NNLS vs Median-Ratio zero-scRNA composition calibration across 8,620 primary solid tumors including 8 non-epithelial negative controls) and TCGA Pruning Audit (34 altered non-epithelial cores across 7,179 carcinomas; Fig. 2d-e, Supplementary Fig. 16, Supplementary Table 17).",
+        ),
+        (
+            "Deconvolution rescue ceiling",
+            "Deconv Ceiling CRC+NSCLC (264 strictly held-out LOCO pairs comparing Direct bulk, BayesPost, SubHiRes and OracleSub across GREEN/AMBER/RED) and Deconv Ceiling BRCA24 (114 non-epithelial signatures on 24 real physical bulk breast tumors; Fig. 6e-f, Supplementary Fig. 17, Supplementary Table 18).",
+        ),
     ]
     for k, v in additions:
         found_row = None
@@ -93,6 +101,11 @@ def update_supplementary_data_1():
         ("LOCO pruning summary",   pd.read_table(PAN_RES / "upgrade3_loco_pruning_summary.tsv")),
         ("Pruning state-pres.",    pd.read_table(PAN_RES / "upgrade4_pruning_state_preservation.tsv")),
         ("Pruning 4-modal val",    pd.read_table(PAN_RES / "upgrade3_pruning_multimodal_validation.tsv")),
+        ("TCGA 141-sig DualDNA",   pd.read_table(PAN_RES / "tcga_141sigs_dual_dna_audit.tsv")),
+        ("TCGA 30-cancer Calib",   pd.read_table(PAN_RES / "tcga_30cancers_composition_calibration.tsv")),
+        ("TCGA Pruning Audit",     pd.read_table(PAN_RES / "tcga_pruning_deep_diagnostics.tsv")),
+        ("Deconv Ceiling CRC+NSCLC", pd.read_table(PAN_RES / "granulocyte_tumors_deconv_ceiling.tsv")),
+        ("Deconv Ceiling BRCA24",  pd.read_table(PAN_RES / "brca24_physical_bulk_deconv_ceiling.tsv")),
     ]
     # Remove redundant old LOCO traffic-light sheet now superseded by LOCO bulk f_hat (which is a strict superset!)
     if "LOCO traffic-light" in wb.sheetnames:
@@ -130,6 +143,11 @@ def sync_public_release_and_code_zip():
         "upgrade4_crosspatient_gsva_bridge.tsv",
         "upgrade4_pruning_state_preservation.tsv",
         "upgrade4_loco_with_bulk_fhat.tsv",
+        "tcga_141sigs_dual_dna_audit.tsv",
+        "tcga_30cancers_composition_calibration.tsv",
+        "tcga_pruning_deep_diagnostics.tsv",
+        "granulocyte_tumors_deconv_ceiling.tsv",
+        "brca24_physical_bulk_deconv_ceiling.tsv",
     ]
     for fn in keep_refs:
         shutil.copy2(PAN_RES / fn, ref_dir / fn)

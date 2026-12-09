@@ -206,8 +206,109 @@ class ReferenceAtlas:
             for i in range(len(six_lins))
         }
         return {
+            "estimator": "nnls",
             "n_samples": int(B_norm.shape[1]),
             "n_markers_used": int(len(m_ix)),
+            "median_f_hat": med_f,
+            "iqr_f_hat": iqr_f,
+        }
+
+    def estimate_bulk_f(
+        self,
+        expr_df: pd.DataFrame,
+        estimator: str = "median_ratio",
+        log_input: bool = False,
+        top_k_per_lineage: int = 25,
+        exclude_cancers: list[str] | None = None,
+    ) -> dict:
+        """
+        Estimate target-cohort 6-lineage mRNA-mass composition directly from bulk RNA-seq
+        without target single-cell data.
+
+        Parameters
+        ----------
+        estimator : {"median_ratio", "nnls"}
+            "median_ratio" (default) computes the per-lineage median of B_cpm[g] / R_cpm[l, g]
+            across the top expressed lineage-specific markers (R >= 5x, CPM >= 50) and normalizes
+            across compartments. This avoids NNLS boundary zero-collapse on length-weighted bulk
+            quantifications (e.g., TCGA RSEM) while remaining calibrated on linear counts/TPM.
+            "nnls" delegates to row-scaled linear NNLS (`estimate_bulk_f_nnls`).
+        """
+        est = estimator.strip().lower()
+        if est == "nnls":
+            return self.estimate_bulk_f_nnls(
+                expr_df,
+                log_input=log_input,
+                top_k_per_lineage=max(top_k_per_lineage, 40),
+                exclude_cancers=exclude_cancers,
+            )
+        if est != "median_ratio":
+            raise ValueError(f"Unknown estimator '{estimator}'. Choose 'median_ratio' or 'nnls'.")
+
+        excl = {c.strip().lower() for c in (exclude_cancers or [])}
+        use_ci = [i for i, c in enumerate(self.cancers) if c.lower() not in excl]
+        if not use_ci:
+            raise ValueError("exclude_cancers excluded all bundled reference cancers.")
+        six_lins = ["Neutrophil", "myeloid", "epithelial", "T_NK", "B", "stroma"]
+        lin_idx = [self.lineages.index(l) for l in six_lins]
+
+        ref_cpm = np.zeros((len(six_lins), len(self.genes)), dtype=np.float64)
+        ref_R = np.zeros((len(six_lins), len(self.genes)), dtype=np.float64)
+        for li, (lname, l_orig) in enumerate(zip(six_lins, lin_idx)):
+            ci_sub = [i for i in use_ci if (lname != "Neutrophil" or self.cancers[i] in self.gran_cancers)]
+            if not ci_sub:
+                ci_sub = use_ci
+            ref_cpm[li] = np.nanmedian(self.cancer_cpm[ci_sub, l_orig, :], axis=0)
+            ref_R[li] = np.nanmedian(self.cancer_R[ci_sub, l_orig, :], axis=0)
+
+        bulk_genes = pd.Index(expr_df.index.astype(str))
+        common_genes = self.genes.intersection(bulk_genes)
+        if len(common_genes) < 50:
+            raise ValueError(f"Only {len(common_genes)} shared genes with reference atlas (need >= 50).")
+        ref_ix = self.genes.get_indexer(common_genes)
+        R_sub = np.nan_to_num(ref_cpm[:, ref_ix], nan=0.0)
+        RR_sub = np.nan_to_num(ref_R[:, ref_ix], nan=0.0)
+
+        tot_ref = np.maximum(R_sub.sum(axis=1, keepdims=True), 1e-9)
+        R_cpm = 1e6 * R_sub / tot_ref
+
+        B_all = expr_df.loc[common_genes].to_numpy(dtype=np.float64)
+        B_all = np.nan_to_num(B_all, nan=0.0)
+        if log_input:
+            B_all = np.maximum(np.power(2.0, B_all) - 1.0, 0.0)
+        else:
+            B_all = np.maximum(B_all, 0.0)
+        col_sums = np.maximum(B_all.sum(axis=0, keepdims=True), 1e-9)
+        B_cpm = 1e6 * B_all / col_sums
+
+        n_samp = B_cpm.shape[1]
+        raw_mass = np.zeros((n_samp, len(six_lins)), dtype=np.float64)
+        n_markers_used = 0
+        for li in range(len(six_lins)):
+            cand = np.where((RR_sub[li] >= 5.0) & (R_sub[li] >= 50.0))[0]
+            if len(cand) < 5:
+                cand = np.where((RR_sub[li] >= 3.0) & (R_sub[li] >= 10.0))[0]
+            if len(cand) < 3:
+                oth = np.delete(R_sub, li, axis=0).mean(axis=0) + 1.0
+                fc = (R_sub[li] + 1.0) / oth
+                top_i = np.argsort(fc)[::-1][:top_k_per_lineage]
+            else:
+                score = np.log1p(R_sub[li, cand]) * np.log1p(RR_sub[li, cand])
+                top_i = cand[np.argsort(-score)[:top_k_per_lineage]]
+            n_markers_used += len(top_i)
+            ratios = B_cpm[top_i, :] / np.maximum(R_cpm[li, top_i][:, None], 1e-9)
+            raw_mass[:, li] = np.median(ratios, axis=0)
+
+        fracs = raw_mass / np.maximum(raw_mass.sum(axis=1, keepdims=True), 1e-9)
+        med_f = {six_lins[i]: round(float(np.median(fracs[:, i])), 5) for i in range(len(six_lins))}
+        iqr_f = {
+            six_lins[i]: [round(float(np.quantile(fracs[:, i], 0.25)), 5), round(float(np.quantile(fracs[:, i], 0.75)), 5)]
+            for i in range(len(six_lins))
+        }
+        return {
+            "estimator": "median_ratio",
+            "n_samples": int(n_samp),
+            "n_markers_used": int(n_markers_used),
             "median_f_hat": med_f,
             "iqr_f_hat": iqr_f,
         }

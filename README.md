@@ -2,8 +2,8 @@
 
 This repository accompanies *Cellular provenance and simulation bias govern the translation of bulk tumor microenvironment signatures*. It provides:
 
-1. **`sigorigin` (installable Python toolkit & 6.8 MB pan-cancer reference bundle)** — pre-deployment cellular-provenance auditing (exact seven-lineage Shapley decomposition, equation (1) leave-one-cancer-out traffic-light rules, zero-single-cell bulk-NNLS abundance estimation `bulk-audit`, DepMap 889-line epithelial screening, automatic fidelity-guided pruning with within-parent state-preservation warnings) and equation (2) cohort evaluation-unit / simulation-bias auditing (`gate-sim`), generating self-contained HTML pre-deployment audit cards in <1 s.
-2. **Pan-literature 141-signature × 9-cancer multi-modal audit (`analysis/pan_literature_20261209/`)** — 141 primary-source open-access signatures from 26 studies audited across 145 primary solid tumors spanning nine cancer types (+ 16 paired blood = 161 specimens; 72 granulocyte-inclusive tumors), cross-patient variance attribution (n = 134 tumors), DepMap 24Q4 (889 epithelial-organ lines), intact CRC GeoMx WTA (10 patients), 24 matched physical bulk–scRNA breast tumors (GSE176078), 32-signature IMvigor210 two-sided group simulation, 1,260 strictly out-of-cancer LOCO tests (exact scRNA & zero-scRNA bulk-NNLS) and 68-signature state-preserving pruning audit.
+1. **`sigorigin` (installable Python toolkit & 6.8 MB pan-cancer reference bundle)** — pre-deployment cellular-provenance auditing (exact seven-lineage Shapley decomposition, equation (1) leave-one-cancer-out traffic-light rules, zero-single-cell bulk composition estimation `bulk-audit` supporting `--estimator median_ratio` [default, calibrated across 8,620 TCGA solid tumors] and `--estimator nnls`, DepMap 889-line epithelial screening, automatic fidelity-guided pruning with within-parent state-preservation warnings) and equation (2) cohort evaluation-unit / simulation-bias auditing (`gate-sim`), generating self-contained HTML pre-deployment audit cards in <1 s.
+2. **Pan-literature 141-signature × 9-cancer + Pan-TCGA 8,620-tumor multi-modal audit (`analysis/pan_literature_20261209/`)** — 141 primary-source open-access signatures from 26 studies audited across 145 primary solid tumors spanning nine cancer types (+ 16 paired blood = 161 specimens; 72 granulocyte-inclusive tumors), cross-patient variance attribution (n = 134 tumors), DepMap 24Q4 (889 epithelial-organ lines), intact CRC GeoMx WTA (10 patients), 24 matched physical bulk–scRNA breast tumors (GSE176078), 8,620 TCGA PanCanAtlas primary solid tumors across 30 cancers evaluated against two non-RNA assays (whole-exome DNA ABSOLUTE purity and 450K DNA-methylation leukocyte fraction, including 12 completely unseen epithelial carcinomas, n = 3,109, and 8 non-epithelial negative controls), 32-signature IMvigor210 two-sided group simulation, 1,260 strictly out-of-cancer LOCO tests, 68-signature state-preserving pruning audit and outcome-blind bulk deconvolution rescue ceiling benchmark (`BayesPost` / `SubHiRes`, 264 CRC/NSCLC LOCO pairs + BRCA24).
 3. **End-to-end NeutIFN-15 clinical/multi-modal & non-interferon EcoTyper Fibroblast S05 pipelines** — nine pretreatment immunotherapy cohorts (819 patients; 835 for OS), 270-design open response-group simulation, paired blood–tumor scRNA-seq, FACS, Xenium, CITE-seq, CODEX, Visium HD, GeoMx, organoids, *JAK1*/*JAK2* knockouts, DepMap/PDX and Fibroblast S05 vs S03 orthogonal validation.
 
 ## Quickstart: `sigorigin` pre-deployment audit (<1 s, zero raw data downloads)
@@ -17,15 +17,15 @@ sigorigin audit --name NeutIFN-15 --parent Neutrophil \
   --genes IFIT1,MX1,HERC5,IFI6,ISG15,IFIT3,RSAD2,GBP1,IFIT2,XAF1,PARP9,UBE2L6,IRF7,PARP14,APOL6 \
   --out-html neutifn15_audit_card.html
 
-# 2. Zero-scRNA bulk-NNLS mode: estimate target f_hat directly from your bulk matrix and audit Eq. (1)
-sigorigin bulk-audit --bulk-expr my_cohort_tpm.tsv --parent T_NK \
+# 2. Zero-scRNA bulk mode: estimate target f_hat directly from your bulk matrix (--estimator median_ratio [default] or nnls) and audit Eq. (1)
+sigorigin bulk-audit --bulk-expr my_cohort_tpm.tsv --estimator median_ratio --parent T_NK \
   --genes-file my_signature.txt --out-html bulk_audit_card.html
 
 # 3. Standalone Axis 2 evaluation-unit & Eq. (2) simulation-bias gate
 sigorigin gate-sim --expr my_cohort_tpm.tsv --labels my_outcomes.tsv \
   --genes-file my_signature.txt --log-transform --out-json gate_sim.json
 
-# Run automated unit tests (10 tests verifying Shapley additivity, Eq. (1) LOCO, bulk-NNLS, state-preservation & Eq. (2) gate)
+# Run automated unit tests (12 tests verifying Shapley additivity, Eq. (1) LOCO, median-ratio & NNLS bulk audit, state-preservation & Eq. (2) gate)
 python -m unittest discover -s tools/sigorigin/tests -v
 ```
 
@@ -33,8 +33,8 @@ python -m unittest discover -s tools/sigorigin/tests -v
 
 | Directory | Contents |
 |---|---|
-| [`tools/sigorigin/`](tools/sigorigin/README.md) | Installable Python toolkit with precomputed 6.8 MB 9-cancer (145 tumors) + 16 blood + DepMap 889-line reference bundle, CLI (`sigorigin audit`, `sigorigin bulk-audit`, `sigorigin gate-sim`), HTML audit-card renderer and 10 automated unit tests. |
-| [`analysis/pan_literature_20261209/`](analysis/pan_literature_20261209/) | Complete pan-literature compendium assembly (141 OA signatures, 26 studies, SHA-256 digests), 9-cancer scRNA harmonization (161 specimens), cross-patient variance bridge, DepMap/GeoMx/BRCA24 multi-modal audit, 32-signature IMvigor210 group simulation, 1,260-pair LOCO calibration (exact & bulk-NNLS), 68-signature state-preserving pruning + 4-modality validation (`10_step1_editorial_upgrades.py`), and rendering scripts for unified Figs. 1–6 (`make_final_6figures.py`, `render_routeB_all.py`). |
+| [`tools/sigorigin/`](tools/sigorigin/README.md) | Installable Python toolkit with precomputed 6.8 MB 9-cancer (145 tumors) + 16 blood + DepMap 889-line reference bundle, CLI (`sigorigin audit`, `sigorigin bulk-audit`, `sigorigin gate-sim`), HTML audit-card renderer and 12 automated unit tests. |
+| [`analysis/pan_literature_20261209/`](analysis/pan_literature_20261209/) | Complete pan-literature compendium assembly (141 OA signatures, 26 studies, SHA-256 digests), 9-cancer scRNA harmonization (161 specimens), cross-patient variance bridge, DepMap/GeoMx/BRCA24 multi-modal audit, Pan-TCGA 8,620-tumor dual non-RNA validation & 30-cancer composition calibration (`route2_01..04*.py`), outcome-blind bulk deconvolution ceiling benchmark (`route2_03_deconvolution_rescue_ceiling.py`), 32-signature IMvigor210 group simulation, 1,260-pair LOCO calibration, 68-signature state-preserving pruning audit, and rendering scripts for unified Figs. 1–6 & SFigs. 16–17 (`make_final_6figures.py`, `make_sfigs_16_17.py`, `render_routeB_all.py`). |
 | [`analysis/second_paradigm_20261207/`](analysis/second_paradigm_20261207/) | Non-interferon EcoTyper Fibroblast S05 vs Fibroblast S03 validation across 1,329 DepMap cancer cell lines, 52 breast PDXs, intact CRC GeoMx WTA and Visium HD 8 µm tissue, and nine clinical bulk cohorts (Fig. 5, Supplementary Fig. 12, Supplementary Table 12), plus clean-directory source-table verification (`verify_source_tables.py`). |
 | [`analysis/nc_upgrade_20261205/`](analysis/nc_upgrade_20261205/) | Nine-cohort clinical benchmark (n = 819; 835 OS), nine-cohort and three-method (GSVA, ssGSEA, mean z-score) open group simulation, GeoMx quantitative comparisons and initial 4-cancer × 28-signature phase diagram (Fig. 4, Supplementary Figs. 1, 5, 13–15). |
 | [`analysis/open_group_simulation/`](analysis/open_group_simulation/README.md) | Open implementation of the response-group imputation and simulation workflow over 270 fixed IMvigor210 label designs (Fig. 3, Supplementary Figs. 4, 15). |
@@ -44,7 +44,7 @@ python -m unittest discover -s tools/sigorigin/tests -v
 | [`analysis/deconvolution_audit/`](analysis/deconvolution_audit/) | Circulating epithelial label audit and blinded HiRes recovery controls. |
 | [`cibersortx/`](cibersortx/README.md) | Vendor-ready IMvigor210 inputs for all 270 fixed label designs (requires independent Stanford CIBERSORTx license). |
 | [`tools/neutifn_audit/`](tools/neutifn_audit/README.md) | Earlier standalone NeutIFN-15 replay CLI (superseded for general use by `tools/sigorigin/`). |
-| [`analysis/nc_format_20261204/`](analysis/nc_format_20261204/README.md) | Updated `Figure_panel_index.tsv` mapping Figs. 1–6, Supplementary Figs. 1–15 and Supplementary Tables 10–16 to source tables. |
+| [`analysis/nc_format_20261204/`](analysis/nc_format_20261204/README.md) | Updated `Figure_panel_index.tsv` mapping Figs. 1–6, Supplementary Figs. 1–17 and Supplementary Tables 10–18 to source tables. |
 | [`legacy/`](legacy/README.md) | Original paired blood–tumor cohort analyses, organoid/knockout scripts and clinical comparators. |
 
 ## Quick verification from unzipped archives
