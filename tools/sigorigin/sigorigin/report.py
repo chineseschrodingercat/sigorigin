@@ -142,10 +142,10 @@ def render_html_card(audit_res: dict, stats_res: dict | None = None) -> str:
         warn_li = "".join(f"<li>{html.escape(w)}</li>" for w in stats_res.get("warnings", []))
         stats_html = f"""
         <div class="card">
-          <h2>Axis 2 — Statistical Pre-Deployment Gate (Eq. 1 &amp; Gene Covariance)</h2>
+          <h2>Axis 2 — Statistical Pre-Deployment Gate (Eq. 2 &amp; Gene Covariance)</h2>
           <div class="kpi-grid">
             <div class="kpi"><div class="kpi-lbl">Patient-Level AUC (95% CI)</div><div class="kpi-val">{stats_res['patient_auc_zscore']:.3f} ({stats_res['patient_auc_ci95_lo']:.3f}–{stats_res['patient_auc_ci95_hi']:.3f})</div></div>
-            <div class="kpi"><div class="kpi-lbl">Welch z / Eq.(1) &Phi;(z)</div><div class="kpi-val">{stats_res['welch_z']:+.2f} / {stats_res['eq1_group_sim_phi_z']:.3f}</div></div>
+            <div class="kpi"><div class="kpi-lbl">Welch z / Eq.(2) &Phi;(z)</div><div class="kpi-val">{stats_res['welch_z']:+.2f} / {stats_res.get('eq2_group_sim_phi_z', stats_res['eq1_group_sim_phi_z']):.3f}</div></div>
             <div class="kpi"><div class="kpi-lbl">Mean Gene r / SD Shrink</div><div class="kpi-val">{stats_res['mean_pairwise_gene_r']:.3f} / {stats_res['indep_gene_sd_shrinkage_x']:.2f}&times;</div></div>
             <div class="kpi"><div class="kpi-lbl">Group-Sim Bias Risk</div><div class="kpi-val">{_badge('RED' if stats_res['group_sim_distortion_risk']=='HIGH' else ('AMBER' if stats_res['group_sim_distortion_risk']=='MODERATE' else 'GREEN'))}</div></div>
           </div>
@@ -203,7 +203,7 @@ def render_html_card(audit_res: dict, stats_res: dict | None = None) -> str:
   {stats_html}
 
   <div class="card">
-    <h2>Axis 1 — Pan-Cancer Provenance Table (Eq. 2 &amp; Exact 7-Lineage Shapley)</h2>
+    <h2>Axis 1 — Pan-Cancer Provenance Table (Eq. 1 &amp; Exact 7-Lineage Shapley)</h2>
     <table>
       <thead>
         <tr>

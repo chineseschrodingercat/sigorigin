@@ -9,5 +9,5 @@ authors:
   - family-names: Peng
     given-names: Zhicheng
     affiliation: "Department of Chemistry and Biochemistry, Texas Tech University"
-repository-code: "https://github.com/chineseschrodingercat/neutifn15-tumor-sources"
+repository-code: "https://github.com/chineseschrodingercat/sigorigin"
 license: MIT

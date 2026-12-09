@@ -110,6 +110,8 @@ def render_doc(stem: str, src_name: str, n_fig: int, mode: str):
             widths = [1.05, 0.72, 0.92, 0.85, 0.78, 1.28, 1.32]
         if n == 7 and first_cell == "Signature":
             widths = [1.38, 0.72, 0.82, 1.02, 0.95, 0.93, 1.10]
+        if n == 6 and first_cell == "Capability":
+            widths = [1.18, 1.38, 1.05, 1.05, 1.13, 1.13]
         widths = [w * text_w / sum(widths) for w in widths]
         table.autofit = False
         table.alignment = WD_TABLE_ALIGNMENT.CENTER
@@ -130,7 +132,7 @@ def render_doc(stem: str, src_name: str, n_fig: int, mode: str):
                     cell._tc.get_or_add_tcPr().append(shade)
                 cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
                 for p in cell.paragraphs:
-                    is_t11 = (mode == "si" and n == 6 and first_cell == "Signature")
+                    is_t11 = (mode == "si" and n == 6 and first_cell in ("Signature", "Capability"))
                     is_t7 = (mode == "si" and n == 9)
                     is_compact7 = (mode == "si" and n == 7 and first_cell in ("Held-out cancer", "Signature"))
                     p.paragraph_format.keep_with_next = i == 0
@@ -216,7 +218,7 @@ def export_pdfs_via_word(docx_paths):
 
 if __name__ == "__main__":
     outs = [
-        render_doc(MAIN, f"{MAIN}.md", 7, "main"),
+        render_doc(MAIN, f"{MAIN}.md", 6, "main"),
         render_doc("Supplementary Information", "Supplementary Information.md", 15, "si"),
         render_doc("Cover letter", "Cover letter.md", 0, "cover"),
     ]

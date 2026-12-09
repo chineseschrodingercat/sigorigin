@@ -1,6 +1,6 @@
 """
-sigorigin.audit — Axis 1 Cellular Provenance, Eq. (2) Traffic-Light Standard &
-Fidelity-Guided Signature Pruning Engine.
+sigorigin.audit — Axis 1 Cellular Provenance, Eq. (1) Traffic-Light Standard,
+Zero-scRNA Bulk-NNLS Abundance Estimation & State-Preserving Pruning Engine.
 
 Uses the compact pre-computed 9-cancer + blood + DepMap 24Q4 reference bundle
 (`sigorigin/data/sigorigin_pancancer_ref_bundle.npz`) to audit ANY user-supplied
@@ -11,6 +11,8 @@ from math import comb
 from pathlib import Path
 import numpy as np
 import pandas as pd
+from scipy.optimize import nnls
+from scipy.stats import spearmanr
 
 # Exact 7-lineage Shapley masks & weights (precomputed once at import)
 N_LIN = 7
@@ -68,7 +70,7 @@ def _shapley_7(mat: np.ndarray, indices: np.ndarray) -> np.ndarray:
 
 
 def traffic_light_from_share(mol_share: float) -> str:
-    """Parameter-free Equation (2) algebraic traffic-light verdict."""
+    """Equation (1) traffic-light verdict (heuristic defaults: 50% / 20%)."""
     if not np.isfinite(mol_share):
         return "UNKNOWN"
     if mol_share >= 0.50:
@@ -119,6 +121,96 @@ class ReferenceAtlas:
             else:
                 missing.append(g)
         return matched_names, np.array(matched_ix, dtype=int), missing
+
+    def estimate_bulk_f_nnls(
+        self,
+        expr_df: pd.DataFrame,
+        log_input: bool = False,
+        top_k_per_lineage: int = 40,
+        exclude_cancers: list[str] | None = None,
+    ) -> dict:
+        """
+        Zero-scRNA target abundance estimation via row-scaled nonnegative least squares (NNLS).
+
+        Builds a 6-lineage signature matrix (Neutrophil, myeloid, epithelial, T_NK, B, stroma;
+        top 40 markers per lineage with training R >= 5x and CPM >= 20) strictly from the
+        bundled pan-cancer single-cell reference and estimates median lineage RNA fractions
+        f_hat across a user's bulk expression matrix (genes x samples).
+        """
+        excl = {c.strip().lower() for c in (exclude_cancers or [])}
+        use_ci = [i for i, c in enumerate(self.cancers) if c.lower() not in excl]
+        if not use_ci:
+            raise ValueError("exclude_cancers excluded all bundled reference cancers.")
+        six_lins = ["Neutrophil", "myeloid", "epithelial", "T_NK", "B", "stroma"]
+        lin_idx = [self.lineages.index(l) for l in six_lins]
+
+        # Pan-cancer median CPM and R per lineage (granulocyte-inclusive cohorts for Neutrophil)
+        ref_cpm = np.zeros((len(six_lins), len(self.genes)), dtype=np.float64)
+        ref_R = np.zeros((len(six_lins), len(self.genes)), dtype=np.float64)
+        for li, (lname, l_orig) in enumerate(zip(six_lins, lin_idx)):
+            ci_sub = [i for i in use_ci if (lname != "Neutrophil" or self.cancers[i] in self.gran_cancers)]
+            if not ci_sub:
+                ci_sub = use_ci
+            ref_cpm[li] = np.nanmedian(self.cancer_cpm[ci_sub, l_orig, :], axis=0)
+            ref_R[li] = np.nanmedian(self.cancer_R[ci_sub, l_orig, :], axis=0)
+
+        bulk_genes = pd.Index(expr_df.index.astype(str))
+        common_genes = self.genes.intersection(bulk_genes)
+        if len(common_genes) < 50:
+            raise ValueError(f"Only {len(common_genes)} shared genes with reference atlas (need >= 50).")
+        ref_ix = self.genes.get_indexer(common_genes)
+        R_sub = np.nan_to_num(ref_cpm[:, ref_ix], nan=0.0)
+        RR_sub = np.nan_to_num(ref_R[:, ref_ix], nan=0.0)
+
+        # Select top fold-enriched lineage markers per compartment (R >= 5x, CPM >= 20; fallback if tiny gene subset)
+        marker_ix: set[int] = set()
+        for li in range(len(six_lins)):
+            cand = np.where((RR_sub[li] >= 5.0) & (R_sub[li] >= 20.0))[0]
+            if len(cand) < 5:
+                oth = np.delete(R_sub, li, axis=0).mean(axis=0) + 1.0
+                fc = (R_sub[li] + 1.0) / oth
+                top_i = np.argsort(fc)[::-1][:top_k_per_lineage]
+            else:
+                top_i = cand[np.argsort(-RR_sub[li, cand])[:top_k_per_lineage]]
+            marker_ix.update(top_i.tolist())
+        m_ix = np.array(sorted(marker_ix), dtype=int)
+
+        # Normalize both reference and bulk profiles to identical 1e6 CPM over common_genes, then row-scale markers
+        B_all = expr_df.loc[common_genes].to_numpy(dtype=np.float64)
+        B_all = np.nan_to_num(B_all, nan=0.0)
+        if log_input:
+            B_all = np.maximum(np.power(2.0, B_all) - 1.0, 0.0)
+        else:
+            B_all = np.maximum(B_all, 0.0)
+
+        tot_ref = np.maximum(R_sub.sum(axis=1, keepdims=True), 1e-9)
+        R_cpm = 1e6 * R_sub / tot_ref
+        A = R_cpm[:, m_ix].T  # (n_markers, 6)
+        row_scale = np.maximum(A.max(axis=1, keepdims=True), 1.0)
+        A_norm = A / row_scale
+
+        col_sums = np.maximum(B_all.sum(axis=0, keepdims=True), 1e-9)
+        B_cpm = 1e6 * B_all[m_ix, :] / col_sums
+        B_norm = B_cpm / row_scale
+
+        fracs = np.zeros((B_norm.shape[1], len(six_lins)), dtype=np.float64)
+        for j in range(B_norm.shape[1]):
+            w, _ = nnls(A_norm, B_norm[:, j])
+            ws = w.sum()
+            if ws > 0:
+                fracs[j] = w / ws
+
+        med_f = {six_lins[i]: round(float(np.median(fracs[:, i])), 5) for i in range(len(six_lins))}
+        iqr_f = {
+            six_lins[i]: [round(float(np.quantile(fracs[:, i], 0.25)), 5), round(float(np.quantile(fracs[:, i], 0.75)), 5)]
+            for i in range(len(six_lins))
+        }
+        return {
+            "n_samples": int(B_norm.shape[1]),
+            "n_markers_used": int(len(m_ix)),
+            "median_f_hat": med_f,
+            "iqr_f_hat": iqr_f,
+        }
 
     def _eval_tissue(
         self, cpm_7xg: np.ndarray, f_7: np.ndarray, gene_ix: np.ndarray, par_idx: int
@@ -302,6 +394,25 @@ class ReferenceAtlas:
                 p_status = "IMPROVED_WITHIN_AMBER"
             else:
                 p_status = "UNRESCUABLE_STILL_RED"
+            # Within-parent state-preservation audit across reference cancers (pruned vs dropped genes)
+            rho_drop = float("nan")
+            state_collapse_warn = False
+            if len(dropped_genes) >= 2:
+                _, drop_ix, _ = self.resolve_genes(dropped_genes)
+                p_kept_vec = np.array([
+                    float(np.nanmean(np.log2(1.0 + np.maximum(self.cancer_cpm[ci, pi, kept_ix], 0.0))))
+                    for ci in use_ci
+                ])
+                p_drop_vec = np.array([
+                    float(np.nanmean(np.log2(1.0 + np.maximum(self.cancer_cpm[ci, pi, drop_ix], 0.0))))
+                    for ci in use_ci
+                ])
+                if len(use_ci) >= 4 and np.std(p_kept_vec) > 0 and np.std(p_drop_vec) > 0:
+                    r_val = float(spearmanr(p_kept_vec, p_drop_vec).statistic)
+                    if np.isfinite(r_val):
+                        rho_drop = round(r_val, 3)
+                        state_collapse_warn = bool(rho_drop < 0.30)
+
             pruning = {
                 "status": p_status,
                 "R_min_threshold": prune_R_min,
@@ -315,13 +426,15 @@ class ReferenceAtlas:
                 "pruned_med_R": round(pr_med_R, 3),
                 "pruned_depmap_mean_log2": round(pr_dep_log2, 3) if np.isfinite(pr_dep_log2) else float("nan"),
                 "pruned_traffic_light": pr_tl,
+                "within_parent_rho_drop": rho_drop,
+                "state_collapse_warning": state_collapse_warn,
                 "per_cancer_pruned": pruned_cancers,
             }
             if p_status == "UNRESCUABLE_STILL_RED":
                 pruning["recommendation"] = (
                     f"Although {len(kept_genes)}/{len(matched_names)} genes pass R >= {prune_R_min:.1f}x "
                     f"(raising R from {med_R:.1f}x to {pr_med_R:.1f}x), low {par} abundance in solid tumors keeps "
-                    f"pruned molecular share at {100*pr_med_mol:.1f}% (<20%, STILL RED under Eq. 2). "
+                    f"pruned molecular share at {100*pr_med_mol:.1f}% (<20%, STILL RED under Eq. 1). "
                     + (
                         "Use peripheral blood flow cytometry (blood verdict: GREEN), spatial profiling, or validated deconvolution."
                         if blood_ev["traffic_light"] == "GREEN"

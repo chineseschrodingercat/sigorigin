@@ -71,7 +71,7 @@ class TestSigOrigin(unittest.TestCase):
         st = audit_statistical_gate(df, y, [f"G{i}" for i in range(15)], n_boot=200)
         self.assertGreater(st["patient_auc_zscore"], 0.55)
         self.assertLess(st["patient_auc_zscore"], 0.70)
-        self.assertGreater(st["eq1_group_sim_phi_z"], 0.95)
+        self.assertGreater(st["eq2_group_sim_phi_z"], 0.95)
         self.assertEqual(st["group_sim_distortion_risk"], "HIGH")
         self.assertGreater(st["mean_pairwise_gene_r"], 0.60)
 
@@ -80,6 +80,63 @@ class TestSigOrigin(unittest.TestCase):
         html_out = render_html_card(res)
         self.assertIn("SigOrigin Pre-Deployment Audit: MiniT", html_out)
         self.assertIn("GREEN", html_out)
+
+    def test_zero_scrna_bulk_nnls_recovers_composition(self):
+        # Construct synthetic 5-sample bulk mixture (70% epithelial, 15% T_NK, 15% stroma) from CRC reference
+        ci = self.atlas.cancers.index("CRC")
+        true_f = np.zeros(7)
+        true_f[self.atlas.lineages.index("epithelial")] = 0.70
+        true_f[self.atlas.lineages.index("T_NK")] = 0.15
+        true_f[self.atlas.lineages.index("stroma")] = 0.15
+        mix = true_f @ self.atlas.cancer_cpm[ci]
+        df = pd.DataFrame({f"S{k}": mix * (1.0 + 0.02 * k) for k in range(5)}, index=self.atlas.genes)
+        est = self.atlas.estimate_bulk_f_nnls(df, exclude_cancers=["CRC"])
+        self.assertGreater(est["median_f_hat"]["epithelial"], 0.45)
+        self.assertGreater(est["median_f_hat"]["T_NK"], 0.05)
+
+    def test_pruning_reports_within_parent_rho_drop(self):
+        mixed_caf = [
+            "COL1A1", "COL1A2", "COL3A1", "DCN", "LUM", "FAP",
+            "EPCAM", "KRT8", "KRT18", "KRT19", "ACTB", "GAPDH", "HSP90AA1", "MKI67",
+        ]
+        res = self.atlas.audit_signature(mixed_caf, parent_lineage="stroma", signature_name="Mixed_CAF")
+        self.assertIn("within_parent_rho_drop", res["pruning"])
+        self.assertIn("state_collapse_warning", res["pruning"])
+
+    def test_cli_bulk_audit_and_gate_sim(self):
+        from sigorigin.cli import main as cli_main
+        with tempfile.TemporaryDirectory() as td:
+            td_p = Path(td)
+            # Minimal bulk matrix using first 400 genes + key markers
+            ci = self.atlas.cancers.index("CRC")
+            true_f = np.array([0.02, 0.10, 0.60, 0.12, 0.04, 0.12, 0.0])
+            mix = true_f @ self.atlas.cancer_cpm[ci]
+            df = pd.DataFrame({f"P{k}": mix for k in range(6)}, index=self.atlas.genes)
+            expr_p = td_p / "bulk.tsv"
+            df.iloc[:4000].to_csv(expr_p, sep="\t")
+            out_j = td_p / "bulk_out.json"
+            rc = cli_main([
+                "bulk-audit", "--bulk-expr", str(expr_p),
+                "--genes", "CD3D,CD3E,CD3G,CD2,CD5,ITK",
+                "--parent", "T_NK", "--out-json", str(out_j),
+            ])
+            self.assertEqual(rc, 0)
+            self.assertTrue(out_j.exists())
+
+            # Standalone gate-sim test
+            rng = np.random.default_rng(7)
+            mat = rng.normal(5.0, 1.0, (40, 20))
+            mat[:10, :10] += 0.8
+            g_df = pd.DataFrame(mat, index=[f"G{i}" for i in range(40)], columns=[f"S{j}" for j in range(20)])
+            l_df = pd.DataFrame({"sample": [f"S{j}" for j in range(20)], "y": [1]*10 + [0]*10})
+            e2, l2, oj2 = td_p / "g.tsv", td_p / "l.tsv", td_p / "gate.json"
+            g_df.to_csv(e2, sep="\t"); l_df.to_csv(l2, sep="\t", index=False)
+            rc2 = cli_main([
+                "gate-sim", "--expr", str(e2), "--labels", str(l2),
+                "--genes", ",".join(f"G{i}" for i in range(10)), "--out-json", str(oj2),
+            ])
+            self.assertEqual(rc2, 0)
+            self.assertTrue(oj2.exists())
 
 
 if __name__ == "__main__":

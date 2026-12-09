@@ -68,11 +68,18 @@ def update_supplementary_data_1():
         ),
         (
             "LOCO traffic-light & pruning",
-            "LOCO traffic-light (1,260 out-of-cancer predictions across 9 held-out solid cancers), LOCO pruning summary (140 signatures; 24 rescued, 12 still-RED, 32 no-core among 68 failing) and Pruning 4-modal val report zero-leakage validation of the pre-deployment standard packaged in sigorigin (Fig. 7, Supplementary Tables 14-15).",
+            "LOCO traffic-light (1,260 out-of-cancer predictions across 9 held-out solid cancers with exact scRNA and zero-scRNA bulk-NNLS f_hat), LOCO pruning summary (140 signatures), Pruning state-pres. (14 state-preserving rescues vs 6 lineage-abundance collapses vs 4 pure rare anchors), Cross-pat GSVA bridge (8 scRNA cancers, n=134 tumors) and Pruning 4-modal val report independent out-of-cancer validation of the pre-deployment standard packaged in sigorigin (Figs. 1 and 6, Supplementary Tables 14-15).",
         ),
     ]
     for k, v in additions:
-        if k not in existing_keys:
+        found_row = None
+        for r in range(1, ws_rm.max_row + 1):
+            if str(ws_rm.cell(r, 1).value or "").strip() == k:
+                found_row = r
+                break
+        if found_row is not None:
+            ws_rm.cell(found_row, 2).value = v
+        else:
             ws_rm.append([k, v])
 
     sheets = [
@@ -80,11 +87,16 @@ def update_supplementary_data_1():
         ("OA source SHA256",       pd.read_table(PAN_RES / "oa_sources_sha256.tsv")),
         ("141-sig 4-modal audit",  pd.read_table(PAN_RES / "master_141sigs_multimodal_audit.tsv")),
         ("9-cancer by cancer",     pd.read_table(PAN_RES / "pan_literature_by_cancer.tsv")),
+        ("Cross-pat GSVA bridge",  pd.read_table(PAN_RES / "upgrade4_crosspatient_gsva_bridge.tsv")),
         ("32-sig group sim",       pd.read_table(PAN_RES / "expanded_multisig_group_sim_32seeds.tsv")),
-        ("LOCO traffic-light",     pd.read_table(PAN_RES / "upgrade3_loco_traffic_light_9cancers.tsv")),
+        ("LOCO bulk f_hat",        pd.read_table(PAN_RES / "upgrade4_loco_with_bulk_fhat.tsv")),
         ("LOCO pruning summary",   pd.read_table(PAN_RES / "upgrade3_loco_pruning_summary.tsv")),
+        ("Pruning state-pres.",    pd.read_table(PAN_RES / "upgrade4_pruning_state_preservation.tsv")),
         ("Pruning 4-modal val",    pd.read_table(PAN_RES / "upgrade3_pruning_multimodal_validation.tsv")),
     ]
+    # Remove redundant old LOCO traffic-light sheet now superseded by LOCO bulk f_hat (which is a strict superset!)
+    if "LOCO traffic-light" in wb.sheetnames:
+        del wb["LOCO traffic-light"]
     for sname, df in sheets:
         write_df_sheet(wb, sname, df)
 
@@ -115,6 +127,9 @@ def sync_public_release_and_code_zip():
         "upgrade3_loco_pruning_summary.tsv",
         "upgrade3_pruning_multimodal_validation.tsv",
         "upgrade3_geomx_pruning_validation.tsv",
+        "upgrade4_crosspatient_gsva_bridge.tsv",
+        "upgrade4_pruning_state_preservation.tsv",
+        "upgrade4_loco_with_bulk_fhat.tsv",
     ]
     for fn in keep_refs:
         shutil.copy2(PAN_RES / fn, ref_dir / fn)
@@ -134,7 +149,7 @@ def sync_public_release_and_code_zip():
                 if fp.suffix in skip_suffixes:
                     continue
                 rel = fp.relative_to(PUB).as_posix()
-                zf.write(fp, f"neutifn15-tumor-sources/{rel}")
+                zf.write(fp, f"sigorigin/{rel}")
                 count += 1
     tmp_zip.replace(zip_path)
     print(f"[ZIP]  Rebuilt {zip_path.name} ({count} files, {zip_path.stat().st_size / 1e6:.2f} MB)")

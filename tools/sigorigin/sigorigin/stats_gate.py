@@ -1,14 +1,14 @@
 """
-sigorigin.stats_gate — Axis 2 Statistical Pre-Deployment Audit (Equation 1 & Gene Covariance).
+sigorigin.stats_gate — Axis 2 Statistical Pre-Deployment Audit (Equation 2 & Gene Covariance).
 
 Evaluates a candidate gene signature on an individual-patient bulk expression matrix with
 binary clinical outcome labels, computing:
-  1. Outcome-blind patient-level ROC AUC with exact Hanley-McNeil / DeLong / bootstrap 95% CI
+  1. Outcome-blind patient-level ROC AUC with stratified bootstrap 95% CI
   2. Welch t-statistic (z) between responder and nonresponder patient scores
-  3. Equation (1) theoretical group-simulation ROC AUC ceiling: Phi(z)
+  3. Equation (2) theoretical group-simulation ROC AUC ceiling: Phi(z)
   4. Mean pairwise target gene correlation (r_bar) and the covariance variance-shrinkage
      factor sqrt(1 + (m - 1) * r_bar) caused by independent gene sampling
-  5. Clear PASS / WARN / FAIL statistical diagnostic flags against group-simulation bias.
+  5. Clear LOW / MODERATE / HIGH statistical diagnostic flags against group-simulation bias.
 """
 from __future__ import annotations
 import numpy as np
@@ -144,7 +144,7 @@ def audit_statistical_gate(
     flags = []
     if sim_risk in ("HIGH", "MODERATE"):
         flags.append(
-            f"Group-summary simulation would distort AUC from {auc_z:.3f} to Eq.(1) Phi(z)={phi_z:.3f} "
+            f"Group-summary simulation would distort AUC from {auc_z:.3f} to Eq.(2) Phi(z)={phi_z:.3f} "
             f"(Welch z={welch_z:+.2f}, dispersion shrinkage {disp_shrink_ratio:.1f}x)."
         )
     if mean_r >= 0.25:
@@ -166,7 +166,8 @@ def audit_statistical_gate(
         "patient_auc_ci95_hi": round(ci_hi, 4),
         "patient_auc_percentile": round(auc_pct, 4),
         "welch_z": round(welch_z, 4),
-        "eq1_group_sim_phi_z": round(phi_z, 4),
+        "eq2_group_sim_phi_z": round(phi_z, 4),
+        "eq1_group_sim_phi_z": round(phi_z, 4),  # backwards-compatible alias
         "sim_inflation_gap": round(sim_inflation_gap, 4),
         "dispersion_shrinkage_x": round(disp_shrink_ratio, 2),
         "mean_pairwise_gene_r": round(mean_r, 4),
