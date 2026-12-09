@@ -1,0 +1,86 @@
+"""Automated unit & integration tests for the sigorigin pre-deployment toolkit."""
+import unittest
+import tempfile
+from pathlib import Path
+import numpy as np
+import pandas as pd
+
+from sigorigin import ReferenceAtlas, audit_statistical_gate, render_html_card
+
+
+class TestSigOrigin(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.atlas = ReferenceAtlas()
+
+    def test_faithful_tcell_anchor_is_green(self):
+        bagaev_t = ["CD3D", "CD3E", "CD3G", "CD2", "CD28", "CD5", "CD6", "ICOS", "ITK", "TRAT1"]
+        res = self.atlas.audit_signature(bagaev_t, parent_lineage="T_NK", signature_name="Bagaev_T_cells")
+        self.assertEqual(res["overall_traffic_light"], "GREEN")
+        self.assertGreater(res["med_mol_share_parent"], 0.80)
+        self.assertEqual(res["pruning"]["status"], "ALREADY_FAITHFUL")
+        self.assertFalse(res["depmap_epithelial_leakage_flag"])
+
+    def test_neutifn15_is_red_unrescuable_in_tumor_but_green_in_blood(self):
+        neutifn15 = [
+            "IFIT1", "MX1", "HERC5", "IFI6", "ISG15", "IFIT3", "RSAD2", "GBP1",
+            "IFIT2", "XAF1", "PARP9", "UBE2L6", "IRF7", "PARP14", "APOL6",
+        ]
+        res = self.atlas.audit_signature(neutifn15, parent_lineage="Neutrophil", signature_name="NeutIFN-15")
+        self.assertEqual(res["overall_traffic_light"], "RED")
+        self.assertEqual(res["blood_paired"]["traffic_light"], "GREEN")
+        self.assertEqual(res["pruning"]["status"], "UNRESCUABLE_STILL_RED")
+        self.assertTrue(res["depmap_epithelial_leakage_flag"])
+
+    def test_ecotyper_fibroblast_s05_is_red_no_core(self):
+        # Canonical epithelial-enriched subset of Fibroblast S05 markers
+        s05_sub = ["ERBB3", "OVOL2", "CAMSAP3", "TMC4", "TSPAN15", "KRT19", "EPCAM", "CLDN7", "SPINT1", "RAB25"]
+        res = self.atlas.audit_signature(s05_sub, parent_lineage="stroma", signature_name="FibS05_check")
+        self.assertEqual(res["overall_traffic_light"], "RED")
+        self.assertEqual(res["pruning"]["status"], "UNRESCUABLE_NO_CORE")
+
+    def test_impure_mixed_signature_is_rescued_by_pruning(self):
+        # Mix 6 faithful CAF markers with 8 epithelial/housekeeping contaminants
+        mixed_caf = [
+            "COL1A1", "COL1A2", "COL3A1", "DCN", "LUM", "FAP",
+            "EPCAM", "KRT8", "KRT18", "KRT19", "ACTB", "GAPDH", "HSP90AA1", "MKI67",
+        ]
+        res = self.atlas.audit_signature(mixed_caf, parent_lineage="stroma", signature_name="Mixed_CAF")
+        self.assertIn(res["pruning"]["status"], ("RESCUED_TO_GREEN", "IMPROVED_TO_AMBER", "ALREADY_FAITHFUL"))
+        self.assertGreater(res["pruning"]["pruned_med_mol_share"], res["med_mol_share_parent"])
+        self.assertLess(res["pruning"]["pruned_depmap_mean_log2"], res["depmap_epi_mean_log2"])
+
+    def test_custom_target_f_context_switch(self):
+        tls_b = ["CD79A", "CD79B", "MS4A1", "BANK1", "CD19", "FCRL5", "MZB1", "JCHAIN", "BLK"]
+        res_hi = self.atlas.audit_signature(tls_b, parent_lineage="B", target_f=0.05)
+        res_lo = self.atlas.audit_signature(tls_b, parent_lineage="B", target_f=0.001)
+        self.assertEqual(res_hi["target_override"]["traffic_light"], "GREEN")
+        self.assertEqual(res_lo["target_override"]["traffic_light"], "RED")
+
+    def test_axis2_statistical_gate_detects_eq1_inflation(self):
+        rng = np.random.default_rng(123)
+        n1, n0, m_tot = 80, 220, 200
+        # 15 correlated target genes with modest patient separation (Cohen's d ~ 0.35 -> AUC ~ 0.60, Welch z ~ 2.7 -> Phi(z) ~ 0.996!)
+        shared = rng.normal(0, 1.0, n1 + n0)
+        y = np.array([1] * n1 + [0] * n0)
+        shared[:n1] += 0.38
+        mat = rng.normal(0, 1.0, (m_tot, n1 + n0))
+        for i in range(15):
+            mat[i] = 0.85 * shared + np.sqrt(1 - 0.85**2) * rng.normal(0, 1.0, n1 + n0)
+        df = pd.DataFrame(mat, index=[f"G{i}" for i in range(m_tot)], columns=[f"P{j}" for j in range(n1 + n0)])
+        st = audit_statistical_gate(df, y, [f"G{i}" for i in range(15)], n_boot=200)
+        self.assertGreater(st["patient_auc_zscore"], 0.55)
+        self.assertLess(st["patient_auc_zscore"], 0.70)
+        self.assertGreater(st["eq1_group_sim_phi_z"], 0.95)
+        self.assertEqual(st["group_sim_distortion_risk"], "HIGH")
+        self.assertGreater(st["mean_pairwise_gene_r"], 0.60)
+
+    def test_html_card_renders_cleanly(self):
+        res = self.atlas.audit_signature(["CD3D", "CD3E", "CD3G", "CD2", "CD5"], parent_lineage="T_NK", signature_name="MiniT")
+        html_out = render_html_card(res)
+        self.assertIn("SigOrigin Pre-Deployment Audit: MiniT", html_out)
+        self.assertIn("GREEN", html_out)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

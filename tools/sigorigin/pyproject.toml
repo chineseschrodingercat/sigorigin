@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sigorigin"
+version = "0.1.0"
+description = "Pre-deployment cellular provenance, fidelity-guided pruning, and simulation-bias audit for bulk tumor transcriptional signatures"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Minhao Liu"},
+    {name = "Zhicheng Peng"}
+]
+dependencies = [
+    "numpy>=1.22",
+    "pandas>=1.5",
+    "scipy>=1.9",
+]
+
+[project.scripts]
+sigorigin = "sigorigin.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["sigorigin*"]
+
+[tool.setuptools.package-data]
+sigorigin = ["data/*.npz"]

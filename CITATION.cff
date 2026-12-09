@@ -1,7 +1,7 @@
 cff-version: 1.2.0
-message: "Please cite this software and the original studies underlying the data you use."
-title: "Lineage fidelity and response-group simulation bias in bulk tumor immune signatures"
-date-released: 2026-12-07
+message: "Please cite this software (including the sigorigin toolkit) and the original studies underlying the data you use."
+title: "Cellular provenance and simulation bias govern the translation of bulk tumor microenvironment signatures"
+date-released: 2026-12-09
 authors:
   - family-names: Liu
     given-names: Minhao
