@@ -216,15 +216,16 @@ for _, row in pruned_36.iterrows():
     was_actually_pruned = bool((len(pruned_genes) < len(orig_genes)) and (row["pruned_pct_leads"] - row["orig_pct_leads"] > 0.01))
     # Honest 3-way taxonomy among the 24 mol>=20% cores:
     #  1) Already_pure_identity: >=85% genes kept & <=1 pp gain (e.g. Neutrophil abundance 15->15g, Danaher 7->7g)
-    #  2) State_preserving_rescue: genuinely pruned core stays coherent with dropped state genes INSIDE parent
-    #     (within_parent_rho_pruned_vs_dropped >= 0.30 AND partial_rho controlling for anchor >= 0.40)
+    #  2) State_preserving_screen_pass: genuinely pruned core stays coherent with dropped state genes INSIDE parent
+    #     (within_parent_rho_pruned_vs_dropped >= 0.30 AND partial_rho controlling for anchor >= 0.50;
+    #     note that canonical pathway-gene retention must still be verified manually per signature)
     #  3) Lineage_abundance_collapse: genuinely pruned core improves lineage purity (mol>=20%), but decouples
-    #     from dropped state genes inside parent (rho_pd < 0.30) or collapses onto pan-lineage anchor (imv_rho_pa >= 0.85 & rho_pd < 0.45)
+    #     from dropped state genes inside parent (rho_pd < 0.30) or fails anchor-adjusted partial correlation (< 0.50)
     if not is_rescued_mol20:
         sub_class = "Still_RED_rare_lineage"
     elif not was_actually_pruned:
         sub_class = "Already_pure_rare_anchor"
-    elif (np.isfinite(med_rho_pd) and med_rho_pd >= 0.30) and (np.isfinite(med_prho) and med_prho >= 0.45):
+    elif (np.isfinite(med_rho_pd) and med_rho_pd >= 0.30) and (np.isfinite(med_prho) and med_prho >= 0.50):
         sub_class = "State_preserving_rescue"
     else:
         sub_class = "Lineage_abundance_collapse"
@@ -294,6 +295,7 @@ for co, recs in samples_by_co.items():
         c_all = mat_s.sum(axis=0)
         whole_lc[pi] = log2_cpm(c_all, t_all)
         tot_cpm_mat[pi] = (c_all / max(t_all, 1.0)) * 1e6
+        # Whole-lineage ablation (removing parent reads from both numerator and denominator, renormalizing to CPM)
         for li in range(7):
             lin_lc[li, pi] = log2_cpm(mat_s[li], tot_umi[li]) if tot_umi[li] > 0 else 0.0
             abl_lc[li, pi] = log2_cpm(c_all - mat_s[li], t_all - tot_umi[li]) if (t_all - tot_umi[li]) > 0 else 0.0
@@ -497,12 +499,17 @@ auc_bulk  = roc_auc_score(y_t, loco_aug["share_hat_bulk_nnls"].values)
 auc_univ  = roc_auc_score(y_t, loco_aug["tr_bal_leads"].values)
 pr_bulk   = average_precision_score(y_t, loco_aug["share_hat_bulk_nnls"].values)
 
-# Also on REAL PHYSICAL BULK BRCA24!
+# Also on REAL PHYSICAL BULK BRCA24! Match labels strictly to the exact 24 patients present in physical bulk RNA-seq
 br_sub = loco_aug[loco_aug["held_out_cancer"] == "Breast"].copy()
+brca24_ids = set(br_df.columns.astype(str))
+pat_br24 = pat_df[(pat_df["tissue"] == "tumor") & (pat_df["cancer"] == "Breast") & (pat_df["patient"].astype(str).isin(brca24_ids))]
+br24_lbl = (pat_br24.groupby("signature")["parent_leads"].mean() >= 0.50).astype(int)
+br_sub["true_faithful_ge50_matched24"] = br_sub["signature"].map(br24_lbl)
 f_br_p = [float(br_phys_fhat[LINEAGES.index(p)]) if LINEAGES.index(p) < 6 else 0.0 for p in br_sub["named_parent"]]
 om_bp = np.where((np.array(f_br_p) > 0) & (br_sub["R_train_8cancers"].values > 0),
                  (np.array(f_br_p) * br_sub["R_train_8cancers"].values) / np.maximum(1.0 - np.array(f_br_p), 1e-6), 0.0)
-auc_br_phys = roc_auc_score(br_sub["true_faithful_ge50"].values, om_bp / (1.0 + om_bp))
+br_ok = br_sub["true_faithful_ge50_matched24"].notna().values
+auc_br_phys = roc_auc_score(br_sub.loc[br_ok, "true_faithful_ge50_matched24"].astype(int).values, (om_bp / (1.0 + om_bp))[br_ok])
 
 print(f"\n=== 1,260 LOCO-CV SUMMARY (3 TIERS) ===")
 print(f"  1. Exact scRNA f_c upper bound:          ROC-AUC = {auc_exact:.3f}")

@@ -15,7 +15,7 @@ BASE = ROOT / r"data\pan_literature_audit"
 DEMO = BASE / "sigorigin_demos"
 DEMO.mkdir(parents=True, exist_ok=True)
 
-sys.path.insert(0, str(BASE / "sigorigin_pkg"))
+sys.path.insert(0, str(CODE / "sigorigin"))
 from sigorigin import ReferenceAtlas, audit_statistical_gate, render_html_card
 
 os.environ["NEUTIFN_ROOT"] = str(ROOT)

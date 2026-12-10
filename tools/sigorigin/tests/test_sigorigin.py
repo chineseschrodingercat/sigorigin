@@ -175,6 +175,58 @@ class TestSigOrigin(unittest.TestCase):
                 self.assertEqual(rc, 0)
                 self.assertTrue(oj.exists())
 
+    def test_patient_level_state_screen_dual_pass_and_collapse_warnings(self):
+        # 1. Dual pass: Monocyte/macrophage S05-like panel (myeloid core + shared contaminants)
+        pass_genes = [
+            "CD163", "MRC1", "C1QA", "C1QB", "C1QC", "VSIG4", "MS4A4A", "MARCO",
+            "EPCAM", "KRT8", "KRT18", "MKI67",
+        ]
+        res_pass = self.atlas.audit_signature(pass_genes, parent_lineage="myeloid", signature_name="Myel_Pass")
+        pr_p = res_pass["pruning"]
+        self.assertEqual(pr_p["state_screen_method"], "patient_within_cancer_midrank")
+        self.assertIn("within_parent_rho_part", pr_p)
+        self.assertTrue(np.isfinite(pr_p["within_parent_rho_drop"]))
+        self.assertTrue(np.isfinite(pr_p["within_parent_rho_part"]))
+
+        # 2. Collapse warning: pure NK/T anchor mixed with unrelated epithelial/stromal genes -> low rho_drop
+        collapse_genes = [
+            "NKG7", "GNLY", "KLRD1", "KLRB1", "PRF1", "GZMA",
+            "COL1A1", "COL1A2", "DCN", "LUM", "EPCAM", "KRT8", "KRT19", "KRT18",
+        ]
+        res_col = self.atlas.audit_signature(collapse_genes, parent_lineage="T_NK", signature_name="TNK_Collapse")
+        self.assertTrue(res_col["pruning"]["state_collapse_warning"])
+        self.assertEqual(res_col["pruning"]["state_screen_status"], "WARN_COLLAPSE")
+
+    def test_state_screen_not_evaluable_when_few_dropped_or_no_core(self):
+        # All genes kept (<2 dropped) -> NOT_EVALUABLE
+        pure_t = ["CD3D", "CD3E", "CD3G", "CD2", "CD28", "CD5", "CD6", "ICOS"]
+        res_pure = self.atlas.audit_signature(pure_t, parent_lineage="T_NK", signature_name="PureT")
+        self.assertEqual(res_pure["pruning"]["state_screen_status"], "NOT_EVALUABLE")
+        self.assertFalse(res_pure["pruning"]["state_collapse_warning"])
+        # No core -> NOT_EVALUABLE
+        no_core = ["EPCAM", "KRT8", "KRT18", "KRT19", "ACTB", "GAPDH"]
+        res_nc = self.atlas.audit_signature(no_core, parent_lineage="stroma", signature_name="NoCore")
+        self.assertEqual(res_nc["pruning"]["status"], "UNRESCUABLE_NO_CORE")
+        self.assertEqual(res_nc["pruning"]["state_screen_status"], "NOT_EVALUABLE")
+
+    def test_shapley_additivity_exact_to_machine_precision(self):
+        from sigorigin.audit import _shapley_7
+        ci = self.atlas.cancers.index("CRC")
+        mat = self.atlas.cancer_cpm[ci] * self.atlas.cancer_med_f[ci][:, None]
+        _, ix, _ = self.atlas.resolve_genes(["CD3D", "CD3E", "CD3G", "CD2", "CD5", "NKG7"])
+        sh = _shapley_7(mat, ix)
+        self.assertAlmostEqual(float(np.sum(sh)), 1.0, places=12)
+
+    def test_html_card_renders_state_screen_banner(self):
+        collapse_genes = [
+            "NKG7", "GNLY", "KLRD1", "KLRB1", "PRF1", "GZMA",
+            "COL1A1", "COL1A2", "DCN", "LUM", "EPCAM", "KRT8", "KRT19", "KRT18",
+        ]
+        res = self.atlas.audit_signature(collapse_genes, parent_lineage="T_NK", signature_name="WarnCard")
+        html_out = render_html_card(res)
+        self.assertIn("WARN_COLLAPSE", html_out)
+        self.assertIn("drop", html_out)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

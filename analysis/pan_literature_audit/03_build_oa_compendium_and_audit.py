@@ -612,9 +612,10 @@ def main():
     t_named = tum[tum["signature"] != "IFN-gamma-6"].copy()
     valid = t_named[np.isfinite(t_named["parent_rel_density"]) & (t_named["parent_rna_fraction"] > 0)].copy()
     rho = float(spearmanr(valid["parent_mol_share"], valid["parent_score_share"]).statistic)
-    above = valid[valid["parent_mol_share"] >= 0.5]
-    below = valid[valid["parent_mol_share"] < 0.5]
-    nonpar_gt50 = valid[(valid["mol_leader"] != valid["named_parent"]) & (valid["mol_leader_share"] >= 0.5)]
+    above = valid[valid["parent_mol_share"] > 0.5]
+    below = valid[valid["parent_mol_share"] <= 0.5]
+    exact_ties_05 = int((valid["parent_mol_share"] == 0.5).sum())
+    nonpar_gt50 = valid[(valid["mol_leader"] != valid["named_parent"]) & (valid["mol_leader_share"] > 0.5)]
     nonpar_agree = (nonpar_gt50["leading_lineage"] == nonpar_gt50["mol_leader"]).sum()
 
     print("\n" + "=" * 85)

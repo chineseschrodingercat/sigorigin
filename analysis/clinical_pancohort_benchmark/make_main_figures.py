@@ -464,7 +464,7 @@ def make_fig4():
             c.scatter(np.full(len(vals), xx), vals, s=10, c=col, edgecolors="white", linewidths=0.3)
             c.plot([xx - 0.075, xx + 0.075], [vals.median()] * 2, color="black", lw=1.4)
     c.set(xlim=(-0.42, 1.42), xticks=[0, 1], xticklabels=["CRC", "NSCLC"], ylabel="Score increase (pp)", title="Neutrophil NeutIFN-15 ×2")
-    c.set_ylim(bottom=-0.2)
+    c.set_ylim(-0.2, 6.8)
     c.legend(handles=[Line2D([], [], marker="o", ls="", mfc=TEAL, mec="black", mew=0.35, ms=4, label="Blood"),
                       Line2D([], [], marker="o", ls="", mfc=RUST, mec="black", mew=0.35, ms=4, label="Tumor")], loc="upper right", fontsize=5.8)
 

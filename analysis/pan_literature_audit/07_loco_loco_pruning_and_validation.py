@@ -305,9 +305,10 @@ sig_prune_rows = []
 for sig, g in pf_df.groupby("signature", sort=False):
     par = g["named_parent"].iloc[0]
     g_eval = g[g["held_out_cancer"].isin(GRAN_CANCERS)] if par == "Neutrophil" else g
-    # Consensus rescuability: rescuable in >=7/9 folds (or >=3/4 gran folds for Neutrophil)
-    rescuable_folds = int(g["rescuable"].sum())
-    is_rescuable = rescuable_folds >= 7
+    # Consensus rescuability: rescuable in >=3/4 gran folds for Neutrophil, >=7/9 folds for all other lineages
+    rescuable_folds = int(g_eval["rescuable"].sum())
+    req_folds = 3 if par == "Neutrophil" else 7
+    is_rescuable = rescuable_folds >= req_folds
     # Original overall failure status (on g_eval)
     orig_lead_w = np.average(g_eval["orig_pct_leads"].dropna(), weights=g_eval.loc[g_eval["orig_pct_leads"].notna(), "n_tumors_eval"])
     orig_mol_m  = float(g_eval["orig_med_mol"].median())
@@ -316,14 +317,16 @@ for sig, g in pf_df.groupby("signature", sort=False):
 
     g_res = g_eval[g_eval["rescuable"] == 1]
     if is_rescuable and len(g_res) > 0 and g_res["pruned_pct_leads"].notna().any():
+        orig_lead_paired = np.average(g_res["orig_pct_leads"].dropna(), weights=g_res.loc[g_res["orig_pct_leads"].notna(), "n_tumors_eval"])
         pr_lead_w = np.average(g_res["pruned_pct_leads"].dropna(), weights=g_res.loc[g_res["pruned_pct_leads"].notna(), "n_tumors_eval"])
         pr_mol_m  = float(g_res["pruned_med_mol"].median())
         pr_shap_m = float(g_res["pruned_med_shap"].median())
         pr_R_m    = float(g_res["pruned_med_R"].median())
     else:
+        orig_lead_paired = orig_lead_w
         pr_lead_w = pr_mol_m = pr_shap_m = pr_R_m = np.nan
 
-    # Full-atlas consensus kept genes (R_full >= 3.0)
+    # Full-atlas consensus kept genes (R_full >= 3.0; untruncated)
     pi = LINEAGES.index(par)
     glist = sig_genes_dict[sig]
     cons_kept = [gn for gn in glist if gn in common_idx and full_R_9c[pi, common_idx.get_loc(gn)] >= R_MIN_PRIMARY]
@@ -335,13 +338,15 @@ for sig, g in pf_df.groupby("signature", sort=False):
         "design_type": g["design_type"].iloc[0],
         "source_paper": g["source_paper"].iloc[0],
         "n_genes_orig": int(g["n_genes_orig"].iloc[0]),
-        "med_genes_kept": float(g["n_genes_kept"].median()),
-        "rescuable_folds_of_9": rescuable_folds,
+        "med_genes_kept": float(g_eval["n_genes_kept"].median()),
+        "rescuable_folds_eval": rescuable_folds,
+        "total_eval_folds": len(g_eval),
         "status": "RESCUABLE" if is_rescuable else "UNRESCUABLE",
         "eval_scope": "gran_4cancers" if par == "Neutrophil" else "all_9cancers",
         "orig_pct_leads": orig_lead_w,
+        "orig_pct_leads_paired": orig_lead_paired,
         "pruned_pct_leads": pr_lead_w,
-        "delta_pct_leads": (pr_lead_w - orig_lead_w) if np.isfinite(pr_lead_w) else np.nan,
+        "delta_pct_leads": (pr_lead_w - orig_lead_paired) if np.isfinite(pr_lead_w) else np.nan,
         "orig_med_mol": orig_mol_m,
         "pruned_med_mol": pr_mol_m,
         "delta_med_mol": (pr_mol_m - orig_mol_m) if np.isfinite(pr_mol_m) else np.nan,
@@ -349,7 +354,7 @@ for sig, g in pf_df.groupby("signature", sort=False):
         "pruned_med_shap": pr_shap_m,
         "orig_med_R": orig_R_m,
         "pruned_med_R": pr_R_m,
-        "consensus_kept_genes": ";".join(cons_kept[:30]),
+        "consensus_kept_genes": ";".join(cons_kept),
     })
 
 sp_df = pd.DataFrame(sig_prune_rows)

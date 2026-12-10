@@ -12,7 +12,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from scipy.optimize import nnls
-from scipy.stats import spearmanr
+from scipy.stats import rankdata, spearmanr
 
 # Exact 7-lineage Shapley masks & weights (precomputed once at import)
 N_LIN = 7
@@ -69,6 +69,23 @@ def _shapley_7(mat: np.ndarray, indices: np.ndarray) -> np.ndarray:
     return parts / s if s > 0 else np.full(N_LIN, np.nan)
 
 
+def _partial_spearman(x: np.ndarray, y: np.ndarray, z: np.ndarray) -> float:
+    """Partial Spearman rank correlation between x and y controlling for z."""
+    mask = np.isfinite(x) & np.isfinite(y) & np.isfinite(z)
+    if mask.sum() < 5:
+        return float("nan")
+    rx, ry, rz = rankdata(x[mask]), rankdata(y[mask]), rankdata(z[mask])
+    if np.std(rx) < 1e-12 or np.std(ry) < 1e-12:
+        return float("nan")
+    if np.std(rz) < 1e-12:
+        return float(np.corrcoef(rx, ry)[0, 1])
+    bx = rx - np.polyval(np.polyfit(rz, rx, 1), rz)
+    by = ry - np.polyval(np.polyfit(rz, ry, 1), rz)
+    if np.std(bx) < 1e-12 or np.std(by) < 1e-12:
+        return float("nan")
+    return float(np.corrcoef(bx, by)[0, 1])
+
+
 def traffic_light_from_share(mol_share: float) -> str:
     """Equation (1) traffic-light verdict (heuristic defaults: 50% / 20%)."""
     if not np.isfinite(mol_share):
@@ -102,6 +119,17 @@ class ReferenceAtlas:
         self.blood_med_f = d["blood_med_f"].astype(np.float64)   # (7,)
         self.depmap_log2 = d["depmap_epi_med_log2"].astype(np.float64)
         self.depmap_f1 = d["depmap_epi_frac_ge1"].astype(np.float64)
+        self.has_patient_ranks = "pat_within_rank_u8" in d.files
+        if self.has_patient_ranks:
+            self.pat_rank_u8 = d["pat_within_rank_u8"]
+            self.pat_cidx = d["pat_within_cancer_idx"]
+            self.pat_lidx = d["pat_within_lineage_idx"]
+            self.anchor_gene_indices = [np.asarray(x, dtype=np.int32) for x in d["anchor_gene_indices"]]
+        else:
+            self.pat_rank_u8 = None
+            self.pat_cidx = None
+            self.pat_lidx = None
+            self.anchor_gene_indices = []
 
     def resolve_genes(self, genes: list[str]) -> tuple[list[str], np.ndarray, list[str]]:
         """Map gene symbols (with HGNC alias fallback) onto the reference universe."""
@@ -495,24 +523,72 @@ class ReferenceAtlas:
                 p_status = "IMPROVED_WITHIN_AMBER"
             else:
                 p_status = "UNRESCUABLE_STILL_RED"
-            # Within-parent state-preservation audit across reference cancers (pruned vs dropped genes)
+            # Within-parent patient-level midrank state-preservation correlation screen
+            # (exact match to paper protocol: median across reference cancers of patient-level
+            #  rho_drop = rho(kept, dropped) >= 0.30 and rho_part = rho(kept, orig | anchor) >= 0.50)
             rho_drop = float("nan")
+            rho_part = float("nan")
+            state_screen_method = "patient_within_cancer_midrank" if self.has_patient_ranks else "cross_cancer_cpm_fallback"
+            state_screen_status = "NOT_EVALUABLE"
             state_collapse_warn = False
             if len(dropped_genes) >= 2:
                 _, drop_ix, _ = self.resolve_genes(dropped_genes)
-                p_kept_vec = np.array([
-                    float(np.nanmean(np.log2(1.0 + np.maximum(self.cancer_cpm[ci, pi, kept_ix], 0.0))))
-                    for ci in use_ci
-                ])
-                p_drop_vec = np.array([
-                    float(np.nanmean(np.log2(1.0 + np.maximum(self.cancer_cpm[ci, pi, drop_ix], 0.0))))
-                    for ci in use_ci
-                ])
-                if len(use_ci) >= 4 and np.std(p_kept_vec) > 0 and np.std(p_drop_vec) > 0:
-                    r_val = float(spearmanr(p_kept_vec, p_drop_vec).statistic)
-                    if np.isfinite(r_val):
-                        rho_drop = round(r_val, 3)
+                if self.has_patient_ranks and pi < len(self.anchor_gene_indices):
+                    anch_ix = self.anchor_gene_indices[pi]
+                    r_pd_list, pr_a_list = [], []
+                    for ci in use_ci:
+                        rm = np.where((self.pat_cidx == ci) & (self.pat_lidx == pi))[0]
+                        if len(rm) < 5:
+                            continue
+                        sub_u8 = self.pat_rank_u8[rm]
+
+                        def _u8_mean(ix_arr: np.ndarray) -> np.ndarray:
+                            if len(ix_arr) < 2:
+                                return np.full(len(rm), np.nan, dtype=np.float64)
+                            vals = sub_u8[:, ix_arr].astype(np.float64)
+                            ok = vals < 255.0
+                            cnt = ok.sum(axis=1)
+                            tot = np.where(ok, vals / 254.0, 0.0).sum(axis=1)
+                            return np.where(cnt >= 2, tot / np.maximum(cnt, 1), np.nan)
+
+                        so = _u8_mean(gene_ix)
+                        sk = _u8_mean(kept_ix)
+                        sd = _u8_mean(drop_ix)
+                        sa = _u8_mean(anch_ix)
+                        m2 = np.isfinite(sk) & np.isfinite(sd)
+                        if m2.sum() >= 5 and np.std(sk[m2]) > 1e-12 and np.std(sd[m2]) > 1e-12:
+                            rv = float(spearmanr(sk[m2], sd[m2]).statistic)
+                            if np.isfinite(rv):
+                                r_pd_list.append(rv)
+                        if len(anch_ix) >= 2:
+                            prv = _partial_spearman(so, sk, sa)
+                            if np.isfinite(prv):
+                                pr_a_list.append(prv)
+                    if r_pd_list:
+                        rho_drop = round(float(np.nanmedian(r_pd_list)), 3)
+                    if pr_a_list:
+                        rho_part = round(float(np.nanmedian(pr_a_list)), 3)
+                    if np.isfinite(rho_drop) and np.isfinite(rho_part):
+                        state_collapse_warn = bool((rho_drop < 0.30) or (rho_part < 0.50))
+                        state_screen_status = "WARN_COLLAPSE" if state_collapse_warn else "PASS"
+                    elif np.isfinite(rho_drop):
                         state_collapse_warn = bool(rho_drop < 0.30)
+                        state_screen_status = "WARN_COLLAPSE" if state_collapse_warn else "PASS_RHO_DROP_ONLY"
+                else:
+                    p_kept_vec = np.array([
+                        float(np.nanmean(np.log2(1.0 + np.maximum(self.cancer_cpm[ci, pi, kept_ix], 0.0))))
+                        for ci in use_ci
+                    ])
+                    p_drop_vec = np.array([
+                        float(np.nanmean(np.log2(1.0 + np.maximum(self.cancer_cpm[ci, pi, drop_ix], 0.0))))
+                        for ci in use_ci
+                    ])
+                    if len(use_ci) >= 4 and np.std(p_kept_vec) > 0 and np.std(p_drop_vec) > 0:
+                        r_val = float(spearmanr(p_kept_vec, p_drop_vec).statistic)
+                        if np.isfinite(r_val):
+                            rho_drop = round(r_val, 3)
+                            state_collapse_warn = bool(rho_drop < 0.30)
+                            state_screen_status = "WARN_COLLAPSE" if state_collapse_warn else "PASS_HEURISTIC"
 
             pruning = {
                 "status": p_status,
@@ -528,6 +604,9 @@ class ReferenceAtlas:
                 "pruned_depmap_mean_log2": round(pr_dep_log2, 3) if np.isfinite(pr_dep_log2) else float("nan"),
                 "pruned_traffic_light": pr_tl,
                 "within_parent_rho_drop": rho_drop,
+                "within_parent_rho_part": rho_part,
+                "state_screen_method": state_screen_method,
+                "state_screen_status": state_screen_status,
                 "state_collapse_warning": state_collapse_warn,
                 "per_cancer_pruned": pruned_cancers,
             }
@@ -537,7 +616,7 @@ class ReferenceAtlas:
                     f"(raising R from {med_R:.1f}x to {pr_med_R:.1f}x), low {par} abundance in solid tumors keeps "
                     f"pruned molecular share at {100*pr_med_mol:.1f}% (<20%, STILL RED under Eq. 1). "
                     + (
-                        "Use peripheral blood flow cytometry (blood verdict: GREEN), spatial profiling, or validated deconvolution."
+                        "Consider whole-blood RNA profiling (blood RNA verdict: GREEN), lineage-gated flow cytometry, spatial profiling, or validated deconvolution."
                         if blood_ev["traffic_light"] == "GREEN"
                         else "Use lineage-resolved spatial/single-cell profiling, FACS, or validated multi-compartment deconvolution."
                     )
@@ -551,11 +630,15 @@ class ReferenceAtlas:
                 "n_dropped": len(dropped_genes),
                 "kept_genes": kept_genes,
                 "dropped_genes": dropped_genes,
+                "within_parent_rho_drop": float("nan"),
+                "within_parent_rho_part": float("nan"),
+                "state_screen_status": "NOT_EVALUABLE",
+                "state_collapse_warning": False,
                 "recommendation": (
                     f"Only {len(kept_genes)}/{len(matched_names)} genes reach R >= {prune_R_min:.1f}x "
                     f"(minimum {prune_k_min} required). Direct bulk scoring cannot preserve {par} provenance; "
                     + (
-                        "use peripheral blood flow cytometry (blood verdict: GREEN), spatial profiling, or validated deconvolution."
+                        "consider whole-blood RNA profiling (blood RNA verdict: GREEN), lineage-gated flow cytometry, spatial profiling, or validated deconvolution."
                         if blood_ev["traffic_light"] == "GREEN"
                         else "use lineage-resolved spatial/single-cell profiling, FACS, or validated multi-compartment deconvolution."
                     )
@@ -565,7 +648,7 @@ class ReferenceAtlas:
         # 5. Human-readable Actionable Recommendation
         if overall_tl == "GREEN":
             rec_text = (
-                f"GREEN (Deployable): {par} supplies a median {100*med_mol:.1f}% of bulk target transcripts "
+                f"GREEN (Provenance supported): {par} supplies a median {100*med_mol:.1f}% of bulk target transcripts "
                 f"(R={med_R:.1f}x) across reference solid tumors. Check target-cancer context below for rare-lineage exceptions."
             )
         elif pruning["status"] in ("RESCUED_TO_GREEN", "IMPROVED_TO_AMBER", "IMPROVED_WITHIN_AMBER"):

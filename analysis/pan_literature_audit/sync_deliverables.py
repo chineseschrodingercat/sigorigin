@@ -24,7 +24,7 @@ BIO = MS / "bioRxiv_submission"
 CODE_PAN = ROOT / "source code/pan_literature_audit"
 PUB = ROOT / "source code/public_release"
 PANEL_IDX = ROOT / "source code/figure_index/Figure_panel_index.tsv"
-MAIN_STEM = "Cellular provenance and simulation bias govern the translation of bulk tumor microenvironment signatures"
+MAIN_STEM = "When single-cell gene signatures lose their cellular specificity in bulk tumors"
 
 HEADER_FILL = PatternFill(start_color="E9EEF0", end_color="E9EEF0", fill_type="solid")
 HEADER_FONT = Font(name="Arial", size=10, bold=True)
@@ -49,40 +49,53 @@ FILE_PREFIX_RENAMES = [
     ("07_loco_loco_pruning_and_validation.py", "07_loco_pruning_and_validation.py"),
     ("08_make_loco_figure.py", "08_make_loco_figure.py"),
     ("10_crosspatient_variance_and_nnls_loco.py", "10_crosspatient_variance_and_nnls_loco.py"),
+    ("sota_01_loco_switchers_and_medratio.py", "sota_01_loco_switchers_and_medratio.py"),
+    ("sota_02_bayesprism_prep.py", "sota_02_bayesprism_prep.py"),
+    ("sota_02_bayesprism_worker.R", "sota_02_bayesprism_worker.R"),
+    ("sota_02_bayesprism_eval.py", "sota_02_bayesprism_eval.py"),
+    ("sota_03_tcga_prep.py", "sota_03_tcga_prep.py"),
+    ("sota_03_tcga_epic_quantiseq_worker.R", "sota_03_tcga_epic_quantiseq_worker.R"),
+    ("sota_03_tcga_sota_eval.py", "sota_03_tcga_sota_eval.py"),
 ]
 
 DROP_PUBLIC_FILES = {"make_routeB_main_figures.py"}
 
 SOURCE_DATA_README = """Source data for:
-"Cellular provenance and simulation bias govern the translation of bulk tumor microenvironment signatures"
+"When single-cell gene signatures lose their cellular specificity in bulk tumors"
 
 Authoritative display-to-file mapping:
   See Figure_panel_index.tsv in this directory for the exact mapping of every display item
-  (Figs. 1-6, Supplementary Figs. 1-17 and Supplementary Tables 10-18) to its source files.
+  (Figs. 1-6, Supplementary Figs. 1-19 and Supplementary Tables 10-18) to its source files.
 
 Directory summary:
   - pan_literature_audit/          : 141-signature open-access compendium, 9-cancer scRNA-seq + blood
-                                     attribution (161 specimens), cross-patient variance bridge, DepMap 889
+                                     attribution (161 specimens; Fig. 1b source table), cross-patient variance
+                                     bridge (8-cohort, 8-cancer, 9-cancer and target-only ablation), DepMap 889
                                      lines, intact CRC GeoMx, BRCA24 matched physical bulk, 32-signature
-                                     IMvigor210 group simulation, 1,260-pair LOCO calibration (exact & bulk-NNLS),
-                                     68-signature state-preserving pruning audit, Pan-TCGA 8,620-tumor dual
-                                     non-RNA validation (DNA purity & 450K methylation leukocyte fraction),
-                                     30-cancer composition calibration and reference-based deconvolution benchmark
-                                     (Figs. 1, 2, 3a, 6; Supplementary Figs. 16-17; Supplementary Tables 13-18).
+                                     IMvigor210 group simulation, 1,260-pair LOCO calibration (fold manifest,
+                                     sensitivity matrix, prospective training-only switchers, L2CO 36-pair
+                                     ranking, matched Top-287 operating characteristics, exact/NNLS/median-ratio
+                                     & matched BRCA24), 68-signature strict fold-specific pruning correlation
+                                     screen & CLI parity audit, Pan-TCGA 8,620-tumor dual non-RNA validation
+                                     (DNA purity & 450K methylation leukocyte fraction), 30-cancer composition
+                                     calibration (median-ratio vs quanTIseq, EPIC & NNLS on both RSEM-CPM and
+                                     GENCODE v22 length-normalized TPM) and official BayesPrism 2.2.3 / RefPost
+                                     / SubHiRes deconvolution recovery & conditional bleed-through benchmark
+                                     (Figs. 1-4, 6e; Supplementary Figs. 16-18; Supplementary Tables 13-18).
   - open_group_simulation/         : 270-design open response-group simulation benchmark in IMvigor210
-                                     (Fig. 3b-e; Supplementary Figs. 4, 15; Supplementary Tables 5-6).
+                                     (Fig. 6f; Supplementary Figs. 4, 15, 18; Supplementary Tables 5-6).
   - clinical_and_mechanism_audit/  : Nine-cohort clinical AUCs & paired DeLong contrasts, rank-dependence
                                      restoration, tumor-only single-cell series, melanoma compartment audit and
-                                     DepMap/PDX NeutIFN-15 tables (Figs. 3e, 4a-c; Supplementary Figs. 8, 9, 11, 14).
+                                     DepMap/PDX NeutIFN-15 tables (Fig. 6c,f; Supplementary Figs. 8, 9, 11, 14, 18-19).
   - clinical_pancohort_benchmark/  : Pan-cohort correlations, eight-cohort OS Cox meta-analysis (n = 835),
                                      incremental response fit, multi-cohort/multi-method simulations, quantitative
                                      GeoMx summaries and pilot 28-signature x 4-cancer phase table
-                                     (Fig. 4d,l; Supplementary Figs. 1, 5; Supplementary Tables 10-11).
+                                     (Fig. 6d; Supplementary Figs. 1, 5, 19; Supplementary Tables 10-11).
   - fibroblast_s05_validation/     : Non-interferon EcoTyper Fibroblast S05 vs S03 validation across DepMap,
                                      PDXs, CRC GeoMx, Visium HD and nine clinical bulk cohorts
                                      (Fig. 5; Supplementary Fig. 12; Supplementary Table 12).
-  - clinical_reanalysis/           : Published vs measured NeutIFN-15 & IFN-gamma-6 clinical scores (Fig. 4a-c).
-  - spatial_validation/            : Visium HD section summaries and CRC CODEX patient protein tables (Fig. 4k; SFig. 10).
+  - clinical_reanalysis/           : Published vs measured NeutIFN-15 & IFN-gamma-6 clinical scores (Fig. 6c; SFig. 19a-b).
+  - spatial_validation/            : Visium HD section summaries and CRC CODEX patient protein tables (Fig. 6b; SFig. 10).
   - tumor_attribution/             : External tumor-only single-cell cohort attribution tables (Supplementary Fig. 8).
   - deconvolution_audit/           : Circulating epithelial label audit and blinded recovery controls.
 
@@ -90,7 +103,7 @@ Note on legacy root filenames:
   Root-level tables with historical filenames (e.g., Figure_1.xlsx, Figure_2.xlsx, Figure_3b_*.tsv,
   Figure_4*.tsv, Supplementary_Figure_1..7*.tsv/.xlsx) retain their original filenames to preserve
   exact path compatibility with archived analysis scripts; Figure_panel_index.tsv maps every file to
-  its current display number (e.g., Figure_1.xlsx -> Fig. 4e-h; Figure_2.xlsx -> Supplementary Fig. 13;
+  its current display number (e.g., Figure_1.xlsx -> Fig. 6a & SFig. 19d; Figure_2.xlsx -> SFigs. 13 & 19c;
   Figure_4a_b_organoid_RNA.tsv -> Supplementary Fig. 14).
 """
 
@@ -146,19 +159,19 @@ def update_supplementary_data_1():
         ),
         (
             "32-sig IMvigor210 group sim",
-            "32-sig group sim reports two-sided equation (2) simulation collapse and covariance-restored recovery across 32 flagship open-access signatures spanning all six domains in IMvigor210 (n = 298, 32 seeds per signature; Fig. 3a).",
+            "32-sig group sim reports two-sided equation (2) simulation collapse and covariance-restored recovery across 32 flagship open-access signatures spanning all six domains in IMvigor210 (n = 298, 32 seeds per signature; Fig. 6e, Supplementary Fig. 18a).",
         ),
         (
             "LOCO traffic-light & pruning",
-            "LOCO bulk f_hat (1,260 out-of-cancer predictions across 9 held-out solid cancers with exact scRNA and zero-scRNA bulk-NNLS f_hat), LOCO pruning summary (140 signatures), Pruning state-pres. (14 state-preserving rescues vs 6 lineage-abundance collapses vs 4 pure rare anchors), Cross-pat GSVA bridge (8 scRNA cancers, n=134 tumors) and Pruning 4-modal val report independent out-of-cancer validation of the pre-deployment standard packaged in sigorigin (Figs. 1 and 6, Supplementary Tables 14-15).",
+            "LOCO bulk f_hat (1,260 out-of-cancer predictions across 9 held-out solid cancers with exact scRNA, zero-scRNA bulk-NNLS and cross-platform median-ratio f_hat), LOCO fold manifest, LOCO sensitivity (all-1,260, granulocyte-eligible 1,170, non-two-marker 980, 88 retrospective switchers [422 pos] and prospective training-only switchers [764 pairs]), LOCO L2CO ranking (zero-artifact 36 cancer-pair ranking), LOCO op. chars (default and matched Top-287 FP/PPV), BRCA24 matched24, LOCO 88 switchers, LOCO pruning summary (140 signatures), Pruning strict screen (strict fold-specific dual-threshold within-parent correlation screen: 14 pass vs 6 fail + 4 pure rare anchors; with 20/20 SigOrigin CLI parity audit), Cross-pat GSVA bridge (8 scRNA cohorts, n=134 tumors) and Pruning 4-modal val report independent out-of-cancer validation of the provenance standard packaged in sigorigin (Figs. 1, 3 and 4, Supplementary Tables 14-15).",
         ),
         (
             "Pan-TCGA dual non-RNA validation",
-            "TCGA 141-sig DualDNA (141 signatures across 22 epithelial carcinomas n=7,179 [12 unseen n=3,109] vs DNA ABSOLUTE purity and 450K DNA-methylation leukocyte fraction), TCGA 30-cancer Calib (NNLS vs Median-Ratio zero-scRNA composition calibration across 8,620 primary solid tumors including 8 non-epithelial negative controls) and TCGA Pruning Audit (34 altered non-epithelial cores across 7,179 carcinomas; Fig. 2d-e, Supplementary Fig. 16, Supplementary Table 17).",
+            "TCGA 141-sig DualDNA (141 signatures across 22 epithelial carcinomas n=7,179 [12 unseen n=3,109] vs DNA ABSOLUTE purity and 450K DNA-methylation leukocyte fraction), TCGA 30-cancer Calib & TCGA lenTPM vs RSEM (zero-scRNA Median-Ratio and NNLS benchmarked against official quantiseqr 1.22.0 and EPIC 1.1.7 across 8,620 primary solid tumors on both RSEM-CPM and GENCODE v22 length-normalized TPM, including 8 non-epithelial negative controls) and TCGA Pruning Audit (34 altered non-epithelial cores across 7,179 carcinomas; Figs. 2d-e, 3d, Supplementary Fig. 16, Supplementary Table 17).",
         ),
         (
             "Deconvolution recovery benchmark",
-            "Deconv Ceiling CRC+NSCLC (264 strictly held-out LOCO pairs comparing Direct bulk, RefPost [fixed-reference proportional posterior allocation], SubHiRes and OracleSub across GREEN/AMBER/RED) and Deconv Ceiling BRCA24 (114 non-epithelial signatures on 24 real physical bulk breast tumors; Fig. 6e-f, Supplementary Fig. 17, Supplementary Table 18).",
+            "Deconv CRC+NSCLC BP (264 strictly held-out LOCO pairs comparing Direct bulk, official BayesPrism 2.2.3 [Gibbs Z and updated psi_env], RefPost, SubHiRes and OracleSub across realized and prospective bulk-predicted tiers, reporting par|epi, baseline rho(P,E) and conditional bleed-through rho(X,E|P)) and Deconv BRCA24 BP (114 non-epithelial signatures on 24 real physical bulk breast tumors including conditional bleed-through and paired decontamination Delta-bleed; Fig. 4c-d, Supplementary Fig. 17, Supplementary Table 18).",
         ),
     ]
     # Remove stale key if renamed
@@ -183,18 +196,27 @@ def update_supplementary_data_1():
         ("9-cancer by cancer",       pd.read_table(PAN_RES / "pan_literature_by_cancer.tsv")),
         ("Cross-pat GSVA bridge",    pd.read_table(PAN_RES / "extended_crosspatient_gsva_bridge.tsv")),
         ("32-sig group sim",         pd.read_table(PAN_RES / "expanded_multisig_group_sim_32seeds.tsv")),
-        ("LOCO bulk f_hat",          pd.read_table(PAN_RES / "extended_loco_with_bulk_fhat.tsv")),
+        ("LOCO bulk f_hat",          pd.read_table(PAN_RES / "loco_with_bulk_fhat_and_medratio.tsv")),
+        ("LOCO fold manifest",       pd.read_table(PAN_RES / "loco_fold_manifest.tsv")),
+        ("LOCO sensitivity",         pd.read_table(PAN_RES / "loco_sensitivity_matrix.tsv")),
+        ("LOCO L2CO ranking",        pd.read_table(PAN_RES / "loco_l2co_pairwise_ranking.tsv")),
+        ("LOCO op. chars",           pd.read_table(PAN_RES / "loco_operating_characteristics.tsv")),
+        ("BRCA24 matched24",         pd.read_table(PAN_RES / "brca24_matched24_benchmark.tsv")),
+        ("LOCO 88 switchers",        pd.read_table(PAN_RES / "loco_switchers_summary.tsv")),
         ("LOCO pruning summary",     pd.read_table(PAN_RES / "loco_loco_pruning_summary.tsv")),
-        ("Pruning state-pres.",      pd.read_table(PAN_RES / "extended_pruning_state_preservation.tsv")),
+        ("Pruning strict screen",    pd.read_table(PAN_RES / "pruning_strict_summary.tsv")),
+        ("SigOrigin CLI parity",     pd.read_table(PAN_RES / "sigorigin_cli_parity_audit.tsv")),
         ("Pruning 4-modal val",      pd.read_table(PAN_RES / "loco_pruning_multimodal_validation.tsv")),
         ("TCGA 141-sig DualDNA",     pd.read_table(PAN_RES / "tcga_141sigs_dual_dna_audit.tsv")),
-        ("TCGA 30-cancer Calib",     pd.read_table(PAN_RES / "tcga_30cancers_composition_calibration.tsv")),
+        ("TCGA 30-cancer Calib",     pd.read_table(PAN_RES / "tcga_30cancers_sota_epic_quantiseq.tsv")),
+        ("TCGA lenTPM vs RSEM",      pd.read_table(PAN_RES / "a03_tcga_30cancers_lenTPM_vs_RSEM.tsv")),
         ("TCGA Pruning Audit",       pd.read_table(PAN_RES / "tcga_pruning_deep_diagnostics.tsv")),
-        ("Deconv Ceiling CRC+NSCLC", pd.read_table(PAN_RES / "granulocyte_tumors_deconv_ceiling.tsv")),
-        ("Deconv Ceiling BRCA24",    pd.read_table(PAN_RES / "brca24_physical_bulk_deconv_ceiling.tsv")),
+        ("Deconv CRC+NSCLC BP",      pd.read_table(PAN_RES / "granulocyte_tumors_deconv_bayesprism.tsv")),
+        ("Deconv BRCA24 BP",         pd.read_table(PAN_RES / "brca24_physical_bulk_deconv_bayesprism.tsv")),
     ]
-    if "LOCO traffic-light" in wb.sheetnames:
-        del wb["LOCO traffic-light"]
+    for old_sh in ("LOCO traffic-light", "Deconv Ceiling CRC+NSCLC", "Deconv Ceiling BRCA24", "Pruning state-pres."):
+        if old_sh in wb.sheetnames:
+            del wb[old_sh]
     for sname, df in sheets:
         write_df_sheet(wb, sname, df)
 
@@ -218,6 +240,14 @@ def clean_and_sync_public_release_and_code_zip():
     fig_idx_dir.mkdir(parents=True, exist_ok=True)
     clean_idx_txt = clean_text_refs(PANEL_IDX.read_text(encoding="utf-8"))
     (fig_idx_dir / "Figure_panel_index.tsv").write_text(clean_idx_txt, encoding="utf-8")
+
+    # 2b. Sync latest sigorigin package into public_release/tools/sigorigin/
+    src_sig = ROOT / "source code/sigorigin"
+    dst_sig = PUB / "tools/sigorigin"
+    if src_sig.exists():
+        if dst_sig.exists():
+            shutil.rmtree(dst_sig)
+        shutil.copytree(src_sig, dst_sig, ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache", "*.pyc", "sigorigin.egg-info"))
 
     # 3. Sync clean pan_literature_audit/ scripts + reference_tables/
     dst_pan = ana / "pan_literature_audit"
@@ -244,11 +274,25 @@ def clean_and_sync_public_release_and_code_zip():
         "extended_crosspatient_gsva_bridge.tsv",
         "extended_pruning_state_preservation.tsv",
         "extended_loco_with_bulk_fhat.tsv",
+        "loco_with_bulk_fhat_and_medratio.tsv",
+        "loco_fold_manifest.tsv",
+        "loco_sensitivity_matrix.tsv",
+        "loco_l2co_pairwise_ranking.tsv",
+        "loco_operating_characteristics.tsv",
+        "brca24_matched24_benchmark.tsv",
+        "loco_switchers_summary.tsv",
+        "pruning_strict_summary.tsv",
+        "sigorigin_cli_parity_audit.tsv",
         "tcga_141sigs_dual_dna_audit.tsv",
         "tcga_30cancers_composition_calibration.tsv",
+        "tcga_30cancers_sota_epic_quantiseq.tsv",
+        "a03_tcga_30cancers_lenTPM_vs_RSEM.tsv",
         "tcga_pruning_deep_diagnostics.tsv",
         "granulocyte_tumors_deconv_ceiling.tsv",
         "brca24_physical_bulk_deconv_ceiling.tsv",
+        "granulocyte_tumors_deconv_bayesprism.tsv",
+        "brca24_physical_bulk_deconv_bayesprism.tsv",
+        "fig1b_points.tsv.gz",
     ]
     for fn in keep_refs:
         shutil.copy2(PAN_RES / fn, ref_dir / clean_rel_name(fn))
@@ -328,10 +372,14 @@ def rebuild_source_data_zip():
 
 def sync_biorxiv():
     BIO.mkdir(exist_ok=True)
-    old_pdf = BIO / "Lineage_fidelity_and_response-group_simulation_bias_in_bulk_tumor_immune_signatures.pdf"
-    if old_pdf.exists():
-        old_pdf.unlink()
-    shutil.copy2(MS / f"{MAIN_STEM}.pdf", BIO / "Cellular_provenance_and_simulation_bias_in_bulk_tumor_microenvironment_signatures.pdf")
+    for stale in (
+        "Lineage_fidelity_and_response-group_simulation_bias_in_bulk_tumor_immune_signatures.pdf",
+        "Cellular_provenance_and_simulation_bias_in_bulk_tumor_microenvironment_signatures.pdf",
+    ):
+        old_pdf = BIO / stale
+        if old_pdf.exists():
+            old_pdf.unlink()
+    shutil.copy2(MS / f"{MAIN_STEM}.pdf", BIO / "When_single-cell_gene_signatures_lose_their_cellular_specificity_in_bulk_tumors.pdf")
     shutil.copy2(MS / "Supplementary Information.pdf", BIO / "Supplementary_Information.pdf")
     shutil.copy2(MS / "Supplementary Data 1.xlsx", BIO / "Supplementary_Data_1.xlsx")
     print("[BIO]  Synced manuscript/bioRxiv_submission/ (Main PDF, SI PDF, Supplementary_Data_1.xlsx)")

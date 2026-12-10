@@ -18,7 +18,7 @@ from docx.shared import Inches, Pt
 ROOT = Path(os.environ.get("NEUTIFN_ROOT", Path(__file__).resolve().parents[2]))
 BASE = ROOT / "manuscript"
 REF = ROOT / "source code/clinical_pancohort_benchmark/reference.docx"
-MAIN = "Cellular provenance and simulation bias govern the translation of bulk tumor microenvironment signatures"
+MAIN = "When single-cell gene signatures lose their cellular specificity in bulk tumors"
 
 
 def page_number_footer(section):
@@ -80,9 +80,14 @@ def render_doc(stem: str, src_name: str, n_fig: int, mode: str):
 
     sec = d.sections[0]
     text_w = 6.27 if mode in ("main", "cover") else 6.92
-    if mode in ("main", "cover"):
+    if mode == "main":
         for side in ("left_margin", "right_margin", "top_margin", "bottom_margin"):
             setattr(sec, side, Inches(1.0))
+    elif mode == "cover":
+        sec.left_margin = Inches(0.95)
+        sec.right_margin = Inches(0.95)
+        sec.top_margin = Inches(0.80)
+        sec.bottom_margin = Inches(0.80)
     if mode == "main":
         ln = OxmlElement("w:lnNumType")
         ln.set(qn("w:countBy"), "1")
@@ -117,9 +122,9 @@ def render_doc(stem: str, src_name: str, n_fig: int, mode: str):
         if n == 6 and first_cell == "Capability":
             widths = [1.18, 1.38, 1.05, 1.05, 1.13, 1.13]
         if n == 8 and first_cell == "TCGA cohort subset":
-            widths = [1.45, 0.56, 0.96, 0.92, 0.76, 0.76, 0.76, 0.75]
-        if n == 8 and first_cell.startswith("Benchmark"):
-            widths = [1.50, 0.58, 0.80, 0.84, 0.82, 0.82, 0.78, 0.78]
+            widths = [1.10, 0.72, 0.62, 1.38, 0.78, 0.56, 0.78, 0.98]
+        if n == 9 and first_cell.startswith("Benchmark"):
+            widths = [1.42, 0.42, 0.66, 0.86, 0.68, 0.68, 0.70, 0.80, 0.70]
         widths = [w * text_w / sum(widths) for w in widths]
         table.autofit = False
         table.alignment = WD_TABLE_ALIGNMENT.CENTER
@@ -142,14 +147,14 @@ def render_doc(stem: str, src_name: str, n_fig: int, mode: str):
                 for p in cell.paragraphs:
                     is_t11 = (mode == "si" and n == 6 and first_cell in ("Signature", "Capability"))
                     is_t7 = (mode == "si" and n == 9)
-                    is_compact7 = (mode == "si" and ((n == 7 and first_cell in ("Held-out cancer", "Signature")) or (n == 8 and first_cell in ("TCGA cohort subset", "Benchmark & Eq. (1) tier"))))
+                    is_compact7 = (mode == "si" and ((n == 7 and first_cell in ("Held-out cancer", "Signature")) or (n == 8 and first_cell == "TCGA cohort subset") or (n == 9 and first_cell.startswith("Benchmark"))))
                     p.paragraph_format.keep_with_next = i == 0
                     p.paragraph_format.space_before = Pt(1.1 if (is_t7 or is_compact7) else 2)
                     p.paragraph_format.space_after = Pt(1.1 if (is_t7 or is_compact7) else 2)
                     p.paragraph_format.line_spacing = 1.0 if (is_t7 or is_compact7) else 1.02
                     for r in p.runs:
                         r.font.size = Pt(
-                            7.6 if is_t11 else (7.8 if (is_t7 or is_compact7) else (8.5 if mode == "main" else 8.5 if n >= 7 else 9))
+                            7.2 if (mode == "si" and ((n == 8 and first_cell == "TCGA cohort subset") or (n == 9 and first_cell.startswith("Benchmark")))) else (7.6 if is_t11 else (7.8 if (is_t7 or is_compact7) else (8.5 if mode == "main" else 8.5 if n >= 7 else 9)))
                         )
                         if i == 0:
                             r.bold = True
@@ -176,9 +181,11 @@ def render_doc(stem: str, src_name: str, n_fig: int, mode: str):
             elif txt.startswith("AUCsim") and txt.rstrip().endswith("(2)"):
                 format_display_eq(p, "(2)")
         elif mode == "cover":
-            p.paragraph_format.line_spacing = 1.15
-            p.paragraph_format.space_after = Pt(6)
+            p.paragraph_format.line_spacing = 1.08
+            p.paragraph_format.space_after = Pt(4.5)
             p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+            for r in p.runs:
+                r.font.size = Pt(10.0)
 
     pars = d.paragraphs
     for i, p in enumerate(pars[:-1]):
@@ -311,7 +318,7 @@ def export_pdfs_via_word(docx_entries):
 if __name__ == "__main__":
     outs = [
         render_doc(MAIN, f"{MAIN}.md", 6, "main"),
-        render_doc("Supplementary Information", "Supplementary Information.md", 17, "si"),
+        render_doc("Supplementary Information", "Supplementary Information.md", 19, "si"),
         render_doc("Cover letter", "Cover letter.md", 0, "cover"),
     ]
     export_pdfs_via_word(outs)

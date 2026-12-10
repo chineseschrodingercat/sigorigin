@@ -87,6 +87,27 @@ def render_html_card(audit_res: dict, stats_res: dict | None = None) -> str:
             f'<code style="background:#E6F6EF;color:#0A6C49;padding:2px 6px;border-radius:4px;margin:2px;display:inline-block;">{html.escape(g)}</code>'
             for g in pr["kept_genes"]
         )
+        st_status = pr.get("state_screen_status", "NOT_EVALUABLE")
+        rd_s = _fmt_num(pr.get("within_parent_rho_drop", float("nan")))
+        rp_s = _fmt_num(pr.get("within_parent_rho_part", float("nan")))
+        if pr.get("state_collapse_warning"):
+            st_banner = (
+                f'<p style="background:#FCECEE;border-left:3px solid #A61C31;padding:8px 10px;border-radius:4px;color:#7A1C24;margin-top:10px;">'
+                f'<strong>Within-parent correlation warning ({html.escape(st_status)}):</strong> '
+                f'&rho;<sub>drop</sub> = {rd_s} (&ge;0.30 target), &rho;<sub>part</sub> = {rp_s} (&ge;0.50 target). '
+                f'Pruned core may lose target-state coherence; inspect canonical pathway markers before deployment.</p>'
+            )
+        elif st_status == "NOT_EVALUABLE":
+            st_banner = (
+                '<p style="color:#526071;margin-top:8px;font-size:12.5px;">'
+                'Within-parent state correlation screen: <strong>NOT_EVALUABLE</strong> (&lt;2 dropped genes or insufficient parent coverage).</p>'
+            )
+        else:
+            st_banner = (
+                f'<p style="background:#EEF7F3;border-left:3px solid #0A6C49;padding:8px 10px;border-radius:4px;color:#0A6C49;margin-top:10px;">'
+                f'<strong>Within-parent correlation screen ({html.escape(st_status)}):</strong> '
+                f'&rho;<sub>drop</sub> = {rd_s}, &rho;<sub>part</sub> = {rp_s} (patient-level midrank across reference cancers; also verify canonical pathway genes).</p>'
+            )
         pruning_html = f"""
         <div class="card" style="border-left:4px solid #0A6C49;">
           <h2>Fidelity-Guided Pruning Proposal ({html.escape(pr['status'])})</h2>
@@ -98,6 +119,7 @@ def render_html_card(audit_res: dict, stats_res: dict | None = None) -> str:
             <div class="kpi"><div class="kpi-lbl">Median Enrichment (R)</div><div class="kpi-val">{_fmt_num(audit_res['med_R_parent'], '×', 1)} &rarr; {_fmt_num(pr['pruned_med_R'], '×', 1)}</div></div>
             <div class="kpi"><div class="kpi-lbl">DepMap Epithelial log2</div><div class="kpi-val">{_fmt_num(audit_res['depmap_epi_mean_log2'])} &rarr; {_fmt_num(pr['pruned_depmap_mean_log2'])}</div></div>
           </div>
+          {st_banner}
           <p style="margin-top:10px;"><strong>Retained Core Genes:</strong><br>{kept_chips}</p>
         </div>
         """
