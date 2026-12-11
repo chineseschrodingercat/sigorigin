@@ -1,0 +1,1263 @@
+signature	named_parent	mode	gene
+3CA_B_MP1_Plasma	B	pruned_noCRC	IGHA1
+3CA_B_MP1_Plasma	B	pruned_noCRC	IGLC3
+3CA_B_MP1_Plasma	B	pruned_noCRC	IGLC2
+3CA_B_MP1_Plasma	B	pruned_noCRC	IGHG2
+3CA_B_MP1_Plasma	B	pruned_noCRC	TNFRSF17
+3CA_B_MP1_Plasma	B	pruned_noCRC	IGKC
+3CA_B_MP1_Plasma	B	pruned_noCRC	IGHA2
+3CA_B_MP1_Plasma	B	pruned_noCRC	IGHG3
+3CA_B_MP1_Plasma	B	pruned_noCRC	IGHG1
+3CA_B_MP1_Plasma	B	pruned_noCRC	IGHG4
+3CA_B_MP1_Plasma	B	pruned_noCRC	JCHAIN
+3CA_B_MP1_Plasma	B	pruned_noCRC	IGHGP
+3CA_B_MP1_Plasma	B	pruned_noCRC	MZB1
+3CA_B_MP1_Plasma	B	pruned_noCRC	DERL3
+3CA_B_MP1_Plasma	B	pruned_noCRC	PIM2
+3CA_B_MP1_Plasma	B	pruned_noCRC	FKBP11
+3CA_B_MP1_Plasma	B	pruned_noCRC	SSR4
+3CA_B_MP1_Plasma	B	pruned_noCRC	HERPUD1
+3CA_B_MP1_Plasma	B	pruned_noCRC	SEC11C
+3CA_B_MP1_Plasma	B	original	DERL3
+3CA_B_MP1_Plasma	B	original	MZB1
+3CA_B_MP1_Plasma	B	original	JCHAIN
+3CA_B_MP1_Plasma	B	original	PRDX4
+3CA_B_MP1_Plasma	B	original	XBP1
+3CA_B_MP1_Plasma	B	original	SEC11C
+3CA_B_MP1_Plasma	B	original	FKBP11
+3CA_B_MP1_Plasma	B	original	FKBP2
+3CA_B_MP1_Plasma	B	original	IGHG3
+3CA_B_MP1_Plasma	B	original	IGHG1
+3CA_B_MP1_Plasma	B	original	ITM2C
+3CA_B_MP1_Plasma	B	original	IGKC
+3CA_B_MP1_Plasma	B	original	IGLC2
+3CA_B_MP1_Plasma	B	original	IGLC3
+3CA_B_MP1_Plasma	B	original	HSP90B1
+3CA_B_MP1_Plasma	B	original	IGHA1
+3CA_B_MP1_Plasma	B	original	SSR4
+3CA_B_MP1_Plasma	B	original	IGHG4
+3CA_B_MP1_Plasma	B	original	NUCB2
+3CA_B_MP1_Plasma	B	original	SPCS3
+3CA_B_MP1_Plasma	B	original	MANF
+3CA_B_MP1_Plasma	B	original	SSR3
+3CA_B_MP1_Plasma	B	original	SDF2L1
+3CA_B_MP1_Plasma	B	original	MYDGF
+3CA_B_MP1_Plasma	B	original	IGHG2
+3CA_B_MP1_Plasma	B	original	PPIB
+3CA_B_MP1_Plasma	B	original	SPCS1
+3CA_B_MP1_Plasma	B	original	IGHA2
+3CA_B_MP1_Plasma	B	original	HSPA5
+3CA_B_MP1_Plasma	B	original	CD63
+3CA_B_MP1_Plasma	B	original	LMAN1
+3CA_B_MP1_Plasma	B	original	IGHGP
+3CA_B_MP1_Plasma	B	original	PDIA4
+3CA_B_MP1_Plasma	B	original	HERPUD1
+3CA_B_MP1_Plasma	B	original	DNAJB9
+3CA_B_MP1_Plasma	B	original	ERLEC1
+3CA_B_MP1_Plasma	B	original	RPN2
+3CA_B_MP1_Plasma	B	original	SEC61B
+3CA_B_MP1_Plasma	B	original	PDIA6
+3CA_B_MP1_Plasma	B	original	SPCS2
+3CA_B_MP1_Plasma	B	original	TMEM258
+3CA_B_MP1_Plasma	B	original	CRELD2
+3CA_B_MP1_Plasma	B	original	RABAC1
+3CA_B_MP1_Plasma	B	original	SDC1
+3CA_B_MP1_Plasma	B	original	KRTCAP2
+3CA_B_MP1_Plasma	B	original	PIM2
+3CA_B_MP1_Plasma	B	original	TNFRSF17
+3CA_B_MP1_Plasma	B	original	TMEM59
+3CA_B_MP1_Plasma	B	original	VIMP
+3CA_B_MP1_Plasma	B	original	P4HB
+3CA_B_MP4_Stress	B	pruned_noCRC	VPREB3
+3CA_B_MP4_Stress	B	pruned_noCRC	IGHM
+3CA_B_MP4_Stress	B	pruned_noCRC	IGHD
+3CA_B_MP4_Stress	B	pruned_noCRC	FCER2
+3CA_B_MP4_Stress	B	pruned_noCRC	LINC00926
+3CA_B_MP4_Stress	B	pruned_noCRC	CD22
+3CA_B_MP4_Stress	B	pruned_noCRC	LY9
+3CA_B_MP4_Stress	B	pruned_noCRC	TCL1A
+3CA_B_MP4_Stress	B	pruned_noCRC	ADAM28
+3CA_B_MP4_Stress	B	pruned_noCRC	HVCN1
+3CA_B_MP4_Stress	B	pruned_noCRC	FCMR
+3CA_B_MP4_Stress	B	original	CD69
+3CA_B_MP4_Stress	B	original	FOS
+3CA_B_MP4_Stress	B	original	JUN
+3CA_B_MP4_Stress	B	original	CD83
+3CA_B_MP4_Stress	B	original	NR4A2
+3CA_B_MP4_Stress	B	original	FOSB
+3CA_B_MP4_Stress	B	original	IGHD
+3CA_B_MP4_Stress	B	original	IGHM
+3CA_B_MP4_Stress	B	original	DUSP1
+3CA_B_MP4_Stress	B	original	FCER2
+3CA_B_MP4_Stress	B	original	FOXP1
+3CA_B_MP4_Stress	B	original	TCL1A
+3CA_B_MP4_Stress	B	original	ZNF331
+3CA_B_MP4_Stress	B	original	ZFP36
+3CA_B_MP4_Stress	B	original	GPR183
+3CA_B_MP4_Stress	B	original	CD55
+3CA_B_MP4_Stress	B	original	FCMR
+3CA_B_MP4_Stress	B	original	JUNB
+3CA_B_MP4_Stress	B	original	RGS2
+3CA_B_MP4_Stress	B	original	YPEL5
+3CA_B_MP4_Stress	B	original	CCR7
+3CA_B_MP4_Stress	B	original	LINC00926
+3CA_B_MP4_Stress	B	original	RHOH
+3CA_B_MP4_Stress	B	original	IER2
+3CA_B_MP4_Stress	B	original	SELL
+3CA_B_MP4_Stress	B	original	SLC2A3
+3CA_B_MP4_Stress	B	original	BIRC3
+3CA_B_MP4_Stress	B	original	BTG2
+3CA_B_MP4_Stress	B	original	LY9
+3CA_B_MP4_Stress	B	original	IL4R
+3CA_B_MP4_Stress	B	original	ZFP36L2
+3CA_B_MP4_Stress	B	original	CLEC2D
+3CA_B_MP4_Stress	B	original	HVCN1
+3CA_B_MP4_Stress	B	original	PPP1R15A
+3CA_B_MP4_Stress	B	original	SNX2
+3CA_B_MP4_Stress	B	original	AREG
+3CA_B_MP4_Stress	B	original	DUSP2
+3CA_B_MP4_Stress	B	original	GADD45B
+3CA_B_MP4_Stress	B	original	KLF2
+3CA_B_MP4_Stress	B	original	KLF6
+3CA_B_MP4_Stress	B	original	ADAM28
+3CA_B_MP4_Stress	B	original	CD72
+3CA_B_MP4_Stress	B	original	NFKBIA
+3CA_B_MP4_Stress	B	original	VPREB3
+3CA_B_MP4_Stress	B	original	CD22
+3CA_B_MP4_Stress	B	original	CREM
+3CA_B_MP4_Stress	B	original	NR4A1
+3CA_B_MP4_Stress	B	original	PHACTR1
+3CA_B_MP4_Stress	B	original	TSPAN13
+3CA_B_MP4_Stress	B	original	VPS37B
+3CA_B_MP5_Bcells1	B	pruned_noCRC	FCRL5
+3CA_B_MP5_Bcells1	B	pruned_noCRC	IGHA1
+3CA_B_MP5_Bcells1	B	pruned_noCRC	BLK
+3CA_B_MP5_Bcells1	B	pruned_noCRC	TNFRSF13B
+3CA_B_MP5_Bcells1	B	pruned_noCRC	AIM2
+3CA_B_MP5_Bcells1	B	pruned_noCRC	CD27
+3CA_B_MP5_Bcells1	B	pruned_noCRC	SCIMP
+3CA_B_MP5_Bcells1	B	original	CRIP1
+3CA_B_MP5_Bcells1	B	original	TNFRSF13B
+3CA_B_MP5_Bcells1	B	original	CAPG
+3CA_B_MP5_Bcells1	B	original	ITGB1
+3CA_B_MP5_Bcells1	B	original	CD99
+3CA_B_MP5_Bcells1	B	original	S100A4
+3CA_B_MP5_Bcells1	B	original	ACP5
+3CA_B_MP5_Bcells1	B	original	CD82
+3CA_B_MP5_Bcells1	B	original	CLECL1
+3CA_B_MP5_Bcells1	B	original	HCST
+3CA_B_MP5_Bcells1	B	original	SCIMP
+3CA_B_MP5_Bcells1	B	original	ANXA2
+3CA_B_MP5_Bcells1	B	original	COTL1
+3CA_B_MP5_Bcells1	B	original	CTSH
+3CA_B_MP5_Bcells1	B	original	VIM
+3CA_B_MP5_Bcells1	B	original	CD27
+3CA_B_MP5_Bcells1	B	original	LGALS1
+3CA_B_MP5_Bcells1	B	original	PLP2
+3CA_B_MP5_Bcells1	B	original	CCDC50
+3CA_B_MP5_Bcells1	B	original	FCRL5
+3CA_B_MP5_Bcells1	B	original	NEAT1
+3CA_B_MP5_Bcells1	B	original	S100A11
+3CA_B_MP5_Bcells1	B	original	S100A10
+3CA_B_MP5_Bcells1	B	original	UBE2N
+3CA_B_MP5_Bcells1	B	original	AIM2
+3CA_B_MP5_Bcells1	B	original	EMP3
+3CA_B_MP5_Bcells1	B	original	S100A6
+3CA_B_MP5_Bcells1	B	original	ARPC1B
+3CA_B_MP5_Bcells1	B	original	LSP1
+3CA_B_MP5_Bcells1	B	original	PTPN1
+3CA_B_MP5_Bcells1	B	original	RGS1
+3CA_B_MP5_Bcells1	B	original	EVI2B
+3CA_B_MP5_Bcells1	B	original	GRN
+3CA_B_MP5_Bcells1	B	original	IFI30
+3CA_B_MP5_Bcells1	B	original	RGCC
+3CA_B_MP5_Bcells1	B	original	SRGN
+3CA_B_MP5_Bcells1	B	original	SUB1
+3CA_B_MP5_Bcells1	B	original	CAPZB
+3CA_B_MP5_Bcells1	B	original	ENTPD1
+3CA_B_MP5_Bcells1	B	original	GPR183
+3CA_B_MP5_Bcells1	B	original	IGHA1
+3CA_B_MP5_Bcells1	B	original	CD86
+3CA_B_MP5_Bcells1	B	original	GSTK1
+3CA_B_MP5_Bcells1	B	original	HOPX
+3CA_B_MP5_Bcells1	B	original	IGFLR1
+3CA_B_MP5_Bcells1	B	original	PLEK
+3CA_B_MP5_Bcells1	B	original	BLK
+3CA_B_MP5_Bcells1	B	original	BHLHE41
+3CA_B_MP5_Bcells1	B	original	ISCU
+3CA_B_MP5_Bcells1	B	original	CXCR3
+3CA_CD4_MP6_IFN	T_NK	pruned_noCRC	ZBP1
+3CA_CD4_MP6_IFN	T_NK	pruned_noCRC	ISG20
+3CA_CD4_MP6_IFN	T_NK	pruned_noCRC	OASL
+3CA_CD4_MP6_IFN	T_NK	pruned_noCRC	CHST12
+3CA_CD4_MP6_IFN	T_NK	pruned_noCRC	PPM1K
+3CA_CD4_MP6_IFN	T_NK	pruned_noCRC	HSH2D
+3CA_CD4_MP6_IFN	T_NK	pruned_noCRC	TRIM22
+3CA_CD4_MP6_IFN	T_NK	original	ISG15
+3CA_CD4_MP6_IFN	T_NK	original	IFIT1
+3CA_CD4_MP6_IFN	T_NK	original	MX1
+3CA_CD4_MP6_IFN	T_NK	original	RSAD2
+3CA_CD4_MP6_IFN	T_NK	original	IFI44L
+3CA_CD4_MP6_IFN	T_NK	original	CMPK2
+3CA_CD4_MP6_IFN	T_NK	original	HERC5
+3CA_CD4_MP6_IFN	T_NK	original	IFIT2
+3CA_CD4_MP6_IFN	T_NK	original	IFIT3
+3CA_CD4_MP6_IFN	T_NK	original	IRF7
+3CA_CD4_MP6_IFN	T_NK	original	MX2
+3CA_CD4_MP6_IFN	T_NK	original	OAS1
+3CA_CD4_MP6_IFN	T_NK	original	OASL
+3CA_CD4_MP6_IFN	T_NK	original	EIF2AK2
+3CA_CD4_MP6_IFN	T_NK	original	OAS2
+3CA_CD4_MP6_IFN	T_NK	original	SAMD9
+3CA_CD4_MP6_IFN	T_NK	original	USP18
+3CA_CD4_MP6_IFN	T_NK	original	GBP1
+3CA_CD4_MP6_IFN	T_NK	original	IFI6
+3CA_CD4_MP6_IFN	T_NK	original	ISG20
+3CA_CD4_MP6_IFN	T_NK	original	PPM1K
+3CA_CD4_MP6_IFN	T_NK	original	SAMD9L
+3CA_CD4_MP6_IFN	T_NK	original	STAT1
+3CA_CD4_MP6_IFN	T_NK	original	TRIM22
+3CA_CD4_MP6_IFN	T_NK	original	IFI44
+3CA_CD4_MP6_IFN	T_NK	original	MT2A
+3CA_CD4_MP6_IFN	T_NK	original	NT5C3A
+3CA_CD4_MP6_IFN	T_NK	original	OAS3
+3CA_CD4_MP6_IFN	T_NK	original	IFI35
+3CA_CD4_MP6_IFN	T_NK	original	TNFSF10
+3CA_CD4_MP6_IFN	T_NK	original	UBE2L6
+3CA_CD4_MP6_IFN	T_NK	original	XAF1
+3CA_CD4_MP6_IFN	T_NK	original	EPSTI1
+3CA_CD4_MP6_IFN	T_NK	original	LY6E
+3CA_CD4_MP6_IFN	T_NK	original	PARP9
+3CA_CD4_MP6_IFN	T_NK	original	PLSCR1
+3CA_CD4_MP6_IFN	T_NK	original	ZBP1
+3CA_CD4_MP6_IFN	T_NK	original	HELZ2
+3CA_CD4_MP6_IFN	T_NK	original	PARP14
+3CA_CD4_MP6_IFN	T_NK	original	RBCK1
+3CA_CD4_MP6_IFN	T_NK	original	SHFL
+3CA_CD4_MP6_IFN	T_NK	original	SP110
+3CA_CD4_MP6_IFN	T_NK	original	STAT2
+3CA_CD4_MP6_IFN	T_NK	original	DDX58
+3CA_CD4_MP6_IFN	T_NK	original	HSH2D
+3CA_CD4_MP6_IFN	T_NK	original	PALM2-AKAP2
+3CA_CD4_MP6_IFN	T_NK	original	PARP10
+3CA_CD4_MP6_IFN	T_NK	original	RTP4
+3CA_CD4_MP6_IFN	T_NK	original	CHST12
+3CA_CD4_MP6_IFN	T_NK	original	LAP3
+3CA_CD8_MP10_HSP	T_NK	pruned_noCRC	IFNG
+3CA_CD8_MP10_HSP	T_NK	pruned_noCRC	BATF
+3CA_CD8_MP10_HSP	T_NK	pruned_noCRC	TNFSF14
+3CA_CD8_MP10_HSP	T_NK	pruned_noCRC	DOK2
+3CA_CD8_MP10_HSP	T_NK	pruned_noCRC	DUSP4
+3CA_CD8_MP10_HSP	T_NK	pruned_noCRC	TSPYL2
+3CA_CD8_MP10_HSP	T_NK	original	HSPA1B
+3CA_CD8_MP10_HSP	T_NK	original	HSPH1
+3CA_CD8_MP10_HSP	T_NK	original	HSPA1A
+3CA_CD8_MP10_HSP	T_NK	original	HSPA6
+3CA_CD8_MP10_HSP	T_NK	original	HSPB1
+3CA_CD8_MP10_HSP	T_NK	original	ZFAND2A
+3CA_CD8_MP10_HSP	T_NK	original	CACYBP
+3CA_CD8_MP10_HSP	T_NK	original	HSPD1
+3CA_CD8_MP10_HSP	T_NK	original	AHSA1
+3CA_CD8_MP10_HSP	T_NK	original	DNAJA1
+3CA_CD8_MP10_HSP	T_NK	original	HSPE1
+3CA_CD8_MP10_HSP	T_NK	original	MRPL18
+3CA_CD8_MP10_HSP	T_NK	original	PPP1R15A
+3CA_CD8_MP10_HSP	T_NK	original	SERPINH1
+3CA_CD8_MP10_HSP	T_NK	original	TSPYL2
+3CA_CD8_MP10_HSP	T_NK	original	BAG3
+3CA_CD8_MP10_HSP	T_NK	original	DNAJB1
+3CA_CD8_MP10_HSP	T_NK	original	HSP90AA1
+3CA_CD8_MP10_HSP	T_NK	original	IFNG
+3CA_CD8_MP10_HSP	T_NK	original	DEDD2
+3CA_CD8_MP10_HSP	T_NK	original	FKBP4
+3CA_CD8_MP10_HSP	T_NK	original	HSP90AB1
+3CA_CD8_MP10_HSP	T_NK	original	NEU1
+3CA_CD8_MP10_HSP	T_NK	original	RGS2
+3CA_CD8_MP10_HSP	T_NK	original	CHORDC1
+3CA_CD8_MP10_HSP	T_NK	original	DNAJA4
+3CA_CD8_MP10_HSP	T_NK	original	DOK2
+3CA_CD8_MP10_HSP	T_NK	original	GADD45B
+3CA_CD8_MP10_HSP	T_NK	original	NUDC
+3CA_CD8_MP10_HSP	T_NK	original	BATF
+3CA_CD8_MP10_HSP	T_NK	original	CLK1
+3CA_CD8_MP10_HSP	T_NK	original	NR4A1
+3CA_CD8_MP10_HSP	T_NK	original	NR4A2
+3CA_CD8_MP10_HSP	T_NK	original	PMAIP1
+3CA_CD8_MP10_HSP	T_NK	original	RHOB
+3CA_CD8_MP10_HSP	T_NK	original	SQSTM1
+3CA_CD8_MP10_HSP	T_NK	original	TAF7
+3CA_CD8_MP10_HSP	T_NK	original	TCP1
+3CA_CD8_MP10_HSP	T_NK	original	TNFSF14
+3CA_CD8_MP10_HSP	T_NK	original	JUN
+3CA_CD8_MP10_HSP	T_NK	original	DUSP1
+3CA_CD8_MP10_HSP	T_NK	original	CCL3
+3CA_CD8_MP10_HSP	T_NK	original	CCL4L2
+3CA_CD8_MP10_HSP	T_NK	original	STIP1
+3CA_CD8_MP10_HSP	T_NK	original	FOSB
+3CA_CD8_MP10_HSP	T_NK	original	DUSP4
+3CA_CD8_MP10_HSP	T_NK	original	HSPA4
+3CA_CD8_MP10_HSP	T_NK	original	ANKRD37
+3CA_CD8_MP10_HSP	T_NK	original	TXNIP
+3CA_CD8_MP10_HSP	T_NK	original	PTGES3
+3CA_CD8_MP4_IFN	T_NK	pruned_noCRC	ZBP1
+3CA_CD8_MP4_IFN	T_NK	pruned_noCRC	ISG20
+3CA_CD8_MP4_IFN	T_NK	pruned_noCRC	CD38
+3CA_CD8_MP4_IFN	T_NK	pruned_noCRC	OASL
+3CA_CD8_MP4_IFN	T_NK	pruned_noCRC	PPM1K
+3CA_CD8_MP4_IFN	T_NK	pruned_noCRC	TRIM22
+3CA_CD8_MP4_IFN	T_NK	original	MX1
+3CA_CD8_MP4_IFN	T_NK	original	ISG15
+3CA_CD8_MP4_IFN	T_NK	original	IFI6
+3CA_CD8_MP4_IFN	T_NK	original	OASL
+3CA_CD8_MP4_IFN	T_NK	original	IFI44L
+3CA_CD8_MP4_IFN	T_NK	original	RSAD2
+3CA_CD8_MP4_IFN	T_NK	original	IFIT3
+3CA_CD8_MP4_IFN	T_NK	original	OAS1
+3CA_CD8_MP4_IFN	T_NK	original	STAT1
+3CA_CD8_MP4_IFN	T_NK	original	PLSCR1
+3CA_CD8_MP4_IFN	T_NK	original	SAMD9L
+3CA_CD8_MP4_IFN	T_NK	original	TNFSF10
+3CA_CD8_MP4_IFN	T_NK	original	IFI35
+3CA_CD8_MP4_IFN	T_NK	original	IFIT1
+3CA_CD8_MP4_IFN	T_NK	original	GBP1
+3CA_CD8_MP4_IFN	T_NK	original	HERC5
+3CA_CD8_MP4_IFN	T_NK	original	ISG20
+3CA_CD8_MP4_IFN	T_NK	original	USP18
+3CA_CD8_MP4_IFN	T_NK	original	IFI44
+3CA_CD8_MP4_IFN	T_NK	original	IFIT2
+3CA_CD8_MP4_IFN	T_NK	original	IRF7
+3CA_CD8_MP4_IFN	T_NK	original	NT5C3A
+3CA_CD8_MP4_IFN	T_NK	original	SAMD9
+3CA_CD8_MP4_IFN	T_NK	original	TRIM22
+3CA_CD8_MP4_IFN	T_NK	original	UBE2L6
+3CA_CD8_MP4_IFN	T_NK	original	EPSTI1
+3CA_CD8_MP4_IFN	T_NK	original	MX2
+3CA_CD8_MP4_IFN	T_NK	original	BST2
+3CA_CD8_MP4_IFN	T_NK	original	EIF2AK2
+3CA_CD8_MP4_IFN	T_NK	original	OAS3
+3CA_CD8_MP4_IFN	T_NK	original	XAF1
+3CA_CD8_MP4_IFN	T_NK	original	CMPK2
+3CA_CD8_MP4_IFN	T_NK	original	MT2A
+3CA_CD8_MP4_IFN	T_NK	original	PPM1K
+3CA_CD8_MP4_IFN	T_NK	original	PARP14
+3CA_CD8_MP4_IFN	T_NK	original	OAS2
+3CA_CD8_MP4_IFN	T_NK	original	IFI16
+3CA_CD8_MP4_IFN	T_NK	original	LGALS9
+3CA_CD8_MP4_IFN	T_NK	original	NMI
+3CA_CD8_MP4_IFN	T_NK	original	PARP9
+3CA_CD8_MP4_IFN	T_NK	original	CD38
+3CA_CD8_MP4_IFN	T_NK	original	HELZ2
+3CA_CD8_MP4_IFN	T_NK	original	LAP3
+3CA_CD8_MP4_IFN	T_NK	original	LY6E
+3CA_CD8_MP4_IFN	T_NK	original	SP110
+3CA_CD8_MP4_IFN	T_NK	original	IFIH1
+3CA_CD8_MP4_IFN	T_NK	original	SAT1
+3CA_CD8_MP4_IFN	T_NK	original	TYMP
+3CA_CD8_MP4_IFN	T_NK	original	DDX58
+3CA_CD8_MP4_IFN	T_NK	original	ZBP1
+3CA_Fib_MP20_MHCII	stroma	pruned_noCRC	COL8A1
+3CA_Fib_MP20_MHCII	stroma	pruned_noCRC	MAP1B
+3CA_Fib_MP20_MHCII	stroma	pruned_noCRC	IGFBP5
+3CA_Fib_MP20_MHCII	stroma	pruned_noCRC	NES
+3CA_Fib_MP20_MHCII	stroma	pruned_noCRC	LGI4
+3CA_Fib_MP20_MHCII	stroma	pruned_noCRC	PAPPA
+3CA_Fib_MP20_MHCII	stroma	pruned_noCRC	PTN
+3CA_Fib_MP20_MHCII	stroma	pruned_noCRC	SLC22A17
+3CA_Fib_MP20_MHCII	stroma	pruned_noCRC	FXYD1
+3CA_Fib_MP20_MHCII	stroma	pruned_noCRC	CRYAB
+3CA_Fib_MP20_MHCII	stroma	pruned_noCRC	VWA1
+3CA_Fib_MP20_MHCII	stroma	pruned_noCRC	PDLIM4
+3CA_Fib_MP20_MHCII	stroma	pruned_noCRC	PMEPA1
+3CA_Fib_MP20_MHCII	stroma	pruned_noCRC	PDGFA
+3CA_Fib_MP20_MHCII	stroma	pruned_noCRC	CTNNAL1
+3CA_Fib_MP20_MHCII	stroma	pruned_noCRC	MEF2C
+3CA_Fib_MP20_MHCII	stroma	pruned_noCRC	FSTL3
+3CA_Fib_MP20_MHCII	stroma	original	CRYAB
+3CA_Fib_MP20_MHCII	stroma	original	HLA-DRA
+3CA_Fib_MP20_MHCII	stroma	original	HLA-DRB1
+3CA_Fib_MP20_MHCII	stroma	original	CLU
+3CA_Fib_MP20_MHCII	stroma	original	HLA-DPA1
+3CA_Fib_MP20_MHCII	stroma	original	ALDH1A1
+3CA_Fib_MP20_MHCII	stroma	original	AP1S2
+3CA_Fib_MP20_MHCII	stroma	original	CD74
+3CA_Fib_MP20_MHCII	stroma	original	HLA-DPB1
+3CA_Fib_MP20_MHCII	stroma	original	PMEPA1
+3CA_Fib_MP20_MHCII	stroma	original	RCAN1
+3CA_Fib_MP20_MHCII	stroma	original	FABP5
+3CA_Fib_MP20_MHCII	stroma	original	GPM6B
+3CA_Fib_MP20_MHCII	stroma	original	VWA1
+3CA_Fib_MP20_MHCII	stroma	original	CTNNAL1
+3CA_Fib_MP20_MHCII	stroma	original	FXYD1
+3CA_Fib_MP20_MHCII	stroma	original	HBEGF
+3CA_Fib_MP20_MHCII	stroma	original	HLA-DMA
+3CA_Fib_MP20_MHCII	stroma	original	SEMA3B
+3CA_Fib_MP20_MHCII	stroma	original	SPP1
+3CA_Fib_MP20_MHCII	stroma	original	CD9
+3CA_Fib_MP20_MHCII	stroma	original	FSTL3
+3CA_Fib_MP20_MHCII	stroma	original	GPC1
+3CA_Fib_MP20_MHCII	stroma	original	HLA-DRB5
+3CA_Fib_MP20_MHCII	stroma	original	IGFBP5
+3CA_Fib_MP20_MHCII	stroma	original	ITGB8
+3CA_Fib_MP20_MHCII	stroma	original	LGI4
+3CA_Fib_MP20_MHCII	stroma	original	MAP1B
+3CA_Fib_MP20_MHCII	stroma	original	NES
+3CA_Fib_MP20_MHCII	stroma	original	PAPPA
+3CA_Fib_MP20_MHCII	stroma	original	PDLIM4
+3CA_Fib_MP20_MHCII	stroma	original	S100B
+3CA_Fib_MP20_MHCII	stroma	original	SLC22A17
+3CA_Fib_MP20_MHCII	stroma	original	TMEM176B
+3CA_Fib_MP20_MHCII	stroma	original	TGFBI
+3CA_Fib_MP20_MHCII	stroma	original	PTN
+3CA_Fib_MP20_MHCII	stroma	original	PLP1
+3CA_Fib_MP20_MHCII	stroma	original	STMN1
+3CA_Fib_MP20_MHCII	stroma	original	OCIAD2
+3CA_Fib_MP20_MHCII	stroma	original	TSPAN15
+3CA_Fib_MP20_MHCII	stroma	original	RDX
+3CA_Fib_MP20_MHCII	stroma	original	MARCKSL1
+3CA_Fib_MP20_MHCII	stroma	original	ARHGAP15
+3CA_Fib_MP20_MHCII	stroma	original	FAM107B
+3CA_Fib_MP20_MHCII	stroma	original	PDGFA
+3CA_Fib_MP20_MHCII	stroma	original	COL8A1
+3CA_Fib_MP20_MHCII	stroma	original	RASSF4
+3CA_Fib_MP20_MHCII	stroma	original	MEF2C
+3CA_Fib_MP20_MHCII	stroma	original	ENDOD1
+3CA_Fib_MP20_MHCII	stroma	original	SORBS2
+3CA_Fib_MP4_Stress	stroma	pruned_noCRC	ADAMTS1
+3CA_Fib_MP4_Stress	stroma	pruned_noCRC	ID1
+3CA_Fib_MP4_Stress	stroma	pruned_noCRC	CYR61
+3CA_Fib_MP4_Stress	stroma	pruned_noCRC	GEM
+3CA_Fib_MP4_Stress	stroma	pruned_noCRC	CCL2
+3CA_Fib_MP4_Stress	stroma	original	ATF3
+3CA_Fib_MP4_Stress	stroma	original	FOSB
+3CA_Fib_MP4_Stress	stroma	original	ZFP36
+3CA_Fib_MP4_Stress	stroma	original	BTG2
+3CA_Fib_MP4_Stress	stroma	original	NR4A1
+3CA_Fib_MP4_Stress	stroma	original	EGR1
+3CA_Fib_MP4_Stress	stroma	original	DNAJB1
+3CA_Fib_MP4_Stress	stroma	original	SOCS3
+3CA_Fib_MP4_Stress	stroma	original	IER2
+3CA_Fib_MP4_Stress	stroma	original	IER3
+3CA_Fib_MP4_Stress	stroma	original	IRF1
+3CA_Fib_MP4_Stress	stroma	original	JUNB
+3CA_Fib_MP4_Stress	stroma	original	NFKBIZ
+3CA_Fib_MP4_Stress	stroma	original	FOS
+3CA_Fib_MP4_Stress	stroma	original	CDKN1A
+3CA_Fib_MP4_Stress	stroma	original	NFKBIA
+3CA_Fib_MP4_Stress	stroma	original	CCL2
+3CA_Fib_MP4_Stress	stroma	original	GEM
+3CA_Fib_MP4_Stress	stroma	original	CXCL2
+3CA_Fib_MP4_Stress	stroma	original	JUN
+3CA_Fib_MP4_Stress	stroma	original	KLF4
+3CA_Fib_MP4_Stress	stroma	original	C11ORF96
+3CA_Fib_MP4_Stress	stroma	original	CSRNP1
+3CA_Fib_MP4_Stress	stroma	original	GADD45B
+3CA_Fib_MP4_Stress	stroma	original	NR4A2
+3CA_Fib_MP4_Stress	stroma	original	MAFF
+3CA_Fib_MP4_Stress	stroma	original	PPP1R15A
+3CA_Fib_MP4_Stress	stroma	original	SERTAD1
+3CA_Fib_MP4_Stress	stroma	original	CCNL1
+3CA_Fib_MP4_Stress	stroma	original	MYC
+3CA_Fib_MP4_Stress	stroma	original	HSPA1B
+3CA_Fib_MP4_Stress	stroma	original	NAMPT
+3CA_Fib_MP4_Stress	stroma	original	DUSP1
+3CA_Fib_MP4_Stress	stroma	original	HSPA1A
+3CA_Fib_MP4_Stress	stroma	original	SOD2
+3CA_Fib_MP4_Stress	stroma	original	DNAJA1
+3CA_Fib_MP4_Stress	stroma	original	HES1
+3CA_Fib_MP4_Stress	stroma	original	ICAM1
+3CA_Fib_MP4_Stress	stroma	original	MCL1
+3CA_Fib_MP4_Stress	stroma	original	IL6
+3CA_Fib_MP4_Stress	stroma	original	ADAMTS1
+3CA_Fib_MP4_Stress	stroma	original	KDM6B
+3CA_Fib_MP4_Stress	stroma	original	ID1
+3CA_Fib_MP4_Stress	stroma	original	ID2
+3CA_Fib_MP4_Stress	stroma	original	HSPH1
+3CA_Fib_MP4_Stress	stroma	original	TNFAIP3
+3CA_Fib_MP4_Stress	stroma	original	CYR61
+3CA_Fib_MP4_Stress	stroma	original	BAG3
+3CA_Fib_MP4_Stress	stroma	original	SAT1
+3CA_Fib_MP4_Stress	stroma	original	BRD2
+3CA_Fib_MP7_IFN	stroma	pruned_noCRC	CCL11
+3CA_Fib_MP7_IFN	stroma	pruned_noCRC	MMP11
+3CA_Fib_MP7_IFN	stroma	pruned_noCRC	VCAM1
+3CA_Fib_MP7_IFN	stroma	pruned_noCRC	IFI27
+3CA_Fib_MP7_IFN	stroma	pruned_noCRC	CCL2
+3CA_Fib_MP7_IFN	stroma	pruned_noCRC	APOL1
+3CA_Fib_MP7_IFN	stroma	pruned_noCRC	HAPLN3
+3CA_Fib_MP7_IFN	stroma	original	ISG15
+3CA_Fib_MP7_IFN	stroma	original	IFIT3
+3CA_Fib_MP7_IFN	stroma	original	LAP3
+3CA_Fib_MP7_IFN	stroma	original	IFI44L
+3CA_Fib_MP7_IFN	stroma	original	IFI6
+3CA_Fib_MP7_IFN	stroma	original	MX1
+3CA_Fib_MP7_IFN	stroma	original	WARS
+3CA_Fib_MP7_IFN	stroma	original	TNFSF10
+3CA_Fib_MP7_IFN	stroma	original	EPSTI1
+3CA_Fib_MP7_IFN	stroma	original	GBP1
+3CA_Fib_MP7_IFN	stroma	original	IFI35
+3CA_Fib_MP7_IFN	stroma	original	IFIT1
+3CA_Fib_MP7_IFN	stroma	original	PSMB9
+3CA_Fib_MP7_IFN	stroma	original	BST2
+3CA_Fib_MP7_IFN	stroma	original	CXCL10
+3CA_Fib_MP7_IFN	stroma	original	UBE2L6
+3CA_Fib_MP7_IFN	stroma	original	OAS1
+3CA_Fib_MP7_IFN	stroma	original	PARP14
+3CA_Fib_MP7_IFN	stroma	original	ISG20
+3CA_Fib_MP7_IFN	stroma	original	STAT1
+3CA_Fib_MP7_IFN	stroma	original	TNFSF13B
+3CA_Fib_MP7_IFN	stroma	original	GBP2
+3CA_Fib_MP7_IFN	stroma	original	CCL2
+3CA_Fib_MP7_IFN	stroma	original	IFITM1
+3CA_Fib_MP7_IFN	stroma	original	PLSCR1
+3CA_Fib_MP7_IFN	stroma	original	RSAD2
+3CA_Fib_MP7_IFN	stroma	original	CMPK2
+3CA_Fib_MP7_IFN	stroma	original	HAPLN3
+3CA_Fib_MP7_IFN	stroma	original	RARRES3
+3CA_Fib_MP7_IFN	stroma	original	TAP1
+3CA_Fib_MP7_IFN	stroma	original	CD74
+3CA_Fib_MP7_IFN	stroma	original	CTSS
+3CA_Fib_MP7_IFN	stroma	original	GBP4
+3CA_Fib_MP7_IFN	stroma	original	IFI27
+3CA_Fib_MP7_IFN	stroma	original	MMP11
+3CA_Fib_MP7_IFN	stroma	original	APOL1
+3CA_Fib_MP7_IFN	stroma	original	CXCL11
+3CA_Fib_MP7_IFN	stroma	original	CXCL9
+3CA_Fib_MP7_IFN	stroma	original	IFIT2
+3CA_Fib_MP7_IFN	stroma	original	IRF7
+3CA_Fib_MP7_IFN	stroma	original	MT2A
+3CA_Fib_MP7_IFN	stroma	original	MX2
+3CA_Fib_MP7_IFN	stroma	original	SOD2
+3CA_Fib_MP7_IFN	stroma	original	VCAM1
+3CA_Fib_MP7_IFN	stroma	original	XAF1
+3CA_Fib_MP7_IFN	stroma	original	CCL11
+3CA_Fib_MP7_IFN	stroma	original	OAS3
+3CA_Fib_MP7_IFN	stroma	original	OASL
+3CA_Fib_MP7_IFN	stroma	original	IDO1
+3CA_Fib_MP7_IFN	stroma	original	DDX58
+3CA_Fib_MP8_Myofib	stroma	pruned_noCRC	POSTN
+3CA_Fib_MP8_Myofib	stroma	pruned_noCRC	CNN1
+3CA_Fib_MP8_Myofib	stroma	pruned_noCRC	LOXL2
+3CA_Fib_MP8_Myofib	stroma	pruned_noCRC	TAGLN
+3CA_Fib_MP8_Myofib	stroma	pruned_noCRC	ACTA2
+3CA_Fib_MP8_Myofib	stroma	pruned_noCRC	COL11A1
+3CA_Fib_MP8_Myofib	stroma	pruned_noCRC	TIMP3
+3CA_Fib_MP8_Myofib	stroma	pruned_noCRC	LOX
+3CA_Fib_MP8_Myofib	stroma	pruned_noCRC	MYL9
+3CA_Fib_MP8_Myofib	stroma	pruned_noCRC	ACTG2
+3CA_Fib_MP8_Myofib	stroma	pruned_noCRC	TPM2
+3CA_Fib_MP8_Myofib	stroma	pruned_noCRC	NEXN
+3CA_Fib_MP8_Myofib	stroma	pruned_noCRC	TNC
+3CA_Fib_MP8_Myofib	stroma	pruned_noCRC	MFAP5
+3CA_Fib_MP8_Myofib	stroma	pruned_noCRC	TPM1
+3CA_Fib_MP8_Myofib	stroma	pruned_noCRC	CREB3L1
+3CA_Fib_MP8_Myofib	stroma	pruned_noCRC	SUGCT
+3CA_Fib_MP8_Myofib	stroma	pruned_noCRC	TUBB6
+3CA_Fib_MP8_Myofib	stroma	pruned_noCRC	KDELR3
+3CA_Fib_MP8_Myofib	stroma	pruned_noCRC	PDLIM7
+3CA_Fib_MP8_Myofib	stroma	original	TAGLN
+3CA_Fib_MP8_Myofib	stroma	original	CSRP1
+3CA_Fib_MP8_Myofib	stroma	original	ACTA2
+3CA_Fib_MP8_Myofib	stroma	original	KDELR3
+3CA_Fib_MP8_Myofib	stroma	original	NME1
+3CA_Fib_MP8_Myofib	stroma	original	PYCR1
+3CA_Fib_MP8_Myofib	stroma	original	SRM
+3CA_Fib_MP8_Myofib	stroma	original	TNFRSF12A
+3CA_Fib_MP8_Myofib	stroma	original	TUBA1B
+3CA_Fib_MP8_Myofib	stroma	original	C12ORF75
+3CA_Fib_MP8_Myofib	stroma	original	TUBA1C
+3CA_Fib_MP8_Myofib	stroma	original	TUBB6
+3CA_Fib_MP8_Myofib	stroma	original	COTL1
+3CA_Fib_MP8_Myofib	stroma	original	PDLIM7
+3CA_Fib_MP8_Myofib	stroma	original	POSTN
+3CA_Fib_MP8_Myofib	stroma	original	RPL22L1
+3CA_Fib_MP8_Myofib	stroma	original	LRRC59
+3CA_Fib_MP8_Myofib	stroma	original	TPM1
+3CA_Fib_MP8_Myofib	stroma	original	CNN1
+3CA_Fib_MP8_Myofib	stroma	original	CRABP2
+3CA_Fib_MP8_Myofib	stroma	original	IDH2
+3CA_Fib_MP8_Myofib	stroma	original	TPM2
+3CA_Fib_MP8_Myofib	stroma	original	CREB3L1
+3CA_Fib_MP8_Myofib	stroma	original	EIF4EBP1
+3CA_Fib_MP8_Myofib	stroma	original	MYL9
+3CA_Fib_MP8_Myofib	stroma	original	NEXN
+3CA_Fib_MP8_Myofib	stroma	original	TGFBI
+3CA_Fib_MP8_Myofib	stroma	original	ACTG2
+3CA_Fib_MP8_Myofib	stroma	original	CKAP4
+3CA_Fib_MP8_Myofib	stroma	original	GJB2
+3CA_Fib_MP8_Myofib	stroma	original	LOXL2
+3CA_Fib_MP8_Myofib	stroma	original	PPP1R14B
+3CA_Fib_MP8_Myofib	stroma	original	STMN1
+3CA_Fib_MP8_Myofib	stroma	original	TUBB2A
+3CA_Fib_MP8_Myofib	stroma	original	C5ORF46
+3CA_Fib_MP8_Myofib	stroma	original	FSCN1
+3CA_Fib_MP8_Myofib	stroma	original	GLIPR1
+3CA_Fib_MP8_Myofib	stroma	original	LOX
+3CA_Fib_MP8_Myofib	stroma	original	SEC13
+3CA_Fib_MP8_Myofib	stroma	original	SUGCT
+3CA_Fib_MP8_Myofib	stroma	original	TUBA1A
+3CA_Fib_MP8_Myofib	stroma	original	MFAP5
+3CA_Fib_MP8_Myofib	stroma	original	GLIPR2
+3CA_Fib_MP8_Myofib	stroma	original	TNC
+3CA_Fib_MP8_Myofib	stroma	original	SMYD3
+3CA_Fib_MP8_Myofib	stroma	original	ALDH1B1
+3CA_Fib_MP8_Myofib	stroma	original	ZYX
+3CA_Fib_MP8_Myofib	stroma	original	TIMP3
+3CA_Fib_MP8_Myofib	stroma	original	COL11A1
+3CA_Fib_MP8_Myofib	stroma	original	YIF1A
+3CA_Mac_MP4_IFN	myeloid	pruned_noCRC	IL4I1
+3CA_Mac_MP4_IFN	myeloid	pruned_noCRC	CXCL9
+3CA_Mac_MP4_IFN	myeloid	pruned_noCRC	TNFSF13B
+3CA_Mac_MP4_IFN	myeloid	pruned_noCRC	CCL8
+3CA_Mac_MP4_IFN	myeloid	pruned_noCRC	ANKRD22
+3CA_Mac_MP4_IFN	myeloid	pruned_noCRC	CXCL10
+3CA_Mac_MP4_IFN	myeloid	pruned_noCRC	IDO1
+3CA_Mac_MP4_IFN	myeloid	pruned_noCRC	CCL2
+3CA_Mac_MP4_IFN	myeloid	pruned_noCRC	APOBEC3A
+3CA_Mac_MP4_IFN	myeloid	original	CXCL10
+3CA_Mac_MP4_IFN	myeloid	original	ISG15
+3CA_Mac_MP4_IFN	myeloid	original	GBP1
+3CA_Mac_MP4_IFN	myeloid	original	IFIT3
+3CA_Mac_MP4_IFN	myeloid	original	MX1
+3CA_Mac_MP4_IFN	myeloid	original	TNFSF10
+3CA_Mac_MP4_IFN	myeloid	original	IFIT2
+3CA_Mac_MP4_IFN	myeloid	original	ISG20
+3CA_Mac_MP4_IFN	myeloid	original	EPSTI1
+3CA_Mac_MP4_IFN	myeloid	original	GBP5
+3CA_Mac_MP4_IFN	myeloid	original	IFI35
+3CA_Mac_MP4_IFN	myeloid	original	IFIT1
+3CA_Mac_MP4_IFN	myeloid	original	IFI44L
+3CA_Mac_MP4_IFN	myeloid	original	STAT1
+3CA_Mac_MP4_IFN	myeloid	original	CXCL11
+3CA_Mac_MP4_IFN	myeloid	original	GBP4
+3CA_Mac_MP4_IFN	myeloid	original	IL4I1
+3CA_Mac_MP4_IFN	myeloid	original	RSAD2
+3CA_Mac_MP4_IFN	myeloid	original	IFI6
+3CA_Mac_MP4_IFN	myeloid	original	IFITM1
+3CA_Mac_MP4_IFN	myeloid	original	SAMD9L
+3CA_Mac_MP4_IFN	myeloid	original	UBE2L6
+3CA_Mac_MP4_IFN	myeloid	original	CXCL9
+3CA_Mac_MP4_IFN	myeloid	original	IFITM3
+3CA_Mac_MP4_IFN	myeloid	original	OAS1
+3CA_Mac_MP4_IFN	myeloid	original	TAP1
+3CA_Mac_MP4_IFN	myeloid	original	VAMP5
+3CA_Mac_MP4_IFN	myeloid	original	APOBEC3A
+3CA_Mac_MP4_IFN	myeloid	original	LAP3
+3CA_Mac_MP4_IFN	myeloid	original	WARS
+3CA_Mac_MP4_IFN	myeloid	original	IRF7
+3CA_Mac_MP4_IFN	myeloid	original	PARP14
+3CA_Mac_MP4_IFN	myeloid	original	MX2
+3CA_Mac_MP4_IFN	myeloid	original	PPA1
+3CA_Mac_MP4_IFN	myeloid	original	IDO1
+3CA_Mac_MP4_IFN	myeloid	original	LY6E
+3CA_Mac_MP4_IFN	myeloid	original	MT2A
+3CA_Mac_MP4_IFN	myeloid	original	ANKRD22
+3CA_Mac_MP4_IFN	myeloid	original	IFI27
+3CA_Mac_MP4_IFN	myeloid	original	CCL2
+3CA_Mac_MP4_IFN	myeloid	original	NT5C3A
+3CA_Mac_MP4_IFN	myeloid	original	PSME2
+3CA_Mac_MP4_IFN	myeloid	original	CCL8
+3CA_Mac_MP4_IFN	myeloid	original	FAM26F
+3CA_Mac_MP4_IFN	myeloid	original	PSMB9
+3CA_Mac_MP4_IFN	myeloid	original	SERPING1
+3CA_Mac_MP4_IFN	myeloid	original	GBP2
+3CA_Mac_MP4_IFN	myeloid	original	OAS2
+3CA_Mac_MP4_IFN	myeloid	original	TNFSF13B
+3CA_Mac_MP4_IFN	myeloid	original	RARRES3
+3CA_Mac_MP7_StressHSP	myeloid	pruned_noCRC	CCL3
+3CA_Mac_MP7_StressHSP	myeloid	pruned_noCRC	MAFB
+3CA_Mac_MP7_StressHSP	myeloid	pruned_noCRC	RGS2
+3CA_Mac_MP7_StressHSP	myeloid	pruned_noCRC	SGK1
+3CA_Mac_MP7_StressHSP	myeloid	pruned_noCRC	RGS1
+3CA_Mac_MP7_StressHSP	myeloid	pruned_noCRC	CCL4
+3CA_Mac_MP7_StressHSP	myeloid	pruned_noCRC	KLF4
+3CA_Mac_MP7_StressHSP	myeloid	pruned_noCRC	HSPA6
+3CA_Mac_MP7_StressHSP	myeloid	original	JUN
+3CA_Mac_MP7_StressHSP	myeloid	original	DNAJB1
+3CA_Mac_MP7_StressHSP	myeloid	original	HSPA1B
+3CA_Mac_MP7_StressHSP	myeloid	original	HSPA1A
+3CA_Mac_MP7_StressHSP	myeloid	original	FOS
+3CA_Mac_MP7_StressHSP	myeloid	original	GADD45B
+3CA_Mac_MP7_StressHSP	myeloid	original	HSPH1
+3CA_Mac_MP7_StressHSP	myeloid	original	HSPA6
+3CA_Mac_MP7_StressHSP	myeloid	original	RGS2
+3CA_Mac_MP7_StressHSP	myeloid	original	HSPB1
+3CA_Mac_MP7_StressHSP	myeloid	original	IER2
+3CA_Mac_MP7_StressHSP	myeloid	original	RHOB
+3CA_Mac_MP7_StressHSP	myeloid	original	ATF3
+3CA_Mac_MP7_StressHSP	myeloid	original	BAG3
+3CA_Mac_MP7_StressHSP	myeloid	original	EGR1
+3CA_Mac_MP7_StressHSP	myeloid	original	HSPD1
+3CA_Mac_MP7_StressHSP	myeloid	original	HSP90AA1
+3CA_Mac_MP7_StressHSP	myeloid	original	DNAJA4
+3CA_Mac_MP7_StressHSP	myeloid	original	FOSB
+3CA_Mac_MP7_StressHSP	myeloid	original	NR4A1
+3CA_Mac_MP7_StressHSP	myeloid	original	JUNB
+3CA_Mac_MP7_StressHSP	myeloid	original	DNAJA1
+3CA_Mac_MP7_StressHSP	myeloid	original	KLF6
+3CA_Mac_MP7_StressHSP	myeloid	original	SGK1
+3CA_Mac_MP7_StressHSP	myeloid	original	DUSP1
+3CA_Mac_MP7_StressHSP	myeloid	original	IER5
+3CA_Mac_MP7_StressHSP	myeloid	original	MAFB
+3CA_Mac_MP7_StressHSP	myeloid	original	RGS1
+3CA_Mac_MP7_StressHSP	myeloid	original	ZFP36L2
+3CA_Mac_MP7_StressHSP	myeloid	original	KLF2
+3CA_Mac_MP7_StressHSP	myeloid	original	HSP90AB1
+3CA_Mac_MP7_StressHSP	myeloid	original	HSPE1
+3CA_Mac_MP7_StressHSP	myeloid	original	KLF4
+3CA_Mac_MP7_StressHSP	myeloid	original	TSC22D3
+3CA_Mac_MP7_StressHSP	myeloid	original	ZFAND2A
+3CA_Mac_MP7_StressHSP	myeloid	original	CCL3
+3CA_Mac_MP7_StressHSP	myeloid	original	HSPA8
+3CA_Mac_MP7_StressHSP	myeloid	original	CCL4
+3CA_Mac_MP7_StressHSP	myeloid	original	CLK1
+3CA_Mac_MP7_StressHSP	myeloid	original	DDIT4
+3CA_Mac_MP7_StressHSP	myeloid	original	NR4A2
+3CA_Mac_MP7_StressHSP	myeloid	original	PPP1R15A
+3CA_Mac_MP7_StressHSP	myeloid	original	UBC
+3CA_Mac_MP7_StressHSP	myeloid	original	BTG2
+3CA_Mac_MP7_StressHSP	myeloid	original	CACYBP
+3CA_Mac_MP7_StressHSP	myeloid	original	CXCR4
+3CA_Mac_MP7_StressHSP	myeloid	original	ZFP36
+3CA_Mac_MP7_StressHSP	myeloid	original	MALAT1
+3CA_Mac_MP7_StressHSP	myeloid	original	FKBP4
+3CA_Mac_MP7_StressHSP	myeloid	original	PMAIP1
+Bagaev_Granulocyte_traffic	Neutrophil	pruned_noCRC	CXCR1
+Bagaev_Granulocyte_traffic	Neutrophil	pruned_noCRC	CXCR2
+Bagaev_Granulocyte_traffic	Neutrophil	pruned_noCRC	CXCL8
+Bagaev_Granulocyte_traffic	Neutrophil	pruned_noCRC	CCR3
+Bagaev_Granulocyte_traffic	Neutrophil	pruned_noCRC	CXCL1
+Bagaev_Granulocyte_traffic	Neutrophil	original	CXCL8
+Bagaev_Granulocyte_traffic	Neutrophil	original	CXCL1
+Bagaev_Granulocyte_traffic	Neutrophil	original	CXCL2
+Bagaev_Granulocyte_traffic	Neutrophil	original	CXCL5
+Bagaev_Granulocyte_traffic	Neutrophil	original	CCL11
+Bagaev_Granulocyte_traffic	Neutrophil	original	KITLG
+Bagaev_Granulocyte_traffic	Neutrophil	original	CXCR1
+Bagaev_Granulocyte_traffic	Neutrophil	original	CXCR2
+Bagaev_Granulocyte_traffic	Neutrophil	original	CCR3
+Fibroblast S01	stroma	pruned_noCRC	NES
+Fibroblast S01	stroma	pruned_noCRC	PDLIM3
+Fibroblast S01	stroma	pruned_noCRC	TPM2
+Fibroblast S01	stroma	pruned_noCRC	HSPB7
+Fibroblast S01	stroma	pruned_noCRC	DES
+Fibroblast S01	stroma	pruned_noCRC	IGDCC4
+Fibroblast S01	stroma	pruned_noCRC	HSPB2
+Fibroblast S01	stroma	pruned_noCRC	FLNC
+Fibroblast S01	stroma	pruned_noCRC	AGT
+Fibroblast S01	stroma	pruned_noCRC	SEMA6C
+Fibroblast S01	stroma	pruned_noCRC	HRC
+Fibroblast S01	stroma	pruned_noCRC	MAP3K7CL
+Fibroblast S01	stroma	pruned_noCRC	SCN1B
+Fibroblast S01	stroma	pruned_noCRC	THBS4
+Fibroblast S01	stroma	pruned_noCRC	MEF2C
+Fibroblast S01	stroma	pruned_noCRC	MYL3
+Fibroblast S01	stroma	original	TNNI1
+Fibroblast S01	stroma	original	TTN
+Fibroblast S01	stroma	original	STAC3
+Fibroblast S01	stroma	original	SMPX
+Fibroblast S01	stroma	original	APOBEC2
+Fibroblast S01	stroma	original	MYLK2
+Fibroblast S01	stroma	original	ACTN2
+Fibroblast S01	stroma	original	FITM1
+Fibroblast S01	stroma	original	NMRK2
+Fibroblast S01	stroma	original	MYL3
+Fibroblast S01	stroma	original	ACTC1
+Fibroblast S01	stroma	original	TRIM54
+Fibroblast S01	stroma	original	SPTB
+Fibroblast S01	stroma	original	CACNG1
+Fibroblast S01	stroma	original	NEB
+Fibroblast S01	stroma	original	ASB5
+Fibroblast S01	stroma	original	TRIM63
+Fibroblast S01	stroma	original	MYOM1
+Fibroblast S01	stroma	original	TMOD4
+Fibroblast S01	stroma	original	TRIM72
+Fibroblast S01	stroma	original	SYNPO2L
+Fibroblast S01	stroma	original	DUSP13
+Fibroblast S01	stroma	original	MYBPH
+Fibroblast S01	stroma	original	MYLPF
+Fibroblast S01	stroma	original	HSPB3
+Fibroblast S01	stroma	original	CHRNA1
+Fibroblast S01	stroma	original	DES
+Fibroblast S01	stroma	original	CTRB2
+Fibroblast S01	stroma	original	SMTNL2
+Fibroblast S01	stroma	original	FLNC
+Fibroblast S01	stroma	original	HSPB7
+Fibroblast S01	stroma	original	RAPSN
+Fibroblast S01	stroma	original	HRC
+Fibroblast S01	stroma	original	CPA1
+Fibroblast S01	stroma	original	CASQ2
+Fibroblast S01	stroma	original	KLHL31
+Fibroblast S01	stroma	original	HSPB2.C11orf52
+Fibroblast S01	stroma	original	FNDC5
+Fibroblast S01	stroma	original	MAP3K7CL
+Fibroblast S01	stroma	original	MYH3
+Fibroblast S01	stroma	original	BIN1
+Fibroblast S01	stroma	original	TPM2
+Fibroblast S01	stroma	original	PDLIM3
+Fibroblast S01	stroma	original	MEF2C
+Fibroblast S01	stroma	original	SRPK3
+Fibroblast S01	stroma	original	HSPB2
+Fibroblast S01	stroma	original	SEMA6C
+Fibroblast S01	stroma	original	FABP3
+Fibroblast S01	stroma	original	SCN1B
+Fibroblast S01	stroma	original	TUBA8
+Fibroblast S01	stroma	original	NES
+Fibroblast S01	stroma	original	PKIA
+Fibroblast S01	stroma	original	SCT
+Fibroblast S01	stroma	original	MRLN
+Fibroblast S01	stroma	original	CTRC
+Fibroblast S01	stroma	original	PRUNE2
+Fibroblast S01	stroma	original	IGDCC4
+Fibroblast S01	stroma	original	ASB2
+Fibroblast S01	stroma	original	USP13
+Fibroblast S01	stroma	original	PITX2
+Fibroblast S01	stroma	original	THBS4
+Fibroblast S01	stroma	original	LGI1
+Fibroblast S01	stroma	original	AGT
+Fibroblast S01	stroma	original	TNNT2
+Fibroblast S01	stroma	original	CFAP61
+Fibroblast S01	stroma	original	CELA2A
+Fibroblast S01	stroma	original	PYDC1
+Fibroblast S01	stroma	original	MYLK4
+Fibroblast S01	stroma	original	MUM1L1
+Fibroblast S01	stroma	original	ESRRG
+Fibroblast S01	stroma	original	ADGRA1
+Fibroblast S01	stroma	original	PRSS1
+Fibroblast S01	stroma	original	GP2
+Fibroblast S07	stroma	pruned_noCRC	LGI2
+Fibroblast S07	stroma	pruned_noCRC	VCAM1
+Fibroblast S07	stroma	pruned_noCRC	TGM2
+Fibroblast S07	stroma	pruned_noCRC	C3
+Fibroblast S07	stroma	pruned_noCRC	MDGA1
+Fibroblast S07	stroma	original	FAM78A
+Fibroblast S07	stroma	original	IL16
+Fibroblast S07	stroma	original	CYTH4
+Fibroblast S07	stroma	original	SELPLG
+Fibroblast S07	stroma	original	CCL5
+Fibroblast S07	stroma	original	CXorf21
+Fibroblast S07	stroma	original	EVI2A
+Fibroblast S07	stroma	original	PIK3CD
+Fibroblast S07	stroma	original	DOCK10
+Fibroblast S07	stroma	original	FERMT3
+Fibroblast S07	stroma	original	WIPF1
+Fibroblast S07	stroma	original	FCMR
+Fibroblast S07	stroma	original	CST7
+Fibroblast S07	stroma	original	RNASE6
+Fibroblast S07	stroma	original	FOXP3
+Fibroblast S07	stroma	original	APBB1IP
+Fibroblast S07	stroma	original	CPNE5
+Fibroblast S07	stroma	original	FYB
+Fibroblast S07	stroma	original	SEPT6
+Fibroblast S07	stroma	original	ITGA4
+Fibroblast S07	stroma	original	HAVCR2
+Fibroblast S07	stroma	original	LYL1
+Fibroblast S07	stroma	original	AIF1
+Fibroblast S07	stroma	original	FPR3
+Fibroblast S07	stroma	original	CSF1R
+Fibroblast S07	stroma	original	GIMAP1.GIMAP5
+Fibroblast S07	stroma	original	TNFRSF4
+Fibroblast S07	stroma	original	CD300A
+Fibroblast S07	stroma	original	VCAM1
+Fibroblast S07	stroma	original	RASSF2
+Fibroblast S07	stroma	original	PLD4
+Fibroblast S07	stroma	original	SLC7A7
+Fibroblast S07	stroma	original	LY96
+Fibroblast S07	stroma	original	RGS1
+Fibroblast S07	stroma	original	CTD.2207O23.3
+Fibroblast S07	stroma	original	CD14
+Fibroblast S07	stroma	original	CCL4L2
+Fibroblast S07	stroma	original	IFFO1
+Fibroblast S07	stroma	original	GCSAM
+Fibroblast S07	stroma	original	MMP25
+Fibroblast S07	stroma	original	ARHGEF6
+Fibroblast S07	stroma	original	FNBP1
+Fibroblast S07	stroma	original	GNG2
+Fibroblast S07	stroma	original	FCGR2A
+Fibroblast S07	stroma	original	TNFRSF8
+Fibroblast S07	stroma	original	ADORA3
+Fibroblast S07	stroma	original	PTGDR
+Fibroblast S07	stroma	original	MS4A7
+Fibroblast S07	stroma	original	MMP9
+Fibroblast S07	stroma	original	MYO7A
+Fibroblast S07	stroma	original	ANKRD33B
+Fibroblast S07	stroma	original	CCL22
+Fibroblast S07	stroma	original	IL24
+Fibroblast S07	stroma	original	FXYD7
+Fibroblast S07	stroma	original	ZNF804A
+Fibroblast S07	stroma	original	CCL3L3
+Fibroblast S07	stroma	original	HRH2
+Fibroblast S07	stroma	original	MS4A14
+Fibroblast S07	stroma	original	C3
+Fibroblast S07	stroma	original	PHF11
+Fibroblast S07	stroma	original	LGI2
+Fibroblast S07	stroma	original	PLEKHF1
+Fibroblast S07	stroma	original	CTRL
+Fibroblast S07	stroma	original	TGM2
+Fibroblast S07	stroma	original	TBC1D22A
+Fibroblast S07	stroma	original	EMP3
+Fibroblast S07	stroma	original	MDGA1
+Fibroblast S07	stroma	original	C4B
+Fibroblast S07	stroma	original	C4A
+Fibroblast S07	stroma	original	MGAT2
+Fibroblast S07	stroma	original	PGLYRP2
+Fibroblast S07	stroma	original	CHMP4A
+Fibroblast S07	stroma	original	GLYATL2
+Jiang2018_TIDE_Tex	T_NK	pruned_noCRC	SAMD3
+Jiang2018_TIDE_Tex	T_NK	pruned_noCRC	CCL5
+Jiang2018_TIDE_Tex	T_NK	pruned_noCRC	CD69
+Jiang2018_TIDE_Tex	T_NK	pruned_noCRC	ABCB1
+Jiang2018_TIDE_Tex	T_NK	pruned_noCRC	CCL4
+Jiang2018_TIDE_Tex	T_NK	pruned_noCRC	RNF166
+Jiang2018_TIDE_Tex	T_NK	pruned_noCRC	RGS1
+Jiang2018_TIDE_Tex	T_NK	pruned_noCRC	BTG1
+Jiang2018_TIDE_Tex	T_NK	pruned_noCRC	TNFAIP3
+Jiang2018_TIDE_Tex	T_NK	pruned_noCRC	ABI3
+Jiang2018_TIDE_Tex	T_NK	original	HSPA1B
+Jiang2018_TIDE_Tex	T_NK	original	HSPA1A
+Jiang2018_TIDE_Tex	T_NK	original	NR4A2
+Jiang2018_TIDE_Tex	T_NK	original	RGS1
+Jiang2018_TIDE_Tex	T_NK	original	TNFAIP3
+Jiang2018_TIDE_Tex	T_NK	original	CAMK2N1
+Jiang2018_TIDE_Tex	T_NK	original	DUSP1
+Jiang2018_TIDE_Tex	T_NK	original	NR4A3
+Jiang2018_TIDE_Tex	T_NK	original	IFIT3
+Jiang2018_TIDE_Tex	T_NK	original	IFIT1B
+Jiang2018_TIDE_Tex	T_NK	original	FOSB
+Jiang2018_TIDE_Tex	T_NK	original	CCL5
+Jiang2018_TIDE_Tex	T_NK	original	SAMD3
+Jiang2018_TIDE_Tex	T_NK	original	CCL3L3
+Jiang2018_TIDE_Tex	T_NK	original	MACC1
+Jiang2018_TIDE_Tex	T_NK	original	VPS37B
+Jiang2018_TIDE_Tex	T_NK	original	TF
+Jiang2018_TIDE_Tex	T_NK	original	DSEL
+Jiang2018_TIDE_Tex	T_NK	original	SPATA20
+Jiang2018_TIDE_Tex	T_NK	original	ADSSL1
+Jiang2018_TIDE_Tex	T_NK	original	DHX58
+Jiang2018_TIDE_Tex	T_NK	original	SPP1
+Jiang2018_TIDE_Tex	T_NK	original	TRIM15
+Jiang2018_TIDE_Tex	T_NK	original	DUSP26
+Jiang2018_TIDE_Tex	T_NK	original	ABI3
+Jiang2018_TIDE_Tex	T_NK	original	SFN
+Jiang2018_TIDE_Tex	T_NK	original	C1QC
+Jiang2018_TIDE_Tex	T_NK	original	RTP4
+Jiang2018_TIDE_Tex	T_NK	original	JUN
+Jiang2018_TIDE_Tex	T_NK	original	BCKDHB
+Jiang2018_TIDE_Tex	T_NK	original	CCL4
+Jiang2018_TIDE_Tex	T_NK	original	POU6F1
+Jiang2018_TIDE_Tex	T_NK	original	CYSLTR2
+Jiang2018_TIDE_Tex	T_NK	original	SLC14A1
+Jiang2018_TIDE_Tex	T_NK	original	RGS16
+Jiang2018_TIDE_Tex	T_NK	original	CUEDC1
+Jiang2018_TIDE_Tex	T_NK	original	DEDD2
+Jiang2018_TIDE_Tex	T_NK	original	CPEB1
+Jiang2018_TIDE_Tex	T_NK	original	CTSS
+Jiang2018_TIDE_Tex	T_NK	original	TMEM88
+Jiang2018_TIDE_Tex	T_NK	original	FAM196B
+Jiang2018_TIDE_Tex	T_NK	original	SKI
+Jiang2018_TIDE_Tex	T_NK	original	BTG1
+Jiang2018_TIDE_Tex	T_NK	original	SYCP2L
+Jiang2018_TIDE_Tex	T_NK	original	RGS2
+Jiang2018_TIDE_Tex	T_NK	original	ABCB1
+Jiang2018_TIDE_Tex	T_NK	original	ADRB2
+Jiang2018_TIDE_Tex	T_NK	original	CD69
+Jiang2018_TIDE_Tex	T_NK	original	RNF166
+Jiang2018_TIDE_Tex	T_NK	original	TNN
+Leader2021_LCAM_hi	B	pruned_noCRC	IGHG3
+Leader2021_LCAM_hi	B	pruned_noCRC	IGHG1
+Leader2021_LCAM_hi	B	pruned_noCRC	IGHG4
+Leader2021_LCAM_hi	B	pruned_noCRC	MZB1
+Leader2021_LCAM_hi	B	pruned_noCRC	DERL3
+Leader2021_LCAM_hi	B	pruned_noCRC	FAM92B
+Leader2021_LCAM_hi	B	pruned_noCRC	JSRP1
+Leader2021_LCAM_hi	B	pruned_noCRC	LINC01485
+Leader2021_LCAM_hi	B	pruned_noCRC	SPAG4
+Leader2021_LCAM_hi	B	original	IGHG3
+Leader2021_LCAM_hi	B	original	IGHG4
+Leader2021_LCAM_hi	B	original	IGHG1
+Leader2021_LCAM_hi	B	original	MZB1
+Leader2021_LCAM_hi	B	original	FAM92B
+Leader2021_LCAM_hi	B	original	SPAG4
+Leader2021_LCAM_hi	B	original	DERL3
+Leader2021_LCAM_hi	B	original	JSRP1
+Leader2021_LCAM_hi	B	original	TBCEL
+Leader2021_LCAM_hi	B	original	LINC01485
+Leader2021_LCAM_hi	B	original	SLC2A5
+Leader2021_LCAM_hi	B	original	SPP1
+Leader2021_LCAM_hi	B	original	CCL7
+Leader2021_LCAM_hi	B	original	HAMP
+Leader2021_LCAM_hi	B	original	CXCL13
+Leader2021_LCAM_hi	B	original	ZBED2
+Leader2021_LCAM_hi	B	original	GNG4
+Leader2021_LCAM_hi	B	original	KRT86
+Leader2021_LCAM_hi	B	original	TNFRSF9
+Leader2021_LCAM_hi	B	original	LAYN
+Leader2021_LCAM_hi	B	original	GZMB
+Leader2021_LCAM_hi	B	original	KIR2DL4
+Leader2021_MoMac	myeloid	pruned_noCRC	TMIGD3
+Leader2021_MoMac	myeloid	pruned_noCRC	IGSF21
+Leader2021_MoMac	myeloid	pruned_noCRC	ADORA3
+Leader2021_MoMac	myeloid	pruned_noCRC	DNASE2B
+Leader2021_MoMac	myeloid	pruned_noCRC	ELAVL4
+Leader2021_MoMac	myeloid	pruned_noCRC	PTAFR
+Leader2021_MoMac	myeloid	pruned_noCRC	RAB42
+Leader2021_MoMac	myeloid	pruned_noCRC	EPHB2
+Leader2021_MoMac	myeloid	pruned_noCRC	SDC3
+Leader2021_MoMac	myeloid	pruned_noCRC	SLC2A5
+Leader2021_MoMac	myeloid	pruned_noCRC	PLA2G2D
+Leader2021_MoMac	myeloid	pruned_noCRC	TMEM51
+Leader2021_MoMac	myeloid	pruned_noCRC	FUCA1
+Leader2021_MoMac	myeloid	original	ISG15
+Leader2021_MoMac	myeloid	original	TNFRSF4
+Leader2021_MoMac	myeloid	original	FAM213B
+Leader2021_MoMac	myeloid	original	PER3
+Leader2021_MoMac	myeloid	original	ERRFI1
+Leader2021_MoMac	myeloid	original	ENO1
+Leader2021_MoMac	myeloid	original	SLC2A5
+Leader2021_MoMac	myeloid	original	PDPN
+Leader2021_MoMac	myeloid	original	TMEM51
+Leader2021_MoMac	myeloid	original	IGSF21
+Leader2021_MoMac	myeloid	original	PLA2G2D
+Leader2021_MoMac	myeloid	original	KIF17
+Leader2021_MoMac	myeloid	original	EPHB2
+Leader2021_MoMac	myeloid	original	ID3
+Leader2021_MoMac	myeloid	original	FUCA1
+Leader2021_MoMac	myeloid	original	PTAFR
+Leader2021_MoMac	myeloid	original	SNHG12
+Leader2021_MoMac	myeloid	original	RAB42
+Leader2021_MoMac	myeloid	original	SDC3
+Leader2021_MoMac	myeloid	original	SH3D21
+Leader2021_MoMac	myeloid	original	EVA1B
+Leader2021_MoMac	myeloid	original	RP11-69E11.4
+Leader2021_MoMac	myeloid	original	SLC2A1
+Leader2021_MoMac	myeloid	original	ELAVL4
+Leader2021_MoMac	myeloid	original	ACOT11
+Leader2021_MoMac	myeloid	original	PLPP3
+Leader2021_MoMac	myeloid	original	AK4
+Leader2021_MoMac	myeloid	original	TCTEX1D1
+Leader2021_MoMac	myeloid	original	DNAJB4
+Leader2021_MoMac	myeloid	original	DNASE2B
+Leader2021_MoMac	myeloid	original	MCOLN2
+Leader2021_MoMac	myeloid	original	MCOLN3
+Leader2021_MoMac	myeloid	original	GBP1
+Leader2021_MoMac	myeloid	original	GBP4
+Leader2021_MoMac	myeloid	original	GBP5
+Leader2021_MoMac	myeloid	original	LRRC39
+Leader2021_MoMac	myeloid	original	VCAM1
+Leader2021_MoMac	myeloid	original	TMIGD3
+Leader2021_MoMac	myeloid	original	ADORA3
+Leader2021_MoMac	myeloid	original	CTTNBP2NL
+Monocyte/macrophage S05	myeloid	pruned_noCRC	FOLR2
+Monocyte/macrophage S05	myeloid	pruned_noCRC	F13A1
+Monocyte/macrophage S05	myeloid	pruned_noCRC	LILRB5
+Monocyte/macrophage S05	myeloid	pruned_noCRC	CLEC4G
+Monocyte/macrophage S05	myeloid	pruned_noCRC	STAB1
+Monocyte/macrophage S05	myeloid	pruned_noCRC	ACSM5
+Monocyte/macrophage S05	myeloid	pruned_noCRC	CD93
+Monocyte/macrophage S05	myeloid	pruned_noCRC	FFAR3
+Monocyte/macrophage S05	myeloid	pruned_noCRC	HGF
+Monocyte/macrophage S05	myeloid	pruned_noCRC	CPM
+Monocyte/macrophage S05	myeloid	pruned_noCRC	CCL23
+Monocyte/macrophage S05	myeloid	pruned_noCRC	ENPP2
+Monocyte/macrophage S05	myeloid	pruned_noCRC	CH25H
+Monocyte/macrophage S05	myeloid	pruned_noCRC	A2M
+Monocyte/macrophage S05	myeloid	original	EMCN
+Monocyte/macrophage S05	myeloid	original	LDB2
+Monocyte/macrophage S05	myeloid	original	CD34
+Monocyte/macrophage S05	myeloid	original	S1PR1
+Monocyte/macrophage S05	myeloid	original	ARHGEF15
+Monocyte/macrophage S05	myeloid	original	CXorf36
+Monocyte/macrophage S05	myeloid	original	ADGRL4
+Monocyte/macrophage S05	myeloid	original	SEMA3G
+Monocyte/macrophage S05	myeloid	original	TEK
+Monocyte/macrophage S05	myeloid	original	CNRIP1
+Monocyte/macrophage S05	myeloid	original	ECSCR
+Monocyte/macrophage S05	myeloid	original	MYCT1
+Monocyte/macrophage S05	myeloid	original	CAV1
+Monocyte/macrophage S05	myeloid	original	AQP1
+Monocyte/macrophage S05	myeloid	original	DLC1
+Monocyte/macrophage S05	myeloid	original	ABCA6
+Monocyte/macrophage S05	myeloid	original	LHFP
+Monocyte/macrophage S05	myeloid	original	SLIT2
+Monocyte/macrophage S05	myeloid	original	GIMAP8
+Monocyte/macrophage S05	myeloid	original	CLDN5
+Monocyte/macrophage S05	myeloid	original	PALMD
+Monocyte/macrophage S05	myeloid	original	CD93
+Monocyte/macrophage S05	myeloid	original	CCDC80
+Monocyte/macrophage S05	myeloid	original	PCOLCE2
+Monocyte/macrophage S05	myeloid	original	A2M
+Monocyte/macrophage S05	myeloid	original	ENPP2
+Monocyte/macrophage S05	myeloid	original	KLHL4
+Monocyte/macrophage S05	myeloid	original	SYNE3
+Monocyte/macrophage S05	myeloid	original	SRPX
+Monocyte/macrophage S05	myeloid	original	CD248
+Monocyte/macrophage S05	myeloid	original	ACSM5
+Monocyte/macrophage S05	myeloid	original	GNG2
+Monocyte/macrophage S05	myeloid	original	C10orf128
+Monocyte/macrophage S05	myeloid	original	ZFPM2
+Monocyte/macrophage S05	myeloid	original	CEP112
+Monocyte/macrophage S05	myeloid	original	GJA5
+Monocyte/macrophage S05	myeloid	original	CCL23
+Monocyte/macrophage S05	myeloid	original	RDH5
+Monocyte/macrophage S05	myeloid	original	FOLR2
+Monocyte/macrophage S05	myeloid	original	CLEC4G
+Monocyte/macrophage S05	myeloid	original	NES
+Monocyte/macrophage S05	myeloid	original	ABC7.42404400C24.1
+Monocyte/macrophage S05	myeloid	original	CAT
+Monocyte/macrophage S05	myeloid	original	LILRB5
+Monocyte/macrophage S05	myeloid	original	F13A1
+Monocyte/macrophage S05	myeloid	original	HSD11B1
+Monocyte/macrophage S05	myeloid	original	LRRC32
+Monocyte/macrophage S05	myeloid	original	NDNF
+Monocyte/macrophage S05	myeloid	original	RGCC
+Monocyte/macrophage S05	myeloid	original	NMT2
+Monocyte/macrophage S05	myeloid	original	HIGD1B
+Monocyte/macrophage S05	myeloid	original	COL6A6
+Monocyte/macrophage S05	myeloid	original	PRCD
+Monocyte/macrophage S05	myeloid	original	DMGDH
+Monocyte/macrophage S05	myeloid	original	TCTEX1D1
+Monocyte/macrophage S05	myeloid	original	FFAR3
+Monocyte/macrophage S05	myeloid	original	CH25H
+Monocyte/macrophage S05	myeloid	original	STAB1
+Monocyte/macrophage S05	myeloid	original	SCTR
+Monocyte/macrophage S05	myeloid	original	HGF
+Monocyte/macrophage S05	myeloid	original	STXBP1
+Monocyte/macrophage S05	myeloid	original	CPM
+Monocyte/macrophage S05	myeloid	original	MAP3K7CL
+Monocyte/macrophage S05	myeloid	original	SLC9B2
+Monocyte/macrophage S05	myeloid	original	SERPIND1
+Monocyte/macrophage S05	myeloid	original	SLC29A1
+Monocyte/macrophage S05	myeloid	original	SUSD5
+Monocyte/macrophage S05	myeloid	original	EIF1
+Monocyte/macrophage S05	myeloid	original	AHSP
+Senbabaoglu_NK_cells	T_NK	pruned_noCRC	XCL2
+Senbabaoglu_NK_cells	T_NK	pruned_noCRC	XCL1
+Senbabaoglu_NK_cells	T_NK	pruned_noCRC	NCR1
+Senbabaoglu_NK_cells	T_NK	pruned_noCRC	SPN
+Senbabaoglu_NK_cells	T_NK	pruned_noCRC	BCL2
+Senbabaoglu_NK_cells	T_NK	original	ADARB1
+Senbabaoglu_NK_cells	T_NK	original	AF107846
+Senbabaoglu_NK_cells	T_NK	original	ALDH1B1
+Senbabaoglu_NK_cells	T_NK	original	APBB2
+Senbabaoglu_NK_cells	T_NK	original	ATL2
+Senbabaoglu_NK_cells	T_NK	original	BCL2
+Senbabaoglu_NK_cells	T_NK	original	CDC5L
+Senbabaoglu_NK_cells	T_NK	original	FGF18
+Senbabaoglu_NK_cells	T_NK	original	FUT5
+Senbabaoglu_NK_cells	T_NK	original	FZR1
+Senbabaoglu_NK_cells	T_NK	original	GAGE2A
+Senbabaoglu_NK_cells	T_NK	original	IGFBP5
+Senbabaoglu_NK_cells	T_NK	original	KANK2
+Senbabaoglu_NK_cells	T_NK	original	LDB3
+Senbabaoglu_NK_cells	T_NK	original	MAPRE3
+Senbabaoglu_NK_cells	T_NK	original	MCM3AP
+Senbabaoglu_NK_cells	T_NK	original	MRC2
+Senbabaoglu_NK_cells	T_NK	original	NCR1
+Senbabaoglu_NK_cells	T_NK	original	PDLIM4
+Senbabaoglu_NK_cells	T_NK	original	PRX
+Senbabaoglu_NK_cells	T_NK	original	PSMD4
+Senbabaoglu_NK_cells	T_NK	original	RP5-886K2.1
+Senbabaoglu_NK_cells	T_NK	original	SGMS1
+Senbabaoglu_NK_cells	T_NK	original	SLC30A5
+Senbabaoglu_NK_cells	T_NK	original	SMEK1
+Senbabaoglu_NK_cells	T_NK	original	SPN
+Senbabaoglu_NK_cells	T_NK	original	TBXA2R
+Senbabaoglu_NK_cells	T_NK	original	TCTN2
+Senbabaoglu_NK_cells	T_NK	original	TINAGL1
+Senbabaoglu_NK_cells	T_NK	original	TRPV6
+Senbabaoglu_NK_cells	T_NK	original	XCL1
+Senbabaoglu_NK_cells	T_NK	original	XCL2
+Senbabaoglu_NK_cells	T_NK	original	ZNF205
+Senbabaoglu_NK_cells	T_NK	original	ZNF528
+Senbabaoglu_NK_cells	T_NK	original	ZNF747
+Zhang2022_NETs_19	Neutrophil	pruned_noCRC	G0S2
+Zhang2022_NETs_19	Neutrophil	pruned_noCRC	TNFRSF10C
+Zhang2022_NETs_19	Neutrophil	pruned_noCRC	FPR2
+Zhang2022_NETs_19	Neutrophil	pruned_noCRC	CEACAM3
+Zhang2022_NETs_19	Neutrophil	pruned_noCRC	CXCL8
+Zhang2022_NETs_19	Neutrophil	pruned_noCRC	CYP4F3
+Zhang2022_NETs_19	Neutrophil	pruned_noCRC	MME
+Zhang2022_NETs_19	Neutrophil	pruned_noCRC	S100A12
+Zhang2022_NETs_19	Neutrophil	pruned_noCRC	CREB5
+Zhang2022_NETs_19	Neutrophil	pruned_noCRC	SLC22A4
+Zhang2022_NETs_19	Neutrophil	pruned_noCRC	BST1
+Zhang2022_NETs_19	Neutrophil	original	IL8
+Zhang2022_NETs_19	Neutrophil	original	CXCL8
+Zhang2022_NETs_19	Neutrophil	original	BST1
+Zhang2022_NETs_19	Neutrophil	original	FPR2
+Zhang2022_NETs_19	Neutrophil	original	CYP4F3
+Zhang2022_NETs_19	Neutrophil	original	CREB5
+Zhang2022_NETs_19	Neutrophil	original	G0S2
+Zhang2022_NETs_19	Neutrophil	original	F3
+Zhang2022_NETs_19	Neutrophil	original	VNN3
+Zhang2022_NETs_19	Neutrophil	original	S100A12
+Zhang2022_NETs_19	Neutrophil	original	MPO
+Zhang2022_NETs_19	Neutrophil	original	HPSE
+Zhang2022_NETs_19	Neutrophil	original	IL17A
+Zhang2022_NETs_19	Neutrophil	original	ENTPD4
+Zhang2022_NETs_19	Neutrophil	original	MME
+Zhang2022_NETs_19	Neutrophil	original	SLC22A4
+Zhang2022_NETs_19	Neutrophil	original	CEACAM3
+Zhang2022_NETs_19	Neutrophil	original	TNFRSF10C
+Zhang2022_NETs_19	Neutrophil	original	CLEC6A
+Zhang2022_NETs_19	Neutrophil	original	SELP
+Zhang2022_NETs_neut31	Neutrophil	pruned_noCRC	FCGR3B
+Zhang2022_NETs_neut31	Neutrophil	pruned_noCRC	CXCR1
+Zhang2022_NETs_neut31	Neutrophil	pruned_noCRC	CXCR2
+Zhang2022_NETs_neut31	Neutrophil	pruned_noCRC	MGAM
+Zhang2022_NETs_neut31	Neutrophil	pruned_noCRC	G0S2
+Zhang2022_NETs_neut31	Neutrophil	pruned_noCRC	TNFRSF10C
+Zhang2022_NETs_neut31	Neutrophil	pruned_noCRC	CSF3R
+Zhang2022_NETs_neut31	Neutrophil	pruned_noCRC	FPR2
+Zhang2022_NETs_neut31	Neutrophil	pruned_noCRC	CEACAM3
+Zhang2022_NETs_neut31	Neutrophil	pruned_noCRC	FCAR
+Zhang2022_NETs_neut31	Neutrophil	pruned_noCRC	FPR1
+Zhang2022_NETs_neut31	Neutrophil	pruned_noCRC	CYP4F3
+Zhang2022_NETs_neut31	Neutrophil	pruned_noCRC	SLC25A37
+Zhang2022_NETs_neut31	Neutrophil	pruned_noCRC	KCNJ15
+Zhang2022_NETs_neut31	Neutrophil	pruned_noCRC	SIGLEC5
+Zhang2022_NETs_neut31	Neutrophil	pruned_noCRC	MME
+Zhang2022_NETs_neut31	Neutrophil	pruned_noCRC	S100A12
+Zhang2022_NETs_neut31	Neutrophil	pruned_noCRC	ALPL
+Zhang2022_NETs_neut31	Neutrophil	pruned_noCRC	DYSF
+Zhang2022_NETs_neut31	Neutrophil	pruned_noCRC	PDE4B
+Zhang2022_NETs_neut31	Neutrophil	pruned_noCRC	TECPR2
+Zhang2022_NETs_neut31	Neutrophil	pruned_noCRC	CPPED1
+Zhang2022_NETs_neut31	Neutrophil	pruned_noCRC	CREB5
+Zhang2022_NETs_neut31	Neutrophil	pruned_noCRC	HIST1H2BC
+Zhang2022_NETs_neut31	Neutrophil	pruned_noCRC	CRISPLD2
+Zhang2022_NETs_neut31	Neutrophil	pruned_noCRC	SLC22A4
+Zhang2022_NETs_neut31	Neutrophil	pruned_noCRC	LILRB2
+Zhang2022_NETs_neut31	Neutrophil	pruned_noCRC	CD93
+Zhang2022_NETs_neut31	Neutrophil	pruned_noCRC	BST1
+Zhang2022_NETs_neut31	Neutrophil	original	ALPL
+Zhang2022_NETs_neut31	Neutrophil	original	BST1
+Zhang2022_NETs_neut31	Neutrophil	original	CD93
+Zhang2022_NETs_neut31	Neutrophil	original	CEACAM3
+Zhang2022_NETs_neut31	Neutrophil	original	CREB5
+Zhang2022_NETs_neut31	Neutrophil	original	CRISPLD2
+Zhang2022_NETs_neut31	Neutrophil	original	CSF3R
+Zhang2022_NETs_neut31	Neutrophil	original	CYP4F3
+Zhang2022_NETs_neut31	Neutrophil	original	DYSF
+Zhang2022_NETs_neut31	Neutrophil	original	FCAR
+Zhang2022_NETs_neut31	Neutrophil	original	FCGR3B
+Zhang2022_NETs_neut31	Neutrophil	original	CPPED1
+Zhang2022_NETs_neut31	Neutrophil	original	FPR1
+Zhang2022_NETs_neut31	Neutrophil	original	FPR2
+Zhang2022_NETs_neut31	Neutrophil	original	G0S2
+Zhang2022_NETs_neut31	Neutrophil	original	HIST1H2BC
+Zhang2022_NETs_neut31	Neutrophil	original	H2BC4
+Zhang2022_NETs_neut31	Neutrophil	original	HPSE
+Zhang2022_NETs_neut31	Neutrophil	original	CXCR1
+Zhang2022_NETs_neut31	Neutrophil	original	CXCR2
+Zhang2022_NETs_neut31	Neutrophil	original	KCNJ15
+Zhang2022_NETs_neut31	Neutrophil	original	LILRB2
+Zhang2022_NETs_neut31	Neutrophil	original	MGAM
+Zhang2022_NETs_neut31	Neutrophil	original	MME
+Zhang2022_NETs_neut31	Neutrophil	original	PDE4B
+Zhang2022_NETs_neut31	Neutrophil	original	S100A12
+Zhang2022_NETs_neut31	Neutrophil	original	SIGLEC5
+Zhang2022_NETs_neut31	Neutrophil	original	SLC22A4
+Zhang2022_NETs_neut31	Neutrophil	original	SLC25A37
+Zhang2022_NETs_neut31	Neutrophil	original	TECPR2
+Zhang2022_NETs_neut31	Neutrophil	original	TNFRSF10C
+Zhang2022_NETs_neut31	Neutrophil	original	VNN3

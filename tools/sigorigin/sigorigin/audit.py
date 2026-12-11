@@ -344,12 +344,23 @@ class ReferenceAtlas:
     def _eval_tissue(
         self, cpm_7xg: np.ndarray, f_7: np.ndarray, gene_ix: np.ndarray, par_idx: int
     ) -> dict:
-        """Evaluate exact Eq. (2) and 7-lineage Shapley on a representative 7-lineage tissue."""
-        # Weighted RNA pool: each lineage supplies f_7[l] * cpm[l, g]
-        mat = f_7[:, None] * cpm_7xg
+        """Evaluate exact Eq. (1) and 7-lineage Shapley on a strictly normalized 7-lineage tissue."""
+        f_arr = np.maximum(np.asarray(f_7, dtype=np.float64), 0.0)
+        f_sum = float(f_arr.sum())
+        if f_sum <= 0.0:
+            return {
+                "f_parent": 0.0, "R_parent": float("nan"), "R50_required": float("inf"),
+                "omega_ratio": 0.0, "mol_share_parent": 0.0,
+                "shapley_parent": 0.0, "leading_lineage": "none",
+                "leading_shapley": 0.0, "traffic_light": "RED",
+                "shapley_by_lineage": {l: 0.0 for l in self.lineages},
+            }
+        # Normalize weights to sum strictly to 1.0 so oth_f = 1 - f_p matches sum_{k!=p} f_k exactly
+        f_norm = f_arr / f_sum
+        mat = f_norm[:, None] * cpm_7xg
         mol = mat[:, gene_ix].sum(axis=1)
         tot_mol = float(mol.sum())
-        f_p = float(f_7[par_idx])
+        f_p = float(f_norm[par_idx])
         if tot_mol <= 0:
             return {
                 "f_parent": f_p, "R_parent": float("nan"), "R50_required": float("nan"),
@@ -374,15 +385,90 @@ class ReferenceAtlas:
         lead_i = int(np.nanargmax(sh)) if np.any(np.isfinite(sh)) else 0
         return {
             "f_parent": round(f_p, 5),
-            "R_parent": round(R_p, 3) if np.isfinite(R_p) else float("inf"),
+            "R_parent": round(R_p, 6) if np.isfinite(R_p) else float("inf"),
             "R50_required": round(R50, 2) if np.isfinite(R50) else float("inf"),
-            "omega_ratio": round(omega, 3) if np.isfinite(omega) else float("inf"),
-            "mol_share_parent": round(mol_share, 4),
+            "omega_ratio": round(omega, 6) if np.isfinite(omega) else float("inf"),
+            "mol_share_parent": round(mol_share, 6),
             "shapley_parent": round(float(sh[par_idx]), 4),
             "leading_lineage": self.lineages[lead_i],
             "leading_shapley": round(float(sh[lead_i]), 4),
             "traffic_light": traffic_light_from_share(mol_share),
             "shapley_by_lineage": {self.lineages[i]: round(float(sh[i]), 4) for i in range(N_LIN)},
+        }
+
+    def _eval_R_only(
+        self, cpm_7xg: np.ndarray, f_7: np.ndarray, gene_ix: np.ndarray, par_idx: int
+    ) -> float:
+        """Exact normalized Eq. (1) relative expression density R_parent (matches _eval_tissue identically)."""
+        f_arr = np.maximum(np.asarray(f_7, dtype=np.float64), 0.0)
+        f_sum = float(f_arr.sum())
+        if f_sum <= 0.0:
+            return float("nan")
+        f_norm = f_arr / f_sum
+        mol = (f_norm[:, None] * cpm_7xg[:, gene_ix]).sum(axis=1)
+        tot_mol = float(mol.sum())
+        f_p = float(f_norm[par_idx])
+        if tot_mol <= 0.0:
+            return float("nan")
+        oth_f = 1.0 - f_p
+        oth_mol = tot_mol - float(mol[par_idx])
+        if f_p > 0.0 and oth_f > 0.0:
+            par_dens = float(mol[par_idx] / f_p)
+            oth_dens = float(oth_mol / oth_f)
+            return round(par_dens / oth_dens, 6) if oth_dens > 0.0 else float("inf")
+        return 0.0
+
+    def compute_reference_R(
+        self,
+        gene_ix: np.ndarray,
+        par_idx: int,
+        exclude_cancers: list[str] | None = None,
+    ) -> float:
+        """
+        Canonical cancer-balanced relative expression density R_c across eligible reference cancers.
+        Used identically by production `sigorigin audit` / `bulk-audit` and all LOCO / L2CO folds.
+        """
+        par = self.lineages[par_idx]
+        excl = {c.strip().lower() for c in (exclude_cancers or [])}
+        use_ci = [
+            ci for ci, cname in enumerate(self.cancers)
+            if cname.lower() not in excl and (par != "Neutrophil" or cname in self.gran_cancers)
+        ]
+        if not use_ci:
+            use_ci = [ci for ci, cname in enumerate(self.cancers) if cname.lower() not in excl]
+        r_vals = []
+        for ci in use_ci:
+            rv = self._eval_R_only(self.cancer_cpm[ci], self.cancer_med_f[ci], gene_ix, par_idx)
+            if np.isfinite(rv):
+                r_vals.append(float(rv))
+        return float(np.median(r_vals)) if r_vals else 0.0
+
+    def predict_eq1_share(
+        self,
+        genes: list[str],
+        parent_lineage: str,
+        target_f: float,
+        exclude_cancers: list[str] | None = None,
+    ) -> dict:
+        """Fast canonical Eq. (1) prediction for LOCO / L2CO / bulk-audit parity."""
+        par = normalize_lineage(parent_lineage)
+        pi = self.lineages.index(par)
+        _, gene_ix, _ = self.resolve_genes(genes)
+        if len(gene_ix) < 2:
+            return {"R_ref": 0.0, "omega_hat": 0.0, "mol_share_hat": 0.0, "traffic_light": "RED"}
+        R_use = self.compute_reference_R(gene_ix, pi, exclude_cancers=exclude_cancers)
+        if target_f <= 0.0 or R_use <= 0.0 or not np.isfinite(target_f):
+            om, sh_hat = 0.0, 0.0
+        elif target_f >= 1.0:
+            om, sh_hat = float("inf"), 1.0
+        else:
+            om = (target_f * R_use) / (1.0 - target_f)
+            sh_hat = om / (1.0 + om)
+        return {
+            "R_ref": float(R_use),
+            "omega_hat": float(om),
+            "mol_share_hat": float(sh_hat),
+            "traffic_light": traffic_light_from_share(sh_hat),
         }
 
     def audit_signature(
@@ -394,6 +480,7 @@ class ReferenceAtlas:
         target_f: float | None = None,
         prune_R_min: float = 3.0,
         prune_k_min: int = 5,
+        exclude_cancers: list[str] | None = None,
     ) -> dict:
         """
         Run complete Axis 1 Pre-Deployment Audit + Per-Gene Contaminant Table +
@@ -408,6 +495,8 @@ class ReferenceAtlas:
                 f"(missing: {missing[:10]})."
             )
 
+        excl = {c.strip().lower() for c in (exclude_cancers or [])}
+
         # 1. Per-cancer & paired blood provenance table
         cancer_rows = []
         for ci, cname in enumerate(self.cancers):
@@ -419,15 +508,20 @@ class ReferenceAtlas:
         blood_ev["tissue"] = "Blood (paired)"
         blood_ev["granulocyte_inclusive"] = True
 
-        # Summarize across relevant solid cancers (granulocyte-inclusive for Neutrophil)
-        rel_rows = [r for r in cancer_rows if (par != "Neutrophil" or r["granulocyte_inclusive"])]
+        # Summarize across relevant non-excluded solid cancers (granulocyte-inclusive for Neutrophil)
+        rel_rows = [
+            r for r in cancer_rows
+            if r["tissue"].lower() not in excl and (par != "Neutrophil" or r["granulocyte_inclusive"])
+        ]
+        if not rel_rows:
+            rel_rows = [r for r in cancer_rows if r["tissue"].lower() not in excl]
         med_mol = float(np.median([r["mol_share_parent"] for r in rel_rows]))
         med_shap = float(np.median([r["shapley_parent"] for r in rel_rows]))
-        med_R = float(np.nanmedian([r["R_parent"] for r in rel_rows if np.isfinite(r["R_parent"])]))
+        med_R = self.compute_reference_R(gene_ix, pi, exclude_cancers=exclude_cancers)
         n_parent_leads = sum(1 for r in rel_rows if r["leading_lineage"] == par)
         overall_tl = traffic_light_from_share(med_mol)
 
-        # Optional target-cancer or custom target-f Eq. (2) verdict
+        # Optional target-cancer or custom target-f Eq. (1) verdict
         custom_verdict = None
         if target_cancer is not None:
             tc_match = [r for r in cancer_rows if r["tissue"].lower() == target_cancer.strip().lower()]
@@ -443,10 +537,10 @@ class ReferenceAtlas:
             custom_verdict = {
                 "tissue": f"Custom (f={target_f:.4f})",
                 "f_parent": round(target_f, 5),
-                "R_parent": round(R_use, 3),
+                "R_parent": round(R_use, 6),
                 "R50_required": round((1.0 - target_f) / target_f, 2),
-                "omega_ratio": round(om, 3),
-                "mol_share_parent": round(sh_hat, 4),
+                "omega_ratio": round(om, 6),
+                "mol_share_parent": round(sh_hat, 6),
                 "traffic_light": traffic_light_from_share(sh_hat),
             }
 
@@ -458,7 +552,12 @@ class ReferenceAtlas:
         dep_flag = (par != "epithelial") and np.isfinite(dep_mean_log2) and (dep_mean_log2 >= 2.0)
 
         # 3. Per-Gene Contaminant Diagnostics Table
-        use_ci = [i for i, c in enumerate(self.cancers) if (par != "Neutrophil" or c in self.gran_cancers)]
+        use_ci = [
+            i for i, c in enumerate(self.cancers)
+            if c.lower() not in excl and (par != "Neutrophil" or c in self.gran_cancers)
+        ]
+        if not use_ci:
+            use_ci = [i for i, c in enumerate(self.cancers) if c.lower() not in excl]
         gene_rows = []
         for gname, gix in zip(matched_names, gene_ix):
             r_vals = self.cancer_R[use_ci, pi, gix]
@@ -507,7 +606,12 @@ class ReferenceAtlas:
                 ev["tissue"] = cname
                 ev["granulocyte_inclusive"] = cname in self.gran_cancers
                 pruned_cancers.append(ev)
-            pr_rel = [r for r in pruned_cancers if (par != "Neutrophil" or r["granulocyte_inclusive"])]
+            pr_rel = [
+                r for r in pruned_cancers
+                if r["tissue"].lower() not in excl and (par != "Neutrophil" or r["granulocyte_inclusive"])
+            ]
+            if not pr_rel:
+                pr_rel = [r for r in pruned_cancers if r["tissue"].lower() not in excl]
             pr_med_mol = float(np.median([r["mol_share_parent"] for r in pr_rel]))
             pr_med_shap = float(np.median([r["shapley_parent"] for r in pr_rel]))
             pr_med_R = float(np.nanmedian([r["R_parent"] for r in pr_rel if np.isfinite(r["R_parent"])]))

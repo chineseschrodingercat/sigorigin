@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Please cite this software (including the sigorigin toolkit) and the original studies underlying the data you use."
 title: "When single-cell gene signatures lose their cellular specificity in bulk tumors"
-date-released: 2026-12-10
+date-released: 2026-12-11
 authors:
   - family-names: Liu
     given-names: Minhao

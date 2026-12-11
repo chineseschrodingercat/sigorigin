@@ -1,0 +1,3 @@
+generator	n_sigs	ext_010_090	ext_015_085	hi_090	lo_010	hi_085	lo_015	rho_vs_welch_z	sign_flip_vs_phi	med_abs_rec_err	max_abs_rec_err
+Log-Gaussian (mean log-z)	32	27	27	14	13	14	13	0.9585451777498963	1	0.004619565217391319	0.022154731457800503
+NB-GSVA (1x linear TPM)	32	15	21	7	8	10	11	0.875619520809695	4	0.01019820971867011	0.13586956521739124

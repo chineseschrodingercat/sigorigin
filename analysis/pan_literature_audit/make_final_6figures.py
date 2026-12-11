@@ -24,12 +24,17 @@ from matplotlib.patches import Patch, Rectangle, FancyBboxPatch, FancyArrowPatch
 from scipy.stats import spearmanr, norm
 from sklearn.metrics import roc_curve, roc_auc_score
 
-ROOT = Path(os.environ.get("NEUTIFN_ROOT", r"e:\public_oncology_ideas_20261121"))
-DATA = ROOT / "data"
-PAN  = DATA / "pan_literature_audit" / "results"
-FS   = DATA / "figure_source"
-NEW_A = DATA / "clinical_pancohort_benchmark"
-P2   = DATA / "fibroblast_s05_validation"
+ROOT = Path(os.environ.get("NEUTIFN_ROOT", Path(__file__).resolve().parents[2]))
+DATA = Path(os.environ.get("NEUTIFN_DATA", ROOT / "data"))
+def _pick_dir(*cands):
+    for c in cands:
+        if c.exists():
+            return c
+    return cands[0]
+PAN  = _pick_dir(DATA / "pan_literature_audit" / "results", DATA / "pan_literature_audit", Path(__file__).resolve().parent / "reference_tables")
+FS   = _pick_dir(DATA / "figure_source", DATA)
+NEW_A = _pick_dir(DATA / "clinical_pancohort_benchmark", DATA / "clinical_pancohort_benchmark")
+P2   = _pick_dir(DATA / "fibroblast_s05_validation", DATA / "fibroblast_s05_validation")
 OUT  = Path(os.environ.get("NEUTIFN_FIG_OUT", ROOT / "manuscript" / "figures"))
 OUT.mkdir(parents=True, exist_ok=True)
 
@@ -87,6 +92,22 @@ LIN_COLORS = {
     "stroma":     "#66A182",
     "other":      "#B8C0C8",
 }
+
+
+def to_pct(arr):
+    """Safely convert [0,1] proportion or [0,100] percentage array to [0,100]."""
+    a = np.asarray(arr, dtype=float)
+    fin = a[np.isfinite(a)]
+    return a * 100.0 if (len(fin) > 0 and np.nanmax(fin) <= 1.5) else a
+
+
+def fmt_p(p):
+    """Format P-value cleanly in matplotlib math notation."""
+    if p < 1e-3:
+        exp = int(np.floor(np.log10(p)))
+        mant = p / (10.0 ** exp)
+        return rf"{mant:.1f} \times 10^{{{exp}}}"
+    return f"{p:.3f}"
 
 
 def save_both(fig, stem, dpi=300):
@@ -150,7 +171,7 @@ def make_figure_1(master, tum, bridge):
          r"• Rare lineage (small $f_c$) + shared genes (low $R_c$)" + "\n"
          r"  → abundant epithelium / myeloid / stroma dominate ($\Omega_c \ll 1$)" + "\n"
          "• Cross-patient variance shifts to non-parent lineages\n"
-         "  (87.5% parent var. for identity vs 29.1% for shared pathway)",
+         "  (90.2% parent var. for identity vs 28.8% for shared pathway)",
          "#F8FAFC", "#475569", title_c=DARK)
 
     sarr(56.5, 11.2, 60.0, 11.2, DARK)
@@ -159,7 +180,7 @@ def make_figure_1(master, tum, bridge):
     sbox(60.5, 11.4, 39.0, 9.6,
          "Primary gate · Cellular provenance (sigorigin)",
          r"Input: gene list + target $f_c$ (scRNA or zero-scRNA bulk median-ratio / NNLS $\hat{f}_c$)" + "\n"
-         "→ GREEN (≥50%, PPV 95.6%) · AMBER (20–50%) · RED (<20%, 89.5% fail)\n"
+         "→ GREEN (≥50%, PPV 95.0%) · AMBER (20–50%) · RED (<20%, 87.4% <50% leads)\n"
          "→ Fold-specific pruning screen + BayesPrism deconvolution recovery guide",
          "#EEF7F3", GREEN, title_c=GREEN)
     sbox(60.5, 0.8, 39.0, 9.6,
@@ -210,12 +231,16 @@ def make_figure_1(master, tum, bridge):
     ax_a.set_xlim(1.2e-4, 1.35); ax_a.set_ylim(0.014, 950)
     ax_a.set_xlabel(r"Named-parent RNA fraction in tumor ($f_c$, log scale)")
     ax_a.set_ylabel(r"Relative expression density ($R_c$, log scale)")
-    ax_a.set_title("b   Abundance–specificity landscape (140 signatures × 145 primary tumors)", loc="left", pad=8)
+    ax_a.set_title("b   Abundance–specificity landscape (140 signatures × 145 solid tumors)", loc="left", pad=8)
+    def_v = tum[(tum["signature"] != "IFN-gamma-6") & (tum["parent_rna_fraction"] > 0) & np.isfinite(tum["parent_rel_density"])]
+    rho_ms = spearmanr(def_v["parent_mol_share"], def_v["parent_score_share"]).statistic
+    gt50 = def_v[def_v["parent_mol_share"] > 0.5]
+    le50 = def_v[def_v["parent_mol_share"] <= 0.5]
     ax_a.text(0.025, 0.035,
-              "19,022 defined pairs (18,926 with R > 0 plotted)\n"
-              r"Molecular share vs Shapley share: $\rho = 0.908$" + "\n"
-              ">50% mol share: parent leads 5,802/5,955 (97.4%)\n"
-              "≤50% mol share: parent leads 3,453/13,067 (26.4%)",
+              f"{len(def_v):,} defined pairs ({len(valid):,} with R > 0 plotted)\n"
+              rf"Molecular share vs Shapley share: $\rho = {rho_ms:.3f}$" + "\n"
+              f">50% mol share: parent leads {int(gt50['parent_leads'].sum()):,}/{len(gt50):,} ({100*gt50['parent_leads'].mean():.1f}%)\n"
+              f"≤50% mol share: parent leads {int(le50['parent_leads'].sum()):,}/{len(le50):,} ({100*le50['parent_leads'].mean():.1f}%)",
               transform=ax_a.transAxes, fontsize=7.2, va="bottom", ha="left",
               bbox=dict(boxstyle="round,pad=0.35", facecolor="white", edgecolor="#CCCCCC", alpha=0.94))
     leg_a = [
@@ -240,7 +265,8 @@ def make_figure_1(master, tum, bridge):
     ]
     rng = np.random.default_rng(42)
     positions = np.arange(len(order_dt))
-    box_data = [100.0 * s140.loc[s140["design_type"] == dt, "pct_parent_leads"].values for dt in order_dt]
+    s140["pct_leads_100"] = to_pct(s140["pct_parent_leads"].values)
+    box_data = [s140.loc[s140["design_type"] == dt, "pct_leads_100"].values for dt in order_dt]
     bp = ax_b.boxplot(box_data, positions=positions, widths=0.46, patch_artist=True, showfliers=False,
                       medianprops=dict(color="#111111", lw=2.0), whiskerprops=dict(color="#555555", lw=1.0),
                       capprops=dict(color="#555555", lw=1.0), boxprops=dict(linewidth=1.0, edgecolor="#333333"))
@@ -248,32 +274,42 @@ def make_figure_1(master, tum, bridge):
         patch.set_facecolor(DT_COLORS[dt]); patch.set_alpha(0.32)
     br_by_dt = bridge.groupby("design_type")["med_crosspat_var_share"].median() * 100.0
     for idx, dt in enumerate(order_dt):
-        vals = 100.0 * s140.loc[s140["design_type"] == dt, "pct_parent_leads"].values
+        vals = s140.loc[s140["design_type"] == dt, "pct_leads_100"].values
         ax_b.scatter(idx + rng.uniform(-0.15, 0.15, len(vals)), vals, s=21, color=DT_COLORS[dt], edgecolors="white", lw=0.4, alpha=0.88, zorder=4)
         var_med = br_by_dt.loc[dt]
         ax_b.text(idx, 102, f"{np.median(vals):.1f}%\nR={s140.loc[s140['design_type']==dt, 'med_R'].median():.1f}×\nvar {var_med:.0f}%",
                   ha="center", va="bottom", fontsize=7.0, fontweight="bold", color=DT_COLORS[dt], linespacing=1.05)
     ax_b.axhline(50, color="#666666", ls=":", lw=1.0); ax_b.axhline(25, color=RUST, ls=":", lw=0.9, alpha=0.7)
+    from scipy.stats import mannwhitneyu
+    p_mw_l = mannwhitneyu(s140.loc[s140["design_type"] == "Lineage_identity", "pct_leads_100"],
+                          s140.loc[s140["design_type"] == "Within_lineage_shared_pathway", "pct_leads_100"]).pvalue
+    p_mw_r = mannwhitneyu(s140.loc[s140["design_type"] == "Lineage_identity", "med_R"],
+                          s140.loc[s140["design_type"] == "Within_lineage_shared_pathway", "med_R"]).pvalue
     ax_b.plot([0, 0, 1, 1], [123, 127, 127, 123], color="#222222", lw=1.1)
-    ax_b.text(0.5, 128.5, "Mann–Whitney\n" + r"$P = 3.8 \times 10^{-7}$" + "\n" + r"($R_c$: $P = 1.7 \times 10^{-10}$)",
+    ax_b.text(0.5, 128.5, "Mann–Whitney\n" + rf"$P = {fmt_p(p_mw_l)}$" + "\n" + rf"($R_c$: $P = {fmt_p(p_mw_r)}$)",
               ha="center", va="bottom", fontsize=7.3, fontweight="bold", color=DARK)
-    rho_var, p_var = spearmanr(bridge["med_eq1_mol_share"], bridge["med_crosspat_var_share"])
+    m_br = s140[["signature", "med_mol_share"]].merge(bridge, on="signature")
+    rho_var, _ = spearmanr(m_br["med_mol_share"], m_br["med_crosspat_var_share"])
+    pm = s140.set_index("signature")["pct_leads_100"]
+    tg_n = tum[tum["cohort"].isin({"CRC", "NSCLC", "NSCLC_Salcher", "PDAC_Steele", "HNSCC_Bill"})]
+    bn_p = 100.0 * tg_n.loc[tg_n["signature"] == "Bagaev_Neutrophil_signature", "parent_leads"].mean()
+    bg_p = 100.0 * tg_n.loc[tg_n["signature"] == "Bagaev_Granulocyte_traffic", "parent_leads"].mean()
     pair_txt = (
         "Same-paper paired contrasts (% parent leads):\n"
-        "• Chu 2023:  CD8 Tex 71% → Tstr 14% / Tisg 17%\n"
-        "• Gavish 23: Fib CAF1 83% → IFN 18% / Cycle 7%\n"
-        "• Gavish 23: CD8 Cyto 74% → IFN 20% / HSP 28%\n"
-        "• Jiang 18:  CAF 79% → Tex 24% / MDSC 0.7%\n"
-        "• Bagaev 21: Neut 57%* → Gran. traffic 22%*\n"
+        f"• Chu 2023:  CD8 Tex {pm['Chu2023_CD8_Tex']:.0f}% → Tstr {pm['Chu2023_CD8_Tstr_HSP']:.0f}% / Tisg {pm['Chu2023_CD8_Tisg_IFN']:.0f}%\n"
+        f"• Gavish 23: Fib CAF1 {pm['3CA_Fib_MP1_CAF1']:.0f}% → IFN {pm['3CA_Fib_MP7_IFN']:.0f}% / Cycle {pm['3CA_Fib_MP6_CellCycle']:.0f}%\n"
+        f"• Jiang 18:  CAF {pm['Jiang2018_TIDE_CAF']:.0f}% → Tex {pm['Jiang2018_TIDE_Tex']:.0f}% / MDSC {pm['Jiang2018_TIDE_MDSC']:.1f}%\n"
+        f"• Bagaev 21: Neut {bn_p:.0f}%* → Gran. traffic {bg_p:.0f}%*\n"
+        "• Controlled derivation (20 pairs, k=20): +25.6 pp (SFig. 20)\n"
         f"Cross-patient var. share vs Eq. (1): ρ = {rho_var:.3f} (n=134)"
     )
-    ax_b.text(0.99, 0.985, pair_txt, transform=ax_b.transAxes, fontsize=7.0, va="top", ha="right",
+    ax_b.text(0.99, 0.985, pair_txt, transform=ax_b.transAxes, fontsize=6.9, va="top", ha="right",
               bbox=dict(boxstyle="round,pad=0.36", facecolor="#FBFBFB", edgecolor="#CCCCCC", alpha=0.96))
     ax_b.set_xticks(positions); ax_b.set_xticklabels(short_dt, fontsize=7.8)
     ax_b.set_ylim(-5, 165); ax_b.set_yticks([0, 25, 50, 75, 100])
-    ax_b.set_ylabel("Primary tumors where named parent leads Shapley (%)")
+    ax_b.set_ylabel("Solid tumors where named parent leads Shapley (%)")
     ax_b.set_title("c   Within-lineage-to-bulk provenance divide (all 5 classes, n = 140)", loc="left", pad=8)
-    ax_b.text(0.01, -0.17, "*Evaluated across n = 72 granulocyte-inclusive primary tumors. Top labels: median % parent leads, median R_c, median cross-patient parent variance share.",
+    ax_b.text(0.01, -0.17, "*Evaluated across n = 72 granulocyte-inclusive tumors (145 solid tumors: 112 primary, 33 metastatic). Top: median % leads, R_c, cross-patient var. share.",
               transform=ax_b.transAxes, fontsize=6.9, color="#444444")
 
     # ---- d: Complete Neutrophil & NETs field audit (uniform neutral styling!) ----
@@ -328,43 +364,47 @@ def make_figure_1(master, tum, bridge):
     leg_c = [Patch(facecolor=LIN_COLORS[l], label=l.replace("T_NK", "T/NK").replace("myeloid", "Myeloid").replace("epithelial", "Epithelial").replace("stroma", "Stroma").replace("other", "Other")) for l in lin_order]
     ax_c.legend(handles=leg_c, loc="lower center", bbox_to_anchor=(0.45, -0.22), ncol=7, fontsize=7.5, frameon=False)
 
-    # ---- e: De-cluttered 3-modality confirmation across 132 non-epithelial signatures ----
+    # ---- e: De-cluttered 3-modality confirmation across 131 single-lineage non-epithelial signatures ----
     ax_d = fig.add_subplot(gs_bot[0, 1])
-    ne = master[master["named_parent"] != "epithelial"].copy()
+    ne = s140[s140["named_parent"] != "epithelial"].copy()
+    ne["pct_epi_100"] = to_pct(ne["pct_epi_leads"].values)
     norm_gmx = TwoSlopeNorm(vmin=-0.35, vcenter=0.0, vmax=0.18)
-    sc_d = ax_d.scatter(100.0 * ne["pct_epi_leads"], ne["depmap_epi_med_mean_log2"],
+    sc_d = ax_d.scatter(ne["pct_epi_100"], ne["depmap_epi_med_mean_log2"],
                         c=ne["diff_med_pct_pos_minus_neg"], cmap="RdBu_r", norm=norm_gmx,
                         s=48, edgecolors="#222222", linewidths=0.45, alpha=0.92, zorder=4)
     cbar = plt.colorbar(sc_d, ax=ax_d, pad=0.025, shrink=0.84)
     cbar.set_label("Intact CRC GeoMx: PanCK+ minus PanCK− (midrank pct)", fontsize=8.0)
     # 9 clean, well-spaced callouts (zero crowding)
     callouts_d = {
-        "3CA_Fib_MP6_CellCycle":      ("3CA Fib CellCycle (10/10)", (54, 7.35), "left"),
-        "Chu2023_CD8_Tstr_HSP":       ("Chu CD8 Tstr (HSP)",        (32, 6.55), "right"),
+        "3CA_Fib_MP6_CellCycle":      ("3CA Fib CellCycle (10/10)", (56, 7.35), "left"),
+        "Chu2023_CD8_Tstr_HSP":       ("Chu CD8 Tstr (HSP)",        (38, 6.55), "right"),
         "NeuMap_hPreNeu_cycle_top20": ("NeuMap hPreNeu (10/10)",    (56, 5.75), "left"),
         "Monocyte/macrophage S08":    ("EcoTyper Mac S08 (10/10)",  (56, 4.65), "left"),
-        "Jiang2018_TIDE_MDSC":        ("Jiang TIDE MDSC",           (64, 3.35), "left"),
+        "Jiang2018_TIDE_MDSC":        ("Jiang TIDE MDSC",           (67, 3.75), "left"),
         "NeutIFN-15":                 ("NeutIFN-15",                (54, 2.55), "left"),
-        "Fibroblast S05":             ("EcoTyper Fib S05 (10/10)",  (56, 1.40), "left"),
-        "Fibroblast S03":             ("Fibroblast S03 (0/10)",     (22, 1.05), "left"),
-        "Bagaev_T_cells":             ("Lineage-identity anchors",  (15, 0.28), "left"),
+        "Fibroblast S05":             ("EcoTyper Fib S05 (10/10)",  (54, 1.45), "left"),
+        "Fibroblast S03":             ("Fibroblast S03 (0/10)",     (24, 1.35), "left"),
+        "Bagaev_T_cells":             ("Lineage-identity anchors",  (18, 0.25), "left"),
     }
     for sig_name, (lbl, (xt, yt), ha) in callouts_d.items():
         row = ne[ne["signature"] == sig_name]
         if len(row) == 0: continue
-        x0, y0 = 100.0 * float(row["pct_epi_leads"].iloc[0]), float(row["depmap_epi_med_mean_log2"].iloc[0])
+        x0, y0 = float(row["pct_epi_100"].iloc[0]), float(row["depmap_epi_med_mean_log2"].iloc[0])
         ax_d.annotate(lbl, xy=(x0, y0), xytext=(xt, yt), fontsize=7.5,
                       fontweight="bold" if sig_name in ("NeutIFN-15", "Fibroblast S05", "Chu2023_CD8_Tstr_HSP", "3CA_Fib_MP6_CellCycle") else "normal",
                       ha=ha, va="center", color=DARK,
                       arrowprops=dict(arrowstyle="-", color="#555555", lw=0.6, shrinkA=1, shrinkB=3), zorder=6)
-    ax_d.set_xlim(-3, 86); ax_d.set_ylim(-0.3, 7.95)
-    ax_d.set_xlabel("9-cancer scRNA tumors led by epithelial cells (%, n = 145)")
+    r_sd, p_sd = spearmanr(ne["pct_epi_100"], ne["depmap_epi_med_mean_log2"])
+    r_sg, p_sg = spearmanr(ne["pct_epi_100"], ne["diff_med_pct_pos_minus_neg"])
+    r_dg, p_dg = spearmanr(ne["depmap_epi_med_mean_log2"], ne["diff_med_pct_pos_minus_neg"])
+    ax_d.set_xlim(-3, 94); ax_d.set_ylim(-0.3, 7.95)
+    ax_d.set_xlabel("9-cancer scRNA tumors led by epithelial/malignant cells (%, n = 145)")
     ax_d.set_ylabel(r"DepMap 24Q4 (889 pure epithelial lines): mean $\log_2(1+\mathrm{TPM})$")
-    ax_d.set_title("e   Three-modality confirmation across 132 non-epithelial signatures", loc="left", pad=10)
+    ax_d.set_title(f"e   Three-modality confirmation across {len(ne)} non-epithelial signatures", loc="left", pad=10)
     ax_d.text(0.025, 0.965,
-              r"scRNA vs DepMap: $\rho = +0.795$ ($P = 5.7 \times 10^{-30}$)" + "\n"
-              r"scRNA vs GeoMx:  $\rho = +0.689$ ($P = 7.2 \times 10^{-20}$)" + "\n"
-              r"DepMap vs GeoMx: $\rho = +0.426$ ($P = 3.5 \times 10^{-7}$)" + "\n"
+              rf"scRNA vs DepMap: $\rho = {r_sd:+.3f}$ ($P = {fmt_p(p_sd)}$)" + "\n"
+              rf"scRNA vs GeoMx:  $\rho = {r_sg:+.3f}$ ($P = {fmt_p(p_sg)}$)" + "\n"
+              rf"DepMap vs GeoMx: $\rho = {r_dg:+.3f}$ ($P = {fmt_p(p_dg)}$)" + "\n"
               "Parentheses: CRC GeoMx PanCK+ > PanCK− patients",
               transform=ax_d.transAxes, fontsize=7.4, va="top", ha="left",
               bbox=dict(boxstyle="round,pad=0.35", facecolor="white", edgecolor="#CCCCCC", alpha=0.94))
@@ -416,8 +456,8 @@ def make_figure_2(master, pat, brca):
         ("Blood\nCRC\n(11)", "blood", "CRC"), ("Blood\nNSCLC\n(5)", "blood", "NSCLC"),
         ("CRC*\n(11)", "tumor", "CRC"), ("NSCLC*\n(22)", "tumor", "NSCLC"),
         ("PDAC*†\n(16)", "tumor", "PDAC"), ("HNSCC*\n(23)", "tumor", "HNSCC"),
-        ("Breast\n(26)", "tumor", "Breast"), ("Melan.\n(22)", "tumor", "Melanoma"),
-        ("Ovar.\n(11)", "tumor", "Ovarian"), ("Blad.†\n(8)", "tumor", "Bladder"),
+        ("Breast\n(26)", "tumor", "Breast"), ("Melan.‡\n(22)", "tumor", "Melanoma"),
+        ("Ovar.‡\n(11)", "tumor", "Ovarian"), ("Blad.†\n(8)", "tumor", "Bladder"),
         ("ccRCC\n(6)", "tumor", "ccRCC"),
     ]
     mat = np.full((len(HEAT_SIGS), len(COL_SPECS)), np.nan)
@@ -456,10 +496,10 @@ def make_figure_2(master, pat, brca):
         if sig_name in ("NeutIFN-15", "Fibroblast S05", "Chu2023_CD8_Tstr_HSP", "3CA_Fib_MP6_CellCycle", "Jiang2018_TIDE_MDSC", "3CA_Cancer_MP12_EMTI"):
             lbl_obj.set_fontweight("bold")
     ax_h.set_title("a   Cross-cancer provenance across 161 specimens (2 blood + 9 cancers)", loc="left", pad=8)
-    ax_h.text(0.0, -0.155,
-              "*Granulocyte-inclusive scRNA cohorts (n = 72 tumors, left of dashed line). †Conservative 2-marker gate retains ambiguous cells in Other (O).\n"
-              "Modal non-parent leader when parent <50%: E = Epithelial, M = Myeloid, S = Stroma, T = T/NK, B = B/Plasma, N = Neutrophil, O = Other.",
-              transform=ax_h.transAxes, fontsize=7.2, color="#444444")
+    ax_h.text(0.0, -0.165,
+              "*Granulocyte-inclusive scRNA (n = 72, left of dashed). †SingleR Blueprint+HPCA annotated. ‡Metastatic cohorts (n = 33; 112 primary + 33 metastatic = 145).\n"
+              "Modal non-parent leader when parent <50%: E = Epithelial/Malignant, M = Myeloid, S = Stroma, T = T/NK, B = B/Plasma, N = Neutrophil, O = Other.",
+              transform=ax_h.transAxes, fontsize=7.0, color="#444444")
 
     # ---- b: Bidirectional intact CRC GeoMx mirror (zero exclamation marks) ----
     ax_g = fig.add_subplot(gs_r[0, 0])
@@ -504,7 +544,7 @@ def make_figure_2(master, pat, brca):
 
     # ---- c: 24 matched bulk-scRNA breast tumors (EXACT X-Y match + HSP inset!) ----
     ax_br = fig.add_subplot(gs_r[1, 0])
-    b_ne = brca[brca["named_parent"] != "epithelial"].copy()
+    b_ne = brca[(brca["named_parent"] != "epithelial") & (brca["signature"] != "IFN-gamma-6")].copy()
     is_hsp = b_ne["signature"].apply(lambda s: any(k in s for k in ("Tstr", "Stress", "HSP")))
     is_ifn = b_ne["signature"].apply(lambda s: ("IFN" in s or "Tisg" in s) and not any(k in s for k in ("Tstr", "Stress", "HSP")))
     other_m = (~is_hsp) & (~is_ifn)
@@ -514,7 +554,7 @@ def make_figure_2(master, pat, brca):
     rho_xy, p_xy = spearmanr(x_mol, y_f, nan_policy="omit")
 
     ax_br.axhline(0, color="#888888", ls=":", lw=0.9)
-    ax_br.scatter(x_mol[other_m], y_f[other_m], s=36, color=SBLUE, alpha=0.68, edgecolors="white", lw=0.4, label="Other non-epithelial (n=111)")
+    ax_br.scatter(x_mol[other_m], y_f[other_m], s=36, color=SBLUE, alpha=0.68, edgecolors="white", lw=0.4, label=f"Other non-epithelial (n={int(other_m.sum())})")
     ax_br.scatter(x_mol[is_ifn],  y_f[is_ifn],  s=44, color=GOLD,  alpha=0.92, edgecolors="#222222", lw=0.5, label="IFN/ISG signatures")
     ax_br.scatter(x_mol[is_hsp],  y_f[is_hsp],  s=56, marker="s", color=RUST, alpha=0.95, edgecolors="#222222", lw=0.6, label="Stress/HSP signatures")
 
@@ -541,7 +581,7 @@ def make_figure_2(master, pat, brca):
     ax_br.set_title("c   24 matched bulk–scRNA breast tumors (GSE176078)", loc="left", pad=8)
     ax_br.legend(loc="upper left", fontsize=6.7, frameon=True, framealpha=0.92, edgecolor="#DDDDDD")
     ax_br.text(0.985, 0.96,
-               rf"Spearman $\rho = +{rho_xy:.3f}$" + "\n" + r"$P = 2.2 \times 10^{-5}$ (n = 132)",
+               rf"Spearman $\rho = {rho_xy:+.3f}$" + "\n" + rf"$P = {fmt_p(p_xy)}$ (n = {len(b_ne)})",
                transform=ax_br.transAxes, fontsize=7.3, fontweight="bold", va="top", ha="right",
                bbox=dict(boxstyle="round,pad=0.28", facecolor="white", edgecolor="#CCCCCC", alpha=0.94))
 
@@ -566,27 +606,29 @@ def make_figure_2(master, pat, brca):
                     bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.92))
     ax_in.set_facecolor("#FAFAFA"); ax_in.spines["top"].set_visible(False); ax_in.spines["right"].set_visible(False)
 
-    # ---- d: Pan-TCGA DNA ABSOLUTE tumor purity (22 carcinomas, n=7,179; 12 unseen, n=3,109) ----
+    # ---- d: Pan-TCGA DNA ABSOLUTE tumor purity (22 carcinomas, n=7,179; 10 seen / 12 unseen; n=131 sigs) ----
     ax_d = fig.add_subplot(gs_bot[0, 0])
-    t_ne = tcga[tcga["named_parent"] != "epithelial"].copy()
+    tcga["sc_epi_100"] = to_pct(tcga["sc_pct_epi_leads"].values)
+    t_ne = tcga[tcga["in_fig2d_single_lineage_nonepi"].astype(bool)].copy()
     t_ep = tcga[tcga["named_parent"] == "epithelial"].copy()
-    rho_pur, p_pur = spearmanr(t_ne["sc_pct_epi_leads"], t_ne["tcga22_rho_pur"])
-    rho_pur_u, p_pur_u = spearmanr(t_ne["sc_pct_epi_leads"], t_ne["tcga12_unseen_rho_pur"])
+    rho_pur, p_pur = spearmanr(t_ne["sc_epi_100"], t_ne["tcga22_rho_pur"])
+    rho_pur_u, p_pur_u = spearmanr(t_ne["sc_epi_100"], t_ne["tcga12_unseen_rho_pur"])
+    rho_pur_z, p_pur_z = spearmanr(t_ne["sc_epi_100"], t_ne["tcga22_rho_pur_zscore"])
     ax_d.axhline(0, color="#666666", ls="--", lw=1.0)
     for dt in ["Within_lineage_state_other", "Composite_clinical", "EcoTyper_state", "Within_lineage_shared_pathway", "Lineage_identity"]:
         sub = t_ne[t_ne["design_category"] == dt]
-        ax_d.scatter(100.0 * sub["sc_pct_epi_leads"], sub["tcga22_rho_pur"], s=36,
+        ax_d.scatter(sub["sc_epi_100"], sub["tcga22_rho_pur"], s=36,
                      c=DT_COLORS.get(dt, SBLUE), edgecolors="white", lw=0.45, alpha=0.88,
                      label=DT_LABELS.get(dt, dt), zorder=4)
     # Highlight symmetric epithelial EMT flip
     emt_row = t_ep[t_ep["signature"] == "3CA_Cancer_MP12_EMTI"]
     if len(emt_row):
-        ax_d.scatter(100.0 * emt_row["sc_pct_epi_leads"], emt_row["tcga22_rho_pur"], s=68, marker="D",
+        ax_d.scatter(emt_row["sc_epi_100"], emt_row["tcga22_rho_pur"], s=68, marker="D",
                      color=PLUM, edgecolors="#222222", lw=0.7, zorder=6, label="Epithelial EMT flip (3CA)")
 
     calls_d = {
         "Fibroblast S05":        ("EcoTyper Fib S05 (+0.25)",     (66,  0.35), "center"),
-        "Fibroblast S06":        ("Fib S06 (+0.22)",              (55,  0.07), "center"),
+        "Fibroblast S06":        ("Fib S06 (+0.22)",              (58,  0.06), "center"),
         "3CA_Fib_MP6_CellCycle": ("3CA Fib CellCycle (+0.19)",    (73,  0.19), "center"),
         "Chu2023_CD8_Tstr_HSP":  ("Chu CD8 Tstr (−0.05)",         (66, -0.06), "left"),
         "Bagaev_T_cells":        ("Bagaev T cells (−0.45)",       (22, -0.53), "left"),
@@ -596,7 +638,7 @@ def make_figure_2(master, pat, brca):
     t_all_map = tcga.set_index("signature")
     for sk, (lbl, (xt, yt), ha) in calls_d.items():
         if sk not in t_all_map.index: continue
-        x0 = 100.0 * float(t_all_map.loc[sk, "sc_pct_epi_leads"])
+        x0 = float(t_all_map.loc[sk, "sc_epi_100"])
         y0 = float(t_all_map.loc[sk, "tcga22_rho_pur"])
         ax_d.annotate(lbl, xy=(x0, y0), xytext=(xt, yt), fontsize=7.1,
                       fontweight="bold" if sk in ("Fibroblast S05", "Chu2023_CD8_Tstr_HSP", "3CA_Cancer_MP12_EMTI") else "normal",
@@ -604,40 +646,41 @@ def make_figure_2(master, pat, brca):
                       bbox=dict(boxstyle="round,pad=0.14", fc="white", ec="none", alpha=0.84),
                       arrowprops=dict(arrowstyle="-", color="#555555", lw=0.6, shrinkA=1, shrinkB=3), zorder=7)
     ax_d.set_xlim(-4, 96); ax_d.set_ylim(-0.68, 0.44)
-    ax_d.set_xlabel("9-cancer scRNA tumors led by epithelial compartment (%)")
+    ax_d.set_xlabel("9-cancer scRNA tumors led by epithelial/malignant compartment (%)")
     ax_d.set_ylabel(r"TCGA median $\rho$ vs DNA ABSOLUTE purity")
-    ax_d.set_title("d   Pan-TCGA whole-exome DNA purity (22 carcinomas, n = 7,179)", loc="left", pad=8)
+    ax_d.set_title(f"d   Pan-TCGA whole-exome DNA purity ({len(t_ne)} non-epi sigs, n = 7,179)", loc="left", pad=8)
     ax_d.text(0.02, 0.97,
-              rf"22 carcinomas (n = 7,179): $\rho = +{rho_pur:.3f}$ ($P = 5.6 \times 10^{{-11}}$)" + "\n"
-              rf"12 UNSEEN carcinomas (n = 3,109): $\rho = +{rho_pur_u:.3f}$ ($P = 1.4 \times 10^{{-10}}$)" + "\n"
-              r"Within-cancer z-score: $\rho = +0.564$ ($P = 2.4 \times 10^{-12}$)",
+              rf"22 carcinomas (n = 7,179): $\rho = {rho_pur:+.3f}$ ($P = {fmt_p(p_pur)}$)" + "\n"
+              rf"12 UNSEEN carcinomas (n = 3,109): $\rho = {rho_pur_u:+.3f}$ ($P = {fmt_p(p_pur_u)}$)" + "\n"
+              rf"Within-cancer z-score: $\rho = {rho_pur_z:+.3f}$ ($P = {fmt_p(p_pur_z)}$)",
               transform=ax_d.transAxes, fontsize=7.2, fontweight="bold", va="top", ha="left",
               bbox=dict(boxstyle="round,pad=0.30", fc="white", ec="#CCCCCC", alpha=0.95))
     ax_d.legend(loc="lower right", fontsize=6.5, frameon=True, framealpha=0.92, edgecolor="#DDDDDD", ncol=2)
 
-    # ---- e: Pan-TCGA 450K DNA-methylation Leukocyte Fraction (100 immune sigs, n=7,161) ----
+    # ---- e: Pan-TCGA 450K DNA-methylation Leukocyte Fraction (96 single-lineage immune sigs, n=7,161) ----
     ax_e = fig.add_subplot(gs_bot[0, 1])
-    t_imm = tcga[tcga["named_parent"].isin(["T_NK", "myeloid", "B", "Neutrophil"])].copy()
-    rho_lk, p_lk = spearmanr(t_imm["sc_pct_epi_leads"], t_imm["tcga22_rho_meth_leuk"])
-    rho_lk_u, _  = spearmanr(t_imm["sc_pct_epi_leads"], t_imm["tcga12_unseen_rho_meth_leuk"])
+    t_imm = tcga[tcga["in_fig2e_single_lineage_immune"].astype(bool)].copy()
+    rho_lk, p_lk = spearmanr(t_imm["sc_epi_100"], t_imm["tcga22_rho_meth_leuk"])
+    rho_lk_s, p_lk_s = spearmanr(t_imm["sc_epi_100"], t_imm["tcga10_seen_rho_meth_leuk"])
+    rho_lk_u, p_lk_u = spearmanr(t_imm["sc_epi_100"], t_imm["tcga12_unseen_rho_meth_leuk"])
     ax_e.axhline(0, color="#666666", ls="--", lw=1.0)
     for dt in ["Within_lineage_state_other", "Composite_clinical", "EcoTyper_state", "Within_lineage_shared_pathway", "Lineage_identity"]:
         sub = t_imm[t_imm["design_category"] == dt]
         if len(sub) == 0: continue
-        ax_e.scatter(100.0 * sub["sc_pct_epi_leads"], sub["tcga22_rho_meth_leuk"], s=38,
+        ax_e.scatter(sub["sc_epi_100"], sub["tcga22_rho_meth_leuk"], s=38,
                      c=DT_COLORS.get(dt, SBLUE), edgecolors="white", lw=0.45, alpha=0.90, zorder=4)
     calls_e = {
         "Bagaev_T_cells":             ("Bagaev T cells (+0.68)",      (31, 0.76), "left"),
         "Bagaev_Macrophages":         ("Bagaev Mac (+0.64)",          (34, 0.63), "left"),
         "NeutIFN-15":                 ("NeutIFN-15 (+0.39)",          (47, 0.45), "left"),
         "3CA_CD8_MP10_HSP":           ("3CA CD8 HSP (+0.31)",         (48, 0.28), "left"),
-        "Chu2023_CD8_Tstr_HSP":       ("Chu CD8 Tstr (+0.08)",        (52, 0.08), "left"),
-        "NeuMap_hPreNeu_cycle_top20": ("NeuMap hPreNeu (−0.17)",      (64, -0.18), "center"),
+        "Chu2023_CD8_Tstr_HSP":       ("Chu CD8 Tstr (+0.08)",        (54, 0.08), "left"),
+        "NeuMap_hPreNeu_cycle_top20": ("NeuMap hPreNeu (−0.12)",      (64, -0.18), "center"),
     }
     t_imm_map = t_imm.set_index("signature")
     for sk, (lbl, (xt, yt), ha) in calls_e.items():
         if sk not in t_imm_map.index: continue
-        x0 = 100.0 * float(t_imm_map.loc[sk, "sc_pct_epi_leads"])
+        x0 = float(t_imm_map.loc[sk, "sc_epi_100"])
         y0 = float(t_imm_map.loc[sk, "tcga22_rho_meth_leuk"])
         ax_e.annotate(lbl, xy=(x0, y0), xytext=(xt, yt), fontsize=7.1,
                       fontweight="bold" if sk in ("Bagaev_T_cells", "Chu2023_CD8_Tstr_HSP", "NeuMap_hPreNeu_cycle_top20") else "normal",
@@ -645,28 +688,30 @@ def make_figure_2(master, pat, brca):
                       bbox=dict(boxstyle="round,pad=0.14", fc="white", ec="none", alpha=0.84),
                       arrowprops=dict(arrowstyle="-", color="#555555", lw=0.6, shrinkA=1, shrinkB=3), zorder=7)
     ax_e.set_xlim(-4, 92); ax_e.set_ylim(-0.34, 0.82)
-    ax_e.set_xlabel("9-cancer scRNA tumors led by epithelial compartment (%)")
+    ax_e.set_xlabel("9-cancer scRNA tumors led by epithelial/malignant compartment (%)")
     ax_e.set_ylabel(r"TCGA median $\rho$ vs 450K DNA-meth leukocyte fraction")
-    ax_e.set_title("e   Pan-TCGA DNA-methylation leukocyte fraction (100 immune sigs, n = 7,161)", loc="left", pad=8)
+    ax_e.set_title(f"e   Pan-TCGA DNA-methylation leukocyte fraction ({len(t_imm)} immune sigs, n = 7,161)", loc="left", pad=8)
     ax_e.text(0.985, 0.97,
-              rf"22 carcinomas (n = 7,161): $\rho = {rho_lk:+.3f}$ ($P = 1.3 \times 10^{{-11}}$)" + "\n"
-              rf"12 UNSEEN carcinomas (n = 3,109): $\rho = {rho_lk_u:+.3f}$ ($P = 4.0 \times 10^{{-11}}$)" + "\n"
-              r"Within-cancer z-score: $\rho = -0.672$ ($P = 6.9 \times 10^{-14}$)",
+              rf"22 carcinomas (n = 7,161): $\rho = {rho_lk:+.3f}$ ($P = {fmt_p(p_lk)}$)" + "\n"
+              rf"10 seen (n = 4,052): $\rho = {rho_lk_s:+.3f}$ ($P = {fmt_p(p_lk_s)}$)" + "\n"
+              rf"12 UNSEEN (n = 3,109): $\rho = {rho_lk_u:+.3f}$ ($P = {fmt_p(p_lk_u)}$)",
               transform=ax_e.transAxes, fontsize=7.2, fontweight="bold", va="top", ha="right",
               bbox=dict(boxstyle="round,pad=0.30", fc="white", ec="#CCCCCC", alpha=0.95))
 
     # Mini inset: Immune Lineage_identity vs Shared_pathway on 450K DNA-methylation Leukocyte Fraction
+    from scipy.stats import mannwhitneyu
     ax_ei = ax_e.inset_axes([0.07, 0.17, 0.28, 0.36])
     v_lin = t_imm.loc[t_imm["design_category"] == "Lineage_identity", "tcga22_rho_meth_leuk"].dropna().values
     v_shr = t_imm.loc[t_imm["design_category"] == "Within_lineage_shared_pathway", "tcga22_rho_meth_leuk"].dropna().values
+    p_ei = mannwhitneyu(v_lin, v_shr).pvalue
     for ii, (gv, gc) in enumerate([(v_lin, TEAL), (v_shr, RUST)]):
         ax_ei.boxplot([gv], positions=[ii], widths=0.52, patch_artist=True, showfliers=False,
                       medianprops=dict(color="black", lw=1.4), whiskerprops=dict(lw=0.8), capprops=dict(lw=0.8),
                       boxprops=dict(facecolor=gc, alpha=0.50, lw=0.7))
         ax_ei.scatter(np.full(len(gv), ii) + np.linspace(-0.13, 0.13, len(gv)), gv, s=8, color=gc, edgecolors="white", lw=0.25, zorder=4)
-    ax_ei.set_xticks([0, 1]); ax_ei.set_xticklabels(["Identity\n(n=44)", "Shared\n(n=29)"], fontsize=6.4)
+    ax_ei.set_xticks([0, 1]); ax_ei.set_xticklabels([f"Identity\n(n={len(v_lin)})", f"Shared\n(n={len(v_shr)})"], fontsize=6.4)
     ax_ei.set_ylim(-0.26, 0.85); ax_ei.set_yticks([0.0, 0.4, 0.8]); ax_ei.tick_params(axis="y", labelsize=6.3)
-    ax_ei.set_title(r"MW $P = 2.3 \times 10^{-4}$", fontsize=6.8, fontweight="bold", pad=2)
+    ax_ei.set_title(rf"MW $P = {fmt_p(p_ei)}$", fontsize=6.8, fontweight="bold", pad=2)
     ax_ei.set_facecolor("#FAFAFA"); ax_ei.spines["top"].set_visible(False); ax_ei.spines["right"].set_visible(False)
 
     save_both(fig, "Figure_2")
@@ -680,7 +725,7 @@ def make_figure_2(master, pat, brca):
 #   Collapse & 270-Design Mechanistic Dissection in IMvigor210
 # =====================================================================
 def make_sfig_18(sim):
-    con  = pd.read_csv(DATA / "open_group_simulation/inputs/contrasts.tsv", sep="\t")
+    con  = pd.read_csv(_pick_dir(DATA / "open_group_simulation/inputs", DATA / "clinical_and_mechanism_audit/replay_inputs/open_group_simulation/inputs") / "contrasts.tsv", sep="\t")
     runs = pd.read_csv(DATA / "open_group_simulation/open_group_runs.tsv", sep="\t")
     size = pd.read_csv(DATA / "open_group_simulation/open_group_size_summary.tsv", sep="\t")
     dobs = pd.read_csv(DATA / "clinical_and_mechanism_audit/mechanism/dependence_observed.tsv", sep="\t")
@@ -823,37 +868,36 @@ def make_sfig_18(sim):
 #   Scale-Aware Composition Calibration
 # =====================================================================
 def make_figure_3():
-    loco  = pd.read_csv(PAN / "extended_loco_with_bulk_fhat.tsv", sep="\t")
-    perc  = pd.read_csv(PAN / "loco_loco_per_cancer_auc.tsv", sep="\t")
+    from scipy.stats import wilcoxon, mannwhitneyu
+    loco  = pd.read_csv(PAN / "loco_with_bulk_fhat_and_medratio.tsv", sep="\t")
     sens  = pd.read_csv(PAN / "loco_sensitivity_matrix.tsv", sep="\t").set_index("subset")
-    l2co  = pd.read_csv(PAN / "loco_l2co_pairwise_ranking.tsv", sep="\t")
+    op    = pd.read_csv(PAN / "loco_operating_characteristics.tsv", sep="\t")
+    l2_9  = pd.read_csv(PAN / "loco_l2co_pairwise_ranking.tsv", sep="\t")
+    l2_7  = pd.read_csv(PAN / "loco_l2co_7c_21pairs.tsv", sep="\t")
     br24  = pd.read_csv(PAN / "brca24_matched24_benchmark.tsv", sep="\t").set_index("method")
-    ltpm  = pd.read_csv(PAN / "a03_tcga_30cancers_lenTPM_vs_RSEM.tsv", sep="\t")
-    tcga0 = pd.read_csv(PAN / "tcga_30cancers_sota_epic_quantiseq.tsv", sep="\t")
+    t30   = pd.read_csv(PAN / "a03_tcga_30cancers_lenTPM_vs_RSEM.tsv", sep="\t")
 
-    fig = plt.figure(figsize=(18.6, 13.0))
-    gs = gridspec.GridSpec(2, 2, figure=fig, wspace=0.25, hspace=0.38, left=0.068, right=0.970, top=0.945, bottom=0.075)
+    fig = plt.figure(figsize=(18.6, 13.2))
+    gs = gridspec.GridSpec(2, 2, figure=fig, wspace=0.25, hspace=0.39, left=0.068, right=0.970, top=0.945, bottom=0.075)
 
     # ---- a: Where composition gating beats cancer-agnostic rules across 5 rigorous regimes ----
     ax_a = fig.add_subplot(gs[0, 0])
-    l2_nnls  = float(l2co["acc_all_nnls"].mean())
-    l2_medr  = float(l2co["acc_all_medratio"].mean())
-    l2_exact = float(l2co["acc_all_exact"].mean())
     regimes = [
         ("All LOCO\n(n=1,260)",
-         sens.loc["all_1260", "auc_universal"], sens.loc["all_1260", "auc_nnls"],
-         sens.loc["all_1260", "auc_medratio"],  sens.loc["all_1260", "auc_exact"]),
-        ("88 retro.\nswitchers (792)",
-         sens.loc["retrospective_88_switchers_792", "auc_universal"], sens.loc["retrospective_88_switchers_792", "auc_nnls"],
-         sens.loc["retrospective_88_switchers_792", "auc_medratio"],  sens.loc["retrospective_88_switchers_792", "auc_exact"]),
-        ("Prosp. train\nswitchers (764)",
-         sens.loc["prospective_train8_switchers", "auc_universal"], sens.loc["prospective_train8_switchers", "auc_nnls"],
-         sens.loc["prospective_train8_switchers", "auc_medratio"],  sens.loc["prospective_train8_switchers", "auc_exact"]),
-        ("L2CO 36 pairs\n(zero-artifact)",
-         0.500, l2_nnls, l2_medr, l2_exact),
+         sens.loc["9c_all_1260", "auc_univ"], sens.loc["9c_all_1260", "auc_nnls"],
+         sens.loc["9c_all_1260", "auc_medratio"], sens.loc["9c_all_1260", "auc_exact"]),
+        ("Prosp. 8-tr.\nswitch. (656)",
+         sens.loc["9c_prospective_train8_switchers", "auc_univ"], sens.loc["9c_prospective_train8_switchers", "auc_nnls"],
+         sens.loc["9c_prospective_train8_switchers", "auc_medratio"], sens.loc["9c_prospective_train8_switchers", "auc_exact"]),
+        ("L2CO 9c\n36 pairs (77)",
+         0.500, float(l2_9["acc_all_nnls"].mean()),
+         float(l2_9["acc_all_medratio"].mean()), float(l2_9["acc_all_exact"].mean())),
+        ("L2CO 7c*\n21 pairs (73)",
+         0.500, float(l2_7["acc_all_nnls"].mean()),
+         float(l2_7["acc_all_medratio"].mean()), float(l2_7["acc_all_exact"].mean())),
         ("BRCA24 phys.\nbulk (n=24)",
-         float(br24.loc["universal", "auc_24matched"]), float(br24.loc["physbulk24_nnls", "auc_24matched"]),
-         float(br24.loc["physbulk24_medr", "auc_24matched"]), float(br24.loc["exact_sc24", "auc_24matched"])),
+         float(br24.loc["universal", "auc"]), float(br24.loc["nnls", "auc"]),
+         float(br24.loc["medratio", "auc"]), float(br24.loc["exact", "auc"])),
     ]
     xr = np.arange(len(regimes))
     bw = 0.19
@@ -871,29 +915,29 @@ def make_figure_3():
         for xi, v in zip(xr + offs, vals):
             ax_a.text(xi, v + 0.012, f"{v:.2f}", ha="center", va="bottom", fontsize=6.4, fontweight="bold",
                       color=DARK if mi == 0 else mcol)
-    # Bracket highlight on switchers & L2CO
-    for idx_k, txt_k in [(1, "Δ +0.084*"), (2, "Δ +0.058"), (3, "Δ +0.340")]:
-        ax_a.text(idx_k, 1.005, txt_k, ha="center", va="bottom", fontsize=6.9, fontweight="bold", color=PLUM)
+    for idx_k, txt_k in [(2, "MedR Δ +0.385\nExact Δ +0.425"), (3, "MedR Δ +0.412\nExact Δ +0.436")]:
+        ax_a.text(idx_k, 0.995, txt_k, ha="center", va="bottom", fontsize=6.4, fontweight="bold", color=TEAL, linespacing=1.05)
     ax_a.set_xticks(xr); ax_a.set_xticklabels([r[0] for r in regimes], fontsize=7.6)
-    ax_a.set_ylim(0.42, 1.24); ax_a.set_yticks([0.5, 0.6, 0.7, 0.8, 0.9, 1.0])
+    ax_a.set_ylim(0.42, 1.28); ax_a.set_yticks([0.5, 0.6, 0.7, 0.8, 0.9, 1.0])
     ax_a.set_ylabel("Out-of-cancer discrimination (ROC-AUC / L2CO accuracy)")
-    ax_a.set_title("a   Composition gating excels on switching signatures & cross-cancer ranking", loc="left", pad=8)
+    ax_a.set_title("a   Composition gating dominates cross-cancer ranking & exact-f screening", loc="left", pad=8)
     ax_a.legend(loc="upper center", ncol=2, fontsize=6.9, frameon=True, framealpha=0.96, edgecolor="#DDDDDD")
     ax_a.text(0.50, -0.175,
-              "*Patient block-bootstrap ΔAUC 95% CI (NNLS vs Univ): All 1,260 [−0.026, +0.040]; 88 switchers [+0.019, +0.135]",
-              transform=ax_a.transAxes, fontsize=6.4, ha="center", va="top", color="#444444")
+              "*7-cancer retrained LOCO/L2CO excludes SingleR PDAC & Bladder. Nested 400× boot ΔAUC (Exact vs Univ): All +0.020 [−0.004, +0.047]; Switchers +0.046 [−0.007, +0.111].",
+              transform=ax_a.transAxes, fontsize=6.2, ha="center", va="top", color="#444444")
 
-    # ---- b: Three-tier calibration & matched Top-287 / equal-sensitivity false-GREEN reduction ----
+    # ---- b: Three-tier calibration & honest matched Top-367 overall vs per-cancer quotas ----
     ax_b = fig.add_subplot(gs[0, 1])
     tiers = ["GREEN", "AMBER", "RED"]
+    n_tiers = [int((loco["tl_exact"] == t).sum()) for t in tiers]
     tier_lbls = [
-        "GREEN (n = 319)\n" + r"Share $\geq 50\%$ ($\Omega \geq 1.0$)",
-        "AMBER (n = 294)\n" + r"Share $20\text{–}50\%$",
-        "RED (n = 647)\n" + r"Share $< 20\%$",
+        f"GREEN (n = {n_tiers[0]})\n" + r"Share $\geq 50\%$ ($\Omega \geq 1.0$)",
+        f"AMBER (n = {n_tiers[1]})\n" + r"Share $20\text{–}50\%$",
+        f"RED (n = {n_tiers[2]})\n" + r"Share $< 20\%$",
     ]
     p_faith, p_bord, p_fail, med_leads = [], [], [], []
     for t in tiers:
-        g = loco[loco["tl_eq2"] == t]
+        g = loco[loco["tl_exact"] == t]
         f_r, s_r = 100.0 * (g["true_pct_leads"] >= 0.50).mean(), 100.0 * (g["true_pct_leads"] < 0.25).mean()
         p_faith.append(f_r); p_bord.append(100.0 - f_r - s_r); p_fail.append(s_r); med_leads.append(100.0 * g["true_pct_leads"].median())
     xb = np.arange(3)
@@ -905,50 +949,57 @@ def make_figure_3():
         if p_bord[i] >= 9:  ax_b.text(i, p_faith[i]+p_bord[i]/2, f"{p_bord[i]:.1f}%", ha="center", va="center", color="#222222", fontweight="bold", fontsize=8.3)
         if p_fail[i] >= 9:  ax_b.text(i, p_faith[i]+p_bord[i]+p_fail[i]/2, f"{p_fail[i]:.1f}%", ha="center", va="center", color="white", fontweight="bold", fontsize=9.0)
         ax_b.text(i, 102.0, f"med leads: {med_leads[i]:.1f}%", ha="center", va="bottom", fontsize=7.6, fontweight="bold", color=DARK)
-    # Clean matched Top-287 FP inset shifted right so y-labels sit cleanly inside panel b
-    ax_bi = ax_b.inset_axes([0.19, 0.73, 0.79, 0.24])
-    fp_lbls = ["Universal\n(85.4% PPV)", "Bulk NNLS\n(91.3% PPV)", "MedRatio\n(92.3% PPV)", "Exact scRNA\n(96.5% PPV)"]
-    fp_vals = [42, 25, 22, 10]
-    fp_cols = [GOLD, PLUM, SBLUE, TEAL]
-    x_fp = np.arange(4)
-    ax_bi.barh(x_fp[::-1], fp_vals, height=0.62, color=fp_cols, alpha=0.90, edgecolor="white")
-    for idx_f, fv in enumerate(fp_vals):
-        tag_f = f"{fv} FP" if idx_f == 0 else f"{fv} FP (−{(42-fv)/42*100:.1f}%)"
-        ax_bi.text(fv + 0.9, 3 - idx_f, tag_f, va="center", ha="left", fontsize=6.5, fontweight="bold",
-                   color=DARK if idx_f == 0 else fp_cols[idx_f])
-    ax_bi.set_yticks(x_fp[::-1]); ax_bi.set_yticklabels(fp_lbls, fontsize=6.3)
-    ax_bi.set_xlim(0, 62); ax_bi.set_xticks([0, 20, 40]); ax_bi.tick_params(axis="x", labelsize=6.2)
-    ax_bi.set_title("Matched Top-287 GREEN calls: false-GREEN reduction vs universal (default: 107 vs 25/37/14 FP)", fontsize=6.7, fontweight="bold", pad=2)
+
+    # Honest Top-367 inset comparing overall AND per-cancer matched quotas!
+    ax_bi = ax_b.inset_axes([0.19, 0.72, 0.79, 0.25])
+    op_ov = op[op["mode"] == "TopK_match_NNLS_GREEN_overall_K367"].set_index("method")
+    op_pc = op[op["mode"] == "TopK_match_NNLS_GREEN_percancer_matched_K367"].set_index("method")
+    m_ord = [("Exact_scRNA", "Exact scRNA", TEAL), ("Universal", "Universal", GOLD),
+             ("Bulk_NNLS", "Bulk NNLS", PLUM), ("Bulk_MedRatio", "MedRatio", SBLUE)]
+    y_fp = np.arange(4)[::-1]
+    for idx_f, (mk, ml, mc) in enumerate(m_ord):
+        fp_o = int(op_ov.loc[mk, "fp"]); fp_p = int(op_pc.loc[mk, "fp"])
+        ppv_o = 100.0 * float(op_ov.loc[mk, "ppv"])
+        ax_bi.barh(y_fp[idx_f] + 0.16, fp_o, height=0.30, color=mc, alpha=0.92, edgecolor="white")
+        ax_bi.barh(y_fp[idx_f] - 0.16, fp_p, height=0.30, color=mc, alpha=0.42, edgecolor=mc, lw=0.7)
+        ax_bi.text(max(fp_o, fp_p) + 0.8, y_fp[idx_f], f"{fp_o} / {fp_p} FP ({ppv_o:.1f}%)",
+                   va="center", ha="left", fontsize=6.3, fontweight="bold", color=DARK if mk == "Universal" else mc)
+    ax_bi.set_yticks(y_fp); ax_bi.set_yticklabels([x[1] for x in m_ord], fontsize=6.4)
+    ax_bi.set_xlim(0, 48); ax_bi.set_xticks([0, 10, 20, 30]); ax_bi.tick_params(axis="x", labelsize=6.2)
+    ax_bi.set_title("Matched Top-367 FP (solid: overall | light: per-cancer quota; default FP: 19/72/25/33)", fontsize=6.2, fontweight="bold", pad=2)
     ax_bi.set_facecolor("#F8FAFC"); ax_bi.spines["top"].set_visible(False); ax_bi.spines["right"].set_visible(False)
 
     ax_b.set_xticks(xb); ax_b.set_xticklabels(tier_lbls, fontsize=7.9)
-    ax_b.set_ylim(0, 155); ax_b.set_yticks([0, 25, 50, 75, 100])
+    ax_b.set_ylim(0, 158); ax_b.set_yticks([0, 25, 50, 75, 100])
     ax_b.set_ylabel("Held-out unseen-cancer outcome distribution (%)")
-    ax_b.set_title("b   Three-tier calibration & equal-call false-GREEN reduction (n = 1,260)", loc="left", pad=8)
+    ax_b.set_title("b   Three-tier Eq. (1) calibration & matched-quota false-GREEN audit (n = 1,260)", loc="left", pad=8)
     ax_b.legend(loc="lower center", bbox_to_anchor=(0.50, -0.22), ncol=3, fontsize=7.3, frameon=False)
 
     # ---- c: Strict 9-cancer LOCO-CV ROC curves + per-unseen-cancer AUC inset ----
     ax_c = fig.add_subplot(gs[1, 0])
     y_true = loco["true_faithful_ge50"].values
-    fpr_eq2, tpr_eq2, _ = roc_curve(y_true, loco["share_hat_eq2"].values)
-    auc_eq2 = roc_auc_score(y_true, loco["share_hat_eq2"].values)
-    fpr_blk, tpr_blk, _ = roc_curve(y_true, loco["share_hat_bulk_nnls"].values)
-    auc_blk = roc_auc_score(y_true, loco["share_hat_bulk_nnls"].values)
-    fpr_unv, tpr_unv, _ = roc_curve(y_true, loco["tr_bal_leads"].values)
-    auc_unv = roc_auc_score(y_true, loco["tr_bal_leads"].values)
+    fpr_ex, tpr_ex, _ = roc_curve(y_true, loco["share_hat_exact"].values)
+    auc_ex = roc_auc_score(y_true, loco["share_hat_exact"].values)
     rng = np.random.default_rng(7)
-    f_n = np.clip(loco["f_target_cancer"].values * np.exp(rng.normal(0.0, np.log(2.0), len(loco))), 0.0, 0.99)
-    om_n = np.where((f_n > 0) & (loco["R_train_8cancers"].values > 0), (f_n * loco["R_train_8cancers"].values) / (1.0 - f_n), 0.0)
+    f_n = np.clip(loco["f_exact"].values * np.exp(rng.normal(0.0, np.log(2.0), len(loco))), 0.0, 0.99)
+    om_n = np.where((f_n > 0) & (loco["R_train_sigorigin"].values > 0), (f_n * loco["R_train_sigorigin"].values) / (1.0 - f_n), 0.0)
     fpr_n2, tpr_n2, _ = roc_curve(y_true, om_n / (1.0 + om_n))
+    auc_n2 = roc_auc_score(y_true, om_n / (1.0 + om_n))
+    fpr_nn, tpr_nn, _ = roc_curve(y_true, loco["share_hat_nnls"].values)
+    auc_nn = roc_auc_score(y_true, loco["share_hat_nnls"].values)
+    fpr_mr, tpr_mr, _ = roc_curve(y_true, loco["share_hat_medratio"].values)
+    auc_mr = roc_auc_score(y_true, loco["share_hat_medratio"].values)
+    fpr_un, tpr_un, _ = roc_curve(y_true, loco["tr_bal_leads_univ"].values)
+    auc_un = roc_auc_score(y_true, loco["tr_bal_leads_univ"].values)
 
     ax_c.plot([0, 1], [0, 1], color="#BBBBBB", ls="--", lw=1.0)
-    ax_c.plot(fpr_eq2, tpr_eq2, color=TEAL,  lw=2.4, label=rf"Eq. (1) exact target $f_c$: AUC = {auc_eq2:.3f}")
-    ax_c.plot(fpr_n2,  tpr_n2,  color=SBLUE, lw=1.7, ls="-.", label=r"Eq. (1) $\pm 2\times$ noisy $f_c$: AUC = 0.903")
-    ax_c.plot(fpr_blk, tpr_blk, color=PLUM,  lw=2.0, ls="--", label=rf"Eq. (1) zero-scRNA bulk NNLS $\hat{{f}}_c$: AUC = {auc_blk:.3f}")
-    ax_c.plot(fpr_unv, tpr_unv, color=GOLD,  lw=1.9, ls=":",  label=f"Universal 8-cancer baseline: AUC = {auc_unv:.3f}")
+    ax_c.plot(fpr_ex, tpr_ex, color=TEAL,  lw=2.4, label=rf"Eq. (1) exact target $f_c$: AUC = {auc_ex:.3f}")
+    ax_c.plot(fpr_un, tpr_un, color=GOLD,  lw=1.9, ls=":",  label=f"Universal 8-cancer baseline: AUC = {auc_un:.3f}")
+    ax_c.plot(fpr_nn, tpr_nn, color=PLUM,  lw=1.9, ls="--", label=rf"Eq. (1) zero-scRNA bulk NNLS $\hat{{f}}_c$: AUC = {auc_nn:.3f}")
+    ax_c.plot(fpr_n2, tpr_n2, color=SBLUE, lw=1.6, ls="-.", label=rf"Eq. (1) $\pm 2\times$ noisy $f_c$ / MedR: {auc_n2:.3f} / {auc_mr:.3f}")
     for thr, col, lbl, offset in [(0.50, GREEN, "GREEN (Share ≥ 50%)", (0.07, -0.04)),
                                   (0.20, RUST,  "AMBER/RED (20%)", (0.08, -0.07))]:
-        pred = (loco["share_hat_eq2"].values >= thr).astype(int)
+        pred = (loco["share_hat_exact"].values >= thr).astype(int)
         tpr_p, fpr_p = pred[y_true == 1].mean(), pred[y_true == 0].mean()
         ax_c.scatter([fpr_p], [tpr_p], s=70, color=col, edgecolors="white", lw=1.2, zorder=6)
         ax_c.annotate(lbl, xy=(fpr_p, tpr_p), xytext=(fpr_p + offset[0], tpr_p + offset[1]),
@@ -956,38 +1007,42 @@ def make_figure_3():
     ax_c.set_xlim(-0.02, 1.02); ax_c.set_ylim(-0.02, 1.03)
     ax_c.set_xlabel("False-positive rate (1 − specificity)")
     ax_c.set_ylabel("True-positive rate (sensitivity for ≥50% leads)")
-    ax_c.set_title("c   Leave-one-cancer-out ROC curves & per-cancer robustness (9 cancers)", loc="left", pad=8)
-    ax_c.legend(loc="lower right", fontsize=7.1, frameon=True, framealpha=0.95, edgecolor="#DDDDDD")
+    ax_c.set_title("c   Leave-one-cancer-out ROC curves (1,260/1,260 sigorigin parity)", loc="left", pad=8)
+    ax_c.legend(loc="lower right", fontsize=7.0, frameon=True, framealpha=0.95, edgecolor="#DDDDDD")
 
     ax_in = ax_c.inset_axes([0.50, 0.34, 0.47, 0.44])
-    blk_by_c = loco.groupby("held_out_cancer").apply(lambda d: roc_auc_score(d["true_faithful_ge50"], d["share_hat_bulk_nnls"]), include_groups=False)
-    perc2 = perc.copy(); perc2["auc_blk"] = perc2["held_out_cancer"].map(blk_by_c)
-    perc_s = perc2.sort_values("auc_eq2", ascending=True)
+    pc_rows = []
+    for c, g in loco.groupby("held_out_cancer"):
+        pc_rows.append(dict(cancer=c,
+                            auc_ex=roc_auc_score(g["true_faithful_ge50"], g["share_hat_exact"]),
+                            auc_nn=roc_auc_score(g["true_faithful_ge50"], g["share_hat_nnls"]),
+                            auc_un=roc_auc_score(g["true_faithful_ge50"], g["tr_bal_leads_univ"])))
+    perc_s = pd.DataFrame(pc_rows).sort_values("auc_ex", ascending=True)
     yi = np.arange(len(perc_s))
-    ax_in.barh(yi - 0.25, perc_s["auc_univ"], height=0.24, color=GOLD, alpha=0.88)
-    ax_in.barh(yi,        perc_s["auc_blk"],  height=0.24, color=PLUM, alpha=0.88)
-    ax_in.barh(yi + 0.25, perc_s["auc_eq2"],  height=0.24, color=TEAL, alpha=0.92)
-    ax_in.set_yticks(yi); ax_in.set_yticklabels(perc_s["held_out_cancer"], fontsize=6.7)
+    ax_in.barh(yi - 0.25, perc_s["auc_un"], height=0.24, color=GOLD, alpha=0.88)
+    ax_in.barh(yi,        perc_s["auc_nn"], height=0.24, color=PLUM, alpha=0.88)
+    ax_in.barh(yi + 0.25, perc_s["auc_ex"], height=0.24, color=TEAL, alpha=0.92)
+    ax_in.set_yticks(yi); ax_in.set_yticklabels(perc_s["cancer"], fontsize=6.7)
     ax_in.set_xlim(0.75, 1.02); ax_in.set_xticks([0.8, 0.9, 1.0]); ax_in.tick_params(axis="x", labelsize=6.7)
-    ax_in.set_title("Per-unseen-cancer AUC (111/140 switch tiers)", fontsize=7.0, fontweight="bold", pad=3)
+    n_sw_tl = int(loco.groupby("signature")["tl_exact"].nunique().gt(1).sum())
+    ax_in.set_title(f"Per-unseen-cancer AUC ({n_sw_tl}/140 switch tiers)", fontsize=6.9, fontweight="bold", pad=3)
     ax_in.spines["top"].set_visible(False); ax_in.spines["right"].set_visible(False); ax_in.set_facecolor("#FAFAFA")
 
-    # ---- d: Pan-TCGA 8,620-tumor scale-aware calibration (Len-TPM vs RSEM-CPM vs quanTIseq & EPIC) ----
+    # ---- d: Pan-TCGA 8,577-tumor scale-aware calibration (strictly cancer-excluded ref on seen cancers!) ----
     ax_d = fig.add_subplot(gs[1, 1])
-    tc_m = ltpm.merge(tcga0[["cancer", "nnls_rho_imm_vs_meth_leuk", "medr_med_epi"]], on="cancer")
     cohorts_d = [
-        ("22 epithelial\ncarcinomas\n(n=7,161)", tc_m[tc_m["group"] == "Epithelial_carcinoma"]),
-        ("12 unseen\ncarcinomas\n(n=3,109)",    tc_m[(tc_m["group"] == "Epithelial_carcinoma") & (~tc_m["seen_in_9sc"])]),
-        ("8 non-epithelial\ncontrols\n(n=1,416)", tc_m[tc_m["group"] != "Epithelial_carcinoma"]),
+        ("10 seen carcinomas\n(cancer-excl. ref,\nn=4,052)", t30[(t30["group"] == "Epithelial_carcinoma") & (t30["seen_in_9sc"])]),
+        ("12 unseen\ncarcinomas\n(n=3,109)",                t30[(t30["group"] == "Epithelial_carcinoma") & (~t30["seen_in_9sc"])]),
+        ("7 unseen\nnon-epithelial\n(n=1,313)",             t30[(t30["group"] != "Epithelial_carcinoma") & (~t30["seen_in_9sc"])]),
     ]
     xd = np.arange(3)
     bw_d = 0.145
     bars_d = [
-        ("sigorigin MedRatio (RSEM-CPM)", "rsem_medr_lk",     TEAL),
-        ("sigorigin MedRatio (Len-TPM)",  "tpm_medr_lk",      SBLUE),
-        ("quanTIseq 1.22.0 (Len-TPM)",    "tpm_qseq_lk",      GOLD),
-        ("quanTIseq 1.22.0 (RSEM-CPM)",   "rsem_qseq_lk",     "#C9B27C"),
-        ("EPIC 1.1.7 mRNA (Len-TPM)",     "tpm_epic_mrna_lk", RUST),
+        ("sigorigin MedRatio (RSEM-CPM)", "rsem_medr_excl_lk", TEAL),
+        ("sigorigin MedRatio (Len-TPM)",  "tpm_medr_excl_lk",  SBLUE),
+        ("quanTIseq 1.22.0 (Len-TPM)",    "tpm_qseq_lk",       GOLD),
+        ("quanTIseq 1.22.0 (RSEM-CPM)",   "rsem_qseq_lk",      "#C9B27C"),
+        ("EPIC 1.1.7 mRNA (Len-TPM)",     "tpm_epic_mrna_lk",  RUST),
     ]
     for mi, (blbl, bcol, clr) in enumerate(bars_d):
         meds = [sub[bcol].median() for _, sub in cohorts_d]
@@ -998,20 +1053,26 @@ def make_figure_3():
         ax_d.errorbar(xd + offs, meds, yerr=[np.array(meds) - np.array(q25s), np.array(q75s) - np.array(meds)],
                       fmt="none", ecolor="#333333", lw=0.85, capsize=2.0, zorder=4)
         for xi, mv, qv in zip(xd + offs, meds, q75s):
-            ax_d.text(xi, qv + 0.015, f"{mv:+.2f}", ha="center", va="bottom", fontsize=6.0, fontweight="bold",
+            ax_d.text(xi, qv + 0.015, f"{mv:+.2f}", ha="center", va="bottom", fontsize=6.1, fontweight="bold",
                       color=DARK if mi in (2, 3) else clr)
     ax_d.axhline(0, color="#666666", ls=":", lw=0.9)
-    ax_d.set_xticks(xd); ax_d.set_xticklabels([c[0] for c in cohorts_d], fontsize=7.9)
-    ax_d.set_ylim(-0.02, 1.12); ax_d.set_yticks([0.0, 0.2, 0.4, 0.6, 0.8])
+    ax_d.set_xticks(xd); ax_d.set_xticklabels([c[0] for c in cohorts_d], fontsize=7.8)
+    ax_d.set_ylim(-0.02, 1.22); ax_d.set_yticks([0.0, 0.2, 0.4, 0.6, 0.8])
     ax_d.set_ylabel(r"Within-cancer Spearman $\rho$ vs 450K DNA-meth leukocyte")
-    ax_d.set_title("d   Pan-TCGA scale-aware bulk calibration vs quanTIseq & EPIC (n = 8,577)", loc="left", pad=8)
+    ax_d.set_title("d   Pan-TCGA scale-aware calibration (non-overlapping ref, n = 8,577)", loc="left", pad=8)
     ax_d.legend(loc="upper left", ncol=2, fontsize=6.2, frameon=True, framealpha=0.95, edgecolor="#DDDDDD", columnspacing=0.8)
-    ax_d.text(0.99, 0.98,
-              "Len-TPM (22 epi): MedR +0.60 vs qSeq +0.56 (P=0.21)\n"
-              "vs EPIC +0.37 (P=3.3e−6); RSEM: MedR +0.64 vs qSeq +0.49\n"
-              "Epithelial specificity: 22 epi 69.6% vs 8 non-epi 1.2% (P=6.5e−6)",
-              transform=ax_d.transAxes, fontsize=5.8, fontweight="bold", va="top", ha="right",
-              bbox=dict(boxstyle="round,pad=0.22", fc="#F8FAFC", ec="#CCCCCC", alpha=0.95))
+    e22 = t30[t30["group"] == "Epithelial_carcinoma"]
+    ne8 = t30[t30["group"] != "Epithelial_carcinoma"]
+    p_tq = wilcoxon(e22["tpm_medr_excl_lk"], e22["tpm_qseq_lk"]).pvalue
+    p_te = wilcoxon(e22["tpm_medr_excl_lk"], e22["tpm_epic_mrna_lk"]).pvalue
+    p_rq = wilcoxon(e22["rsem_medr_excl_lk"], e22["rsem_qseq_lk"]).pvalue
+    p_sp = mannwhitneyu(e22["rsem_medr_excl_med_epi"], ne8["rsem_medr_excl_med_epi"]).pvalue
+    ax_d.text(0.99, 0.985,
+              f"22 epi Len-TPM: MedR {e22['tpm_medr_excl_lk'].median():+.2f} vs qSeq {e22['tpm_qseq_lk'].median():+.2f} (P={p_tq:.3f})\n"
+              f"vs EPIC {e22['tpm_epic_mrna_lk'].median():+.2f} (P={p_te:.1e}); RSEM: {e22['rsem_medr_excl_lk'].median():+.2f} vs {e22['rsem_qseq_lk'].median():+.2f} (P={p_rq:.4f})\n"
+              f"Epi mass: 22 epi {100*e22['rsem_medr_excl_med_epi'].median():.1f}% vs 8 non-epi {100*ne8['rsem_medr_excl_med_epi'].median():.1f}% (P={p_sp:.1e})",
+              transform=ax_d.transAxes, fontsize=6.4, fontweight="bold", va="top", ha="right",
+              bbox=dict(boxstyle="round,pad=0.26", fc="#F8FAFC", ec="#CCCCCC", alpha=0.96))
 
     save_both(fig, "Figure_3")
 
@@ -1165,7 +1226,7 @@ def make_figure_6(sim):
     d1   = pd.read_excel(FS / "Figure_1.xlsx", sheet_name=None)
     paired = pd.read_csv(FS / "Figure_3b_CRC_lineage_shares.tsv", sep="\t")
     nuc    = pd.read_csv(FS / "Figure_3b_nuclear.tsv", sep="\t")
-    vis    = pd.read_csv(DATA / "spatial_validation/results/visium_section_summary.tsv", sep="\t").query('category == "epithelial singlet"').set_index("patient")
+    vis    = pd.read_csv(_pick_dir(DATA / "spatial_validation/results", DATA / "spatial_validation") / "visium_section_summary.tsv", sep="\t").query('category == "epithelial singlet"').set_index("patient")
     runs = pd.read_csv(DATA / "open_group_simulation/open_group_runs.tsv", sep="\t")
     dobs = pd.read_csv(DATA / "clinical_and_mechanism_audit/mechanism/dependence_observed.tsv", sep="\t")
 
@@ -1191,9 +1252,11 @@ def make_figure_6(sim):
         ax_a.scatter(np.full(len(arr), x1), arr[:, 1], s=24, color=RUST, edgecolor="white", lw=0.4, zorder=3, label="Tumor / tissue" if i == 0 else None)
         ax_a.plot([x0 - 0.08, x0 + 0.08], [np.median(arr[:, 0])] * 2, color="black", lw=2.0, zorder=4)
         ax_a.plot([x1 - 0.08, x1 + 0.08], [np.median(arr[:, 1])] * 2, color="black", lw=2.0, zorder=4)
-        ax_a.text(x0, np.median(arr[:, 0]) + 4.0, f"{np.median(arr[:,0]):.0f}%", ha="center", va="bottom", fontsize=6.8, fontweight="bold", color=TEAL)
-        ax_a.text(x1, np.median(arr[:, 1]) + 4.0, f"{np.median(arr[:,1]):.1f}%", ha="center", va="bottom", fontsize=6.8, fontweight="bold", color=RUST)
-    ax_a.set(xticks=[0, 1, 2], xticklabels=[g[0] for g in groups_b], xlim=(-0.45, 2.45), ylim=(-3, 108),
+        ax_a.text(x0 - 0.09, np.median(arr[:, 0]), f"{np.median(arr[:,0]):.0f}%", ha="right", va="center", fontsize=6.7, fontweight="bold", color=TEAL,
+                  bbox=dict(boxstyle="round,pad=0.10", fc="white", ec="none", alpha=0.86), zorder=6)
+        ax_a.text(x1 + 0.09, np.median(arr[:, 1]), f"{np.median(arr[:,1]):.1f}%", ha="left", va="center", fontsize=6.7, fontweight="bold", color=RUST,
+                  bbox=dict(boxstyle="round,pad=0.10", fc="white", ec="none", alpha=0.86), zorder=6)
+    ax_a.set(xticks=[0, 1, 2], xticklabels=[g[0] for g in groups_b], xlim=(-0.58, 2.68), ylim=(-3, 108),
              yticks=[0, 25, 50, 75, 100], ylabel="Neutrophil share of NeutIFN-15 UMIs (%)")
     ax_a.legend(loc="upper left", fontsize=6.9, frameon=True, edgecolor="#DDDDDD")
     ax_a.set_title("Paired blood vs tissue (31/31)", fontsize=8.3, fontweight="bold", pad=4)
@@ -1399,50 +1462,54 @@ def make_figure_6(sim):
 #   Limits of Remediation: Strict Fold-Specific Pruning & BayesPrism 2.2.3
 # =====================================================================
 def make_figure_4():
-    pr_sum = pd.read_csv(PAN / "loco_loco_pruning_summary.tsv", sep="\t")
-    pr_st  = pd.read_csv(PAN / "extended_pruning_state_preservation.tsv", sep="\t")
+    from scipy.stats import wilcoxon, mannwhitneyu
+    pr_sum = pd.read_csv(PAN / "pruning_strict_summary.tsv", sep="\t")
     pr_val = pd.read_csv(PAN / "loco_pruning_multimodal_validation.tsv", sep="\t")
     pr_gmx = pd.read_csv(PAN / "loco_geomx_pruning_validation.tsv", sep="\t")
     dec_g  = pd.read_csv(PAN / "granulocyte_tumors_deconv_bayesprism.tsv", sep="\t")
     dec_b  = pd.read_csv(PAN / "brca24_physical_bulk_deconv_bayesprism.tsv", sep="\t")
 
-    fig = plt.figure(figsize=(18.6, 13.2))
+    fig = plt.figure(figsize=(18.6, 13.4))
     gs_top = gridspec.GridSpec(1, 2, figure=fig, wspace=0.25, width_ratios=[1.10, 1.00],
-                               left=0.195, right=0.968, top=0.945, bottom=0.525)
+                               left=0.205, right=0.968, top=0.945, bottom=0.525)
     gs_bot = gridspec.GridSpec(1, 2, figure=fig, wspace=0.24, left=0.068, right=0.968, top=0.415, bottom=0.070)
 
-    # ---- a: Strict zero-leakage fold-specific pruning & user-consequence paradoxes ----
+    # ---- a: Strict zero-leakage fold-specific pruning & within-parent correlation screen (n = 65) ----
     ax_c = fig.add_subplot(gs_top[0, 0])
-    HERO_PRUNE = [
-        ("Monocyte/macrophage S05",    "EcoTyper Mono/Mac S05 (69→14g)",     "state"),
-        ("3CA_B_MP5_Bcells1",          "3CA B-cells1 (50→8g)",               "state"),
-        ("3CA_CD8_MP10_HSP",           "3CA CD8 HSP (50→6g; HSP ρ=0.56)",    "state"),
-        ("3CA_Mac_MP4_IFN",            "3CA Mac IFN (50→12g)",               "state"),
-        ("Senbabaoglu_CD8_T_cells",    "Senbabaoglu CD8 T (37→11g)",         "state"),
-        ("3CA_Fib_MP8_Myofib",         "3CA Fib Myofib (50→21g)",            "state"),
-        ("3CA_Fib_MP20_MHCII",         "3CA Fib MHCII (50→19g; 7/7 HLA†)",   "state_warn"),
-        ("Zhang2022_NETs_19",          "Zhang NETs-19* (20→13g)",            "state"),
-        ("3CA_Mac_MP7_StressHSP",      "3CA Mac Stress/HSP (50→6g)",         "collapse"),
-        ("Senbabaoglu_NK_cells",       "Senbabaoglu NK (35→5g; GSVA+.13)",   "collapse"),
-        ("Jiang2018_TIDE_Tex",         "Jiang TIDE Tex (50→9g)",             "collapse"),
-        ("Bagaev_Granulocyte_traffic", "Bagaev Gran. traffic* (9→5g)",       "collapse"),
-        ("NeuMap_hIFN_top20",          "NeuMap hIFN* (20→7g, still RED)",    "red"),
-        ("NeutIFN-15",                 "NeutIFN-15* (15→7g, still RED)",     "red"),
-        ("Fibroblast S05",             "EcoTyper Fib S05 (47→1g, no core)",  "none"),
-        ("Chu2023_CD8_Tstr_HSP",       "Chu CD8 Tstr-HSP (25→1g, no core)",  "none"),
-        ("3CA_Fib_MP6_CellCycle",      "3CA Fib CellCycle (50→0g, no core)", "none"),
-    ]
     pr_map = pr_sum.set_index("signature")
-    st_map = pr_st.set_index("signature")
+    HERO_PRUNE = [
+        ("Monocyte/macrophage S05",    "EcoTyper Mono/Mac S05",           "state"),
+        ("3CA_B_MP5_Bcells1",          "3CA B-cells1",                    "state"),
+        ("3CA_CD8_MP10_HSP",           "3CA CD8 HSP",                     "state"),
+        ("3CA_Mac_MP4_IFN",            "3CA Mac IFN",                     "state"),
+        ("3CA_Mac_MP7_StressHSP",      "3CA Mac Stress/HSP",              "state"),
+        ("3CA_Fib_MP8_Myofib",         "3CA Fib Myofib",                  "state"),
+        ("3CA_Fib_MP20_MHCII",         "3CA Fib MHCII (7/7 HLA†)",        "state_warn"),
+        ("Zhang2022_NETs_19",          "Zhang NETs-19*",                  "state"),
+        ("Senbabaoglu_NK_cells",       "Senbabaoglu NK (4/4 SKCM ↑)",     "collapse"),
+        ("Jiang2018_TIDE_Tex",         "Jiang TIDE Tex",                  "collapse"),
+        ("Fibroblast S01",             "EcoTyper Fib S01",                "collapse"),
+        ("Bagaev_Granulocyte_traffic", "Bagaev Gran. traffic*",           "collapse"),
+        ("NeuMap_hIFN_top20",          "NeuMap hIFN* (still RED)",        "red"),
+        ("NeutIFN-15",                 "NeutIFN-15* (<5g core)",          "none"),
+        ("Fibroblast S05",             "EcoTyper Fib S05 (no core)",      "none"),
+        ("Chu2023_CD8_Tstr_HSP",       "Chu CD8 Tstr-HSP (no core)",      "none"),
+        ("3CA_Fib_MP6_CellCycle",      "3CA Fib CellCycle (no core)",     "none"),
+    ]
     y_p = np.arange(len(HERO_PRUNE))[::-1]
     ax_c.axvline(50, color=GREEN, ls="--", lw=1.1, alpha=0.75)
-    for yd in [8.5, 4.5, 2.5]:
+    for yd in [8.5, 4.5, 3.5]:
         ax_c.axhline(yd, color="#CCCCCC", ls=":", lw=1.0)
     CAT_COL = {"state": TEAL, "state_warn": SBLUE, "collapse": AMBER, "red": RUST, "none": "#9B2226"}
-    for idx_row, (sig_k, lbl, cat) in enumerate(HERO_PRUNE):
+    yt_labels = []
+    for idx_row, (sig_k, base_lbl, cat) in enumerate(HERO_PRUNE):
         yy = y_p[idx_row]; row = pr_map.loc[sig_k]
-        o_v = 100.0 * float(row["orig_pct_leads"])
-        p_v = 100.0 * float(row["pruned_pct_leads"]) if pd.notna(row["pruned_pct_leads"]) else np.nan
+        no_g = int(row["n_orig"])
+        nk_g = float(row["med_fold_kept"])
+        nk_s = f"{nk_g:.0f}" if abs(nk_g - round(nk_g)) < 0.05 else f"{nk_g:.1f}"
+        yt_labels.append(f"{base_lbl} ({no_g}→{nk_s}g)")
+        o_v = 100.0 * float(row["orig_pct_leads_paired"])
+        p_v = 100.0 * float(row["pruned_pct_leads_paired"]) if pd.notna(row["pruned_pct_leads_paired"]) else np.nan
         ax_c.scatter([o_v], [yy], s=44, facecolors="white", edgecolors="#555555", lw=1.3, zorder=5)
         col_arr = CAT_COL[cat]
         if cat != "none" and np.isfinite(p_v):
@@ -1450,48 +1517,55 @@ def make_figure_4():
                           arrowprops=dict(arrowstyle="->,head_width=0.22,head_length=0.35", color=col_arr, lw=1.8), zorder=4)
             ax_c.scatter([p_v], [yy], s=48, color=col_arr, edgecolors="white", lw=0.6, zorder=6)
             if cat == "state":
-                r_dr = float(st_map.loc[sig_k, "strict_rho_drop"])
+                r_dr = float(row["strict_rho_drop"])
                 tag_txt = f"+{p_v - o_v:.0f} pp (ρ={r_dr:.2f})"
             elif cat == "state_warn":
-                tag_txt = f"+{p_v - o_v:.0f} pp (HLA ρ=0.09†)"
+                tag_txt = f"+{p_v - o_v:.0f} pp (HLA†)"
             elif cat == "collapse":
-                r_dr = float(st_map.loc[sig_k, "strict_rho_drop"])
-                r_pt = float(st_map.loc[sig_k, "strict_rho_part_050"])
-                tag_txt = f"+{p_v - o_v:.0f} pp ({r_dr:.2f}/{r_pt:.2f})"
+                r_dr = float(row["strict_rho_drop"])
+                r_pt = float(row["strict_rho_part_050"])
+                tag_txt = f"+{p_v - o_v:.0f} pp ({r_dr:+.2f}/{r_pt:.2f})"
             else:
                 tag_txt = f"+{p_v - o_v:.0f} pp"
-            ax_c.text(max(o_v, p_v) + 1.8, yy, tag_txt, va="center", ha="left", fontsize=6.7, fontweight="bold", color=col_arr,
+            ax_c.text(max(o_v, p_v) + 1.8, yy, tag_txt, va="center", ha="left", fontsize=6.6, fontweight="bold", color=col_arr,
                       bbox=dict(boxstyle="round,pad=0.10", fc="white", ec="none", alpha=0.88), zorder=7)
         else:
             ax_c.scatter([o_v], [yy], s=50, marker="x", color=col_arr, lw=1.6, zorder=6)
-            ax_c.text(o_v + 2.5, yy, "No core (<5 genes ≥3×)", va="center", ha="left", fontsize=6.9, color=col_arr, style="italic")
+            ax_c.text(o_v + 2.5, yy, "No core (<5 genes ≥3×)", va="center", ha="left", fontsize=6.8, color=col_arr, style="italic")
 
-    ax_c.set_yticks(y_p); ax_c.set_yticklabels([x[1] for x in HERO_PRUNE], fontsize=7.6)
+    ax_c.set_yticks(y_p); ax_c.set_yticklabels(yt_labels, fontsize=7.4)
     for lo, (sk, _, cat) in zip(ax_c.get_yticklabels(), HERO_PRUNE):
         if sk in ("3CA_CD8_MP10_HSP", "3CA_Fib_MP20_MHCII", "Senbabaoglu_NK_cells", "NeutIFN-15", "Fibroblast S05"):
             lo.set_fontweight("bold")
-    ax_c.set_xlim(-3, 120)
+    ax_c.set_xlim(-3, 124)
     ax_c.set_xlabel("Out-of-cancer tumors where named parent leads Shapley (%)")
-    ax_c.set_title("a   Strict fold-specific LOCO pruning & within-parent correlation screen (n = 68)", loc="left", pad=8)
+    n_pass = int((pr_sum["strict_class"] == "Pass_within_parent_corr_screen").sum())
+    n_pass50 = int(((pr_sum["strict_class"] == "Pass_within_parent_corr_screen") & (pr_sum["pruned_pct_leads_paired"] >= 0.5)).sum())
+    n_fail = int((pr_sum["strict_class"] == "Fail_within_parent_corr_screen").sum())
+    n_red  = int((pr_sum["strict_class"] == "Still_RED_rare_lineage").sum())
+    n_none = int((pr_sum["strict_class"] == "Unrescuable_no_core").sum())
+    n_pure = int((pr_sum["strict_class"] == "Already_pure_rare_anchor").sum())
+    ax_c.set_title(f"a   Strict fold-specific LOCO pruning & correlation screen (n = {len(pr_sum)})", loc="left", pad=8)
     leg_p = [
-        Line2D([0], [0], color=TEAL,  lw=2.2, label="Pass corr. screen (14/68; 10 ≥50% leads; †check canonical genes)"),
-        Line2D([0], [0], color=AMBER, lw=2.2, label="Fail corr. screen (6/68; ρ_drop<0.30 or ρ_part<0.50)"),
-        Line2D([0], [0], color=RUST,  lw=2.2, label="Still-RED rare-lineage (12/68)"),
-        Line2D([0], [0], marker="x", color="#9B2226", ls="none", ms=6, label="No core <5 genes ≥3× (32/68) [+4 pure neut. anchors]"),
+        Line2D([0], [0], color=TEAL,  lw=2.2, label=f"Pass corr. screen ({n_pass}/{len(pr_sum)}; {n_pass50} ≥50% leads; †check canonical)"),
+        Line2D([0], [0], color=AMBER, lw=2.2, label=f"Fail corr. screen ({n_fail}/{len(pr_sum)}; ρ_drop<0.30 or ρ_part<0.50)"),
+        Line2D([0], [0], color=RUST,  lw=2.2, label=f"Still-RED rare-lineage ({n_red}/{len(pr_sum)})"),
+        Line2D([0], [0], marker="x", color="#9B2226", ls="none", ms=6, label=f"No core <5g ≥3× ({n_none}/{len(pr_sum)}) [+{n_pure} pure rare anchors]"),
     ]
-    ax_c.legend(handles=leg_p, loc="lower right", fontsize=6.3, frameon=True, framealpha=0.95, edgecolor="#CCCCCC")
+    ax_c.legend(handles=leg_p, loc="lower right", fontsize=6.2, frameon=True, framealpha=0.95, edgecolor="#CCCCCC")
 
-    # ---- b: Independent 4-modality purification of pruned cores (n=36) ----
+    # ---- b: Independent 4-modality purification of pruned cores (n=22, 100% CLI parity) ----
     ax_d = fig.add_subplot(gs_top[0, 1]); ax_d.axis("off")
-    ax_d.set_title("b   Independent multi-modal purification of out-of-cancer pruned cores (n = 36)", loc="left", pad=20)
+    ax_d.set_title(f"b   Independent multi-modal purification of out-of-cancer pruned cores (n = {len(pr_val)})", loc="left", pad=20)
     sub_gs = gridspec.GridSpecFromSubplotSpec(2, 2, subplot_spec=gs_top[0, 1], hspace=0.52, wspace=0.36)
 
-    def paired_panel(sub_ax, orig_v, prun_v, title, ylabel, p_str, good_dir="up", ylim=None):
+    def paired_panel(sub_ax, orig_v, prun_v, title, ylabel, good_dir="up", ylim=None):
         mask = np.isfinite(orig_v) & np.isfinite(prun_v)
         ov, pv = orig_v[mask], prun_v[mask]
+        p_w = wilcoxon(ov, pv).pvalue
         for a, b in zip(ov, pv):
             col = TEAL if ((b > a and good_dir == "up") or (b < a and good_dir == "down")) else RUST
-            sub_ax.plot([0, 1], [a, b], color=col, alpha=0.38, lw=1.0, zorder=2)
+            sub_ax.plot([0, 1], [a, b], color=col, alpha=0.42, lw=1.05, zorder=2)
         sub_ax.scatter(np.zeros(len(ov)), ov, s=22, color="#666666", alpha=0.8, zorder=3)
         sub_ax.scatter(np.ones(len(pv)),  pv, s=24, color=TEAL, alpha=0.88, zorder=4)
         m0, m1 = np.median(ov), np.median(pv)
@@ -1502,29 +1576,30 @@ def make_figure_4():
         sub_ax.set_xlim(-0.42, 1.44)
         if ylim: sub_ax.set_ylim(*ylim)
         sub_ax.set_ylabel(ylabel, fontsize=7.7); sub_ax.set_title(title, fontsize=8.4, fontweight="bold", pad=4)
-        sub_ax.text(0.5, 0.96, p_str, transform=sub_ax.transAxes, ha="center", va="top", fontsize=7.4, fontweight="bold", color=GREEN,
+        sub_ax.text(0.5, 0.96, rf"$P = {fmt_p(p_w)}$", transform=sub_ax.transAxes, ha="center", va="top", fontsize=7.4, fontweight="bold", color=GREEN,
                     bbox=dict(boxstyle="round,pad=0.2", facecolor="white", edgecolor="#DDDDDD", alpha=0.9))
         sub_ax.spines["top"].set_visible(False); sub_ax.spines["right"].set_visible(False)
 
     ne_v = pr_val[pr_val["named_parent"] != "epithelial"]
     paired_panel(fig.add_subplot(sub_gs[0, 0]), ne_v["depmap_orig_log2"].values, ne_v["depmap_pruned_log2"].values,
-                 "DepMap 889 epi lines (n = 36)", r"Mean $\log_2(1+\mathrm{TPM})$ (↓ better)", r"$P = 1.3 \times 10^{-5}$", "down", (-0.3, 6.8))
+                 f"DepMap 889 epi lines (n = {len(ne_v)})", r"Mean $\log_2(1+\mathrm{TPM})$ (↓ better)", "down", (-0.3, 6.8))
     ne_g = pr_gmx[pr_gmx["named_parent"] != "epithelial"]
     paired_panel(fig.add_subplot(sub_gs[0, 1]), ne_g["orig_panck_diff_pct"].values, ne_g["pruned_panck_diff_pct"].values,
-                 "CRC GeoMx no-CRC (n = 36)", "PanCK+ − PanCK− pct (↓ better)", r"$P = 2.4 \times 10^{-6}$", "down", (-0.33, 0.08))
+                 f"CRC GeoMx no-CRC (n = {len(ne_g)})", "PanCK+ − PanCK− pct (↓ better)", "down", (-0.33, 0.08))
     paired_panel(fig.add_subplot(sub_gs[1, 0]), pr_val["imv_anchor_orig_rho"].values, pr_val["imv_anchor_pruned_rho"].values,
-                 "IMvigor210 no-Bladder (n = 36)", r"Anchor tracking $\rho$ (↑ better)", r"$P = 4.2 \times 10^{-4}$", "up", (0.15, 1.05))
+                 f"IMvigor210 no-Bladder (n = {pr_val['imv_anchor_pruned_rho'].notna().sum()})", r"Anchor tracking $\rho$ (↑ better)", "up", (0.15, 1.05))
+    n_br_v = int((pr_val["brca24_bulk_orig_rho"].notna() & pr_val["brca24_bulk_pruned_rho"].notna()).sum())
     paired_panel(fig.add_subplot(sub_gs[1, 1]), pr_val["brca24_bulk_orig_rho"].values, pr_val["brca24_bulk_pruned_rho"].values,
-                 "BRCA24 bulk no-Breast (n = 20)", r"Physical bulk vs sc $f_c$ $\rho$ (↑ better)", r"$P = 4.8 \times 10^{-4}$", "up", (-0.45, 0.78))
+                 f"BRCA24 bulk no-Breast (n = {n_br_v})", r"Physical bulk vs sc $f_c$ $\rho$ (↑ better)", "up", (-0.45, 0.78))
 
-    # ---- c: Official BayesPrism 2.2.3 & reference deconvolution recovery (n = 264 LOCO) ----
+    # ---- c: UNIFIED BayesPrism 2.2.3 & reference deconvolution recovery (n = 264 LOCO) ----
     ax_e = fig.add_subplot(gs_bot[0, 0])
     tier_ord = ["GREEN", "AMBER", "RED"]
     methods_e = [
-        ("prho_direct",   "Direct bulk",                    "#7F8C8D"),
-        ("prho_bp_upd",   "BayesPrism 2.2.3 (Gibbs+upd ψ)", TEAL),
-        ("prho_bayes_nn", "RefPost (fixed ref)",            SBLUE),
-        ("prho_sub_nn",   "SubHiRes (zero-scRNA f)",        PLUM),
+        ("par_epi_direct",   "Direct bulk (unified mask)",     "#7F8C8D"),
+        ("par_epi_bp_upd",   "BayesPrism 2.2.3 (Gibbs+upd ψ)", TEAL),
+        ("par_epi_refpost",  "RefPost (fixed ref)",            SBLUE),
+        ("par_epi_subhires", "SubHiRes (zero-scRNA f)",        PLUM),
     ]
     xe = np.arange(len(tier_ord)); bw = 0.19
     for mi, (col, lbl, clr) in enumerate(methods_e):
@@ -1539,74 +1614,83 @@ def make_figure_4():
         for xi, mv, qv in zip(xe + offs, meds, q75s):
             ax_e.text(xi, qv + 0.022, f"{mv:+.2f}", ha="center", va="bottom", fontsize=6.6, fontweight="bold", color=clr if mi > 0 else "#444444")
     ax_e.axhline(0, color="#666666", ls=":", lw=0.9)
+    gg, gr = dec_g[dec_g["tl"] == "GREEN"], dec_g[dec_g["tl"] == "RED"]
+    p_bp_gr   = mannwhitneyu(gg["par_epi_bp_upd"], gr["par_epi_bp_upd"]).pvalue
+    p_gain_gr = mannwhitneyu(gg["gain_bp_upd_vs_direct"], gr["gain_bp_upd_vs_direct"]).pvalue
+    p_abs_gr  = mannwhitneyu(gg["abs_bleed_bp_upd"], gr["abs_bleed_bp_upd"]).pvalue
+    r_eq_bp, p_eq_bp = spearmanr(dec_g["med_mol_share"], dec_g["par_epi_bp_upd"])
     ax_e.plot([0 - 0.5*bw, 0 - 0.5*bw, 2 - 0.5*bw, 2 - 0.5*bw], [1.03, 1.07, 1.07, 1.03], color=TEAL, lw=1.2)
-    ax_e.text(1 - 0.5*bw, 1.085, r"$P = 1.4 \times 10^{-7}$", ha="center", va="bottom", fontsize=7.2, fontweight="bold", color=TEAL)
+    ax_e.text(1 - 0.5*bw, 1.085, rf"$P = {fmt_p(p_bp_gr)}$", ha="center", va="bottom", fontsize=7.2, fontweight="bold", color=TEAL)
     n_t = [int((dec_g["tl"] == t).sum()) for t in tier_ord]
     ax_e.set_xticks(xe)
-    ax_e.set_xticklabels([f"{t} (n={n})\nBP ρ(X,E|P): {dec_g.loc[dec_g['tl']==t,'bleed_epi_bp_upd'].median():+.2f}" for t, n in zip(tier_ord, n_t)], fontsize=7.8)
-    ax_e.set_ylim(-0.04, 1.44); ax_e.set_yticks([0.0, 0.25, 0.50, 0.75, 1.0])
+    ax_e.set_xticklabels([f"{t} (n={n})\n|bleed|: {dec_g.loc[dec_g['tl']==t,'abs_bleed_bp_upd'].median():.2f} (signed {dec_g.loc[dec_g['tl']==t,'bleed_epi_bp_upd'].median():+.2f})"
+                          for t, n in zip(tier_ord, n_t)], fontsize=7.4)
+    ax_e.set_ylim(-0.04, 1.48); ax_e.set_yticks([0.0, 0.25, 0.50, 0.75, 1.0])
     ax_e.set_ylabel(r"Partial $\rho$ (parent intrinsic state | epi state)")
-    ax_e.set_title("c   Official BayesPrism 2.2.3 & reference deconvolution recovery (n = 264 LOCO)", loc="left", pad=8)
-    ax_e.legend(loc="upper left", bbox_to_anchor=(0.01, 0.995), fontsize=6.5, frameon=True, framealpha=0.95, edgecolor="#DDDDDD", ncol=2, columnspacing=0.8, handletextpad=0.45)
+    ax_e.set_title("c   Unified BayesPrism 2.2.3 & reference deconvolution recovery (n = 264 LOCO)", loc="left", pad=8)
+    ax_e.legend(loc="upper left", bbox_to_anchor=(0.01, 0.995), fontsize=6.4, frameon=True, framealpha=0.95, edgecolor="#DDDDDD", ncol=2, columnspacing=0.8, handletextpad=0.45)
     ax_e.text(0.99, 0.985,
-              r"Eq. (1) vs BayesPrism 2.2.3: $\rho = +0.407$ ($P = 5.8 \times 10^{-12}$)" + "\n"
-              r"Bulk-NNLS tier: G $+0.81$ vs R $+0.59$ ($P = 3.0 \times 10^{-6}$)" + "\n"
-              r"Cond. bleed $\rho(X,E|P)$: G $+0.11$ vs R $+0.33$ ($P = 2.7 \times 10^{-5}$)",
+              rf"Eq. (1) vs BayesPrism 2.2.3: $\rho = {r_eq_bp:+.3f}$ ($P = {fmt_p(p_eq_bp)}$)" + "\n"
+              rf"Unified paired gain: G ${gg['gain_bp_upd_vs_direct'].median():+.2f}$ vs R ${gr['gain_bp_upd_vs_direct'].median():+.2f}$ ($P = {fmt_p(p_gain_gr)}$)" + "\n"
+              rf"Abs. bleed $|\rho(X,E|P)|$: G {gg['abs_bleed_bp_upd'].median():.2f} vs R {gr['abs_bleed_bp_upd'].median():.2f} ($P = {fmt_p(p_abs_gr)}$)",
               transform=ax_e.transAxes, fontsize=6.2, fontweight="bold", va="top", ha="right",
               bbox=dict(boxstyle="round,pad=0.24", fc="white", ec="#DDDDDD", alpha=0.95))
 
-    # ---- d: Neutrophil BayesPrism 2.2.3 recovery (18 sigs) + BRCA24 paired decontamination inset ----
+    # ---- d: Neutrophil BayesPrism 2.2.3 recovery (18 sigs, per-cohort honest bleed) + BRCA24 |bleed| inset ----
     ax_f = fig.add_subplot(gs_bot[0, 1])
     neut_d = dec_g[dec_g["named_parent"] == "Neutrophil"].groupby("signature")[
-        ["med_mol_share", "prho_direct", "prho_bp_upd", "bleed_epi_direct", "bleed_epi_bp_upd"]
+        ["med_mol_share", "par_epi_direct", "par_epi_bp_upd", "abs_bleed_direct", "abs_bleed_bp_upd"]
     ].median().reset_index()
     ax_f.axhline(0, color="#666666", ls=":", lw=0.9)
     ax_f.axvline(20, color=RUST, ls="--", lw=1.0, alpha=0.7)
     ax_f.axvline(50, color=GREEN, ls="--", lw=1.0, alpha=0.7)
     for _, r in neut_d.iterrows():
         xm = 100.0 * r["med_mol_share"]
-        y0, y1 = r["prho_direct"], r["prho_bp_upd"]
+        y0, y1 = r["par_epi_direct"], r["par_epi_bp_upd"]
         clr = GREEN if xm >= 50 else (GOLD if xm >= 20 else RUST)
         ax_f.plot([xm, xm], [y0, y1], color=clr, lw=1.5, alpha=0.75, zorder=3)
         ax_f.scatter([xm], [y0], s=28, facecolors="white", edgecolors="#555555", lw=1.1, zorder=4)
         ax_f.scatter([xm], [y1], s=46, color=clr, edgecolors="white", lw=0.6, zorder=5)
     calls_f = {
-        "Bagaev_Neutrophil_signature": ("Bagaev Neutrophil\n+0.30 → +0.77 (bleed 0.42→0.00)", (63, 0.84), "center"),
-        "Danaher_Neutrophils":         ("Danaher (+0.09→+0.49;\nbleed 0.77→+0.12)",            (66, 0.61), "center"),
-        "NeutIFN-15":                  ("NeutIFN-15 (6.2%)\nbleed ρ(X,E|P) 0.68→0.65",         (22, 0.72), "left"),
-        "NeuMap_hPreNeu_cycle_top20":  ("NeuMap hPreNeu (0.1%)\n+0.03; bleed 0.77→0.71",       (18, -0.25), "left"),
+        "Bagaev_Neutrophil_signature": ("Bagaev Neutrophil (+0.30→+0.77)\nCRC +0.34, NSCLC −0.35 (|ρ| 0.34)", (62, 0.85), "center"),
+        "Danaher_Neutrophils":         ("Danaher (+0.09→+0.49)\nCRC −0.12, NSCLC +0.37",                     (64, 0.61), "center"),
+        "NeutIFN-15":                  ("NeutIFN-15 (6.2%)\nbleed +0.68→+0.65 (no relief)",                  (20, 0.72), "left"),
+        "NeuMap_hPreNeu_cycle_top20":  ("NeuMap hPreNeu (0.1%)\n+0.03; bleed +0.77→+0.71",                   (18, -0.25), "left"),
     }
     nm_map = neut_d.set_index("signature")
     for sk, (lbl, (xt, yt), ha) in calls_f.items():
         if sk not in nm_map.index: continue
         x0 = 100.0 * float(nm_map.loc[sk, "med_mol_share"])
-        y1 = float(nm_map.loc[sk, "prho_bp_upd"])
-        ax_f.annotate(lbl, xy=(x0, y1), xytext=(xt, yt), fontsize=6.8,
+        y1 = float(nm_map.loc[sk, "par_epi_bp_upd"])
+        ax_f.annotate(lbl, xy=(x0, y1), xytext=(xt, yt), fontsize=6.6,
                       fontweight="bold" if sk in ("Bagaev_Neutrophil_signature", "NeutIFN-15", "NeuMap_hPreNeu_cycle_top20") else "normal",
                       ha=ha, va="center", color=DARK,
                       bbox=dict(boxstyle="round,pad=0.18", fc="white", ec="#DDDDDD", alpha=0.92),
                       arrowprops=dict(arrowstyle="-", color="#555555", lw=0.6, shrinkA=1, shrinkB=3), zorder=7)
-    ax_f.set_xlim(-4, 98); ax_f.set_ylim(-0.54, 0.96)
+    ax_f.set_xlim(-4, 98); ax_f.set_ylim(-0.54, 0.98)
     ax_f.set_xlabel("Granulocyte-inclusive tumor Eq. (1) molecular share (%)")
     ax_f.set_ylabel(r"Neutrophil intrinsic recovery: Direct (○) → BayesPrism (●)")
-    ax_f.set_title("d   Neutrophil BayesPrism 2.2.3 recovery (18 sigs) & BRCA24 paired decontamination", loc="left", pad=8)
+    ax_f.set_title("d   Neutrophil BayesPrism 2.2.3 recovery (18 sigs) & BRCA24 |bleed| reduction", loc="left", pad=8)
 
     ax_fi = ax_f.inset_axes([0.62, 0.10, 0.36, 0.28])
-    g_d = dec_b.loc[dec_b["tl_brca"] == "GREEN", "bleed_epi_direct"].dropna().values
-    g_b = dec_b.loc[dec_b["tl_brca"] == "GREEN", "bleed_epi_bp_upd"].dropna().values
-    r_d = dec_b.loc[dec_b["tl_brca"] == "RED",   "bleed_epi_direct"].dropna().values
-    r_b = dec_b.loc[dec_b["tl_brca"] == "RED",   "bleed_epi_bp_upd"].dropna().values
+    bg, br_ = dec_b[dec_b["tl_brca"] == "GREEN"], dec_b[dec_b["tl_brca"] == "RED"]
+    g_d = bg["abs_bleed_direct"].dropna().values
+    g_b = bg["abs_bleed_bp_upd"].dropna().values
+    r_d = br_["abs_bleed_direct"].dropna().values
+    r_b = br_["abs_bleed_bp_upd"].dropna().values
+    p_dab = mannwhitneyu(bg["delta_abs_bleed_bp_upd"].dropna(), br_["delta_abs_bleed_bp_upd"].dropna()).pvalue
     xi_i = np.array([0.0, 0.36, 1.0, 1.36])
     med_i = [np.median(g_d), np.median(g_b), np.median(r_d), np.median(r_b)]
     col_i = ["#95A5A6", GREEN, "#95A5A6", RUST]
     ax_fi.bar(xi_i, med_i, width=0.30, color=col_i, alpha=0.88, edgecolor="white")
     for xp, mv in zip(xi_i, med_i):
         ax_fi.text(xp, mv + 0.025, f"{mv:.2f}", ha="center", va="bottom", fontsize=6.1, fontweight="bold")
-    ax_fi.set_xticks([0.18, 1.18]); ax_fi.set_xticklabels(["GREEN (n=44)", "RED (n=46)"], fontsize=6.1)
+    ax_fi.set_xticks([0.18, 1.18]); ax_fi.set_xticklabels([f"GREEN (n={len(bg)})", f"RED (n={len(br_)})"], fontsize=6.1)
     ax_fi.tick_params(axis="x", pad=2)
     ax_fi.set_ylim(0, 0.65); ax_fi.set_yticks([0.0, 0.25, 0.50]); ax_fi.tick_params(axis="y", labelsize=6.1, pad=2)
-    ax_fi.set_ylabel(r"Cond. $\rho(X,E|P)$", fontsize=6.1, labelpad=1.5)
-    ax_fi.set_title("BRCA24 cond. ρ(X,E|P) (Direct→BP)\nΔbleed G −0.16 vs R −0.04 (P=0.0026)", fontsize=5.8, fontweight="bold", pad=2,
+    ax_fi.set_ylabel(r"$|\rho(X,E|P)|$", fontsize=6.2, labelpad=1.5)
+    ax_fi.set_title(f"BRCA24 |bleed| (Direct→BP)\nΔ|bleed| G {bg['delta_abs_bleed_bp_upd'].median():+.2f} vs R {br_['delta_abs_bleed_bp_upd'].median():+.2f} (P={p_dab:.4f})",
+                    fontsize=5.8, fontweight="bold", pad=2,
                     bbox=dict(boxstyle="round,pad=0.14", fc="white", ec="none", alpha=0.94))
     ax_fi.set_facecolor("#FAFAFA"); ax_fi.spines["top"].set_visible(False); ax_fi.spines["right"].set_visible(False)
 

@@ -1,10 +1,10 @@
-held_out_cancer	test_cohorts	n_test_cohorts	n_test_patients	granulocyte_inclusive_test	two_marker_annotation	n_train_cancers	n_train_cohorts	n_train_patients	n_train_gran_cancers	n_train_gran_cohorts	train_gran_cancers	train_gran_cohorts
-Bladder	Bladder	1	8	False	True	8	9	137	4	5	CRC;HNSCC;NSCLC;PDAC	CRC;HNSCC_Bill;NSCLC;NSCLC_Salcher;PDAC_Steele
-Breast	BRCA_Wu	1	26	False	False	8	9	119	4	5	CRC;HNSCC;NSCLC;PDAC	CRC;HNSCC_Bill;NSCLC;NSCLC_Salcher;PDAC_Steele
-CRC	CRC	1	11	True	False	8	9	134	3	4	HNSCC;NSCLC;PDAC	HNSCC_Bill;NSCLC;NSCLC_Salcher;PDAC_Steele
-HNSCC	HNSCC_Bill	1	23	True	False	8	9	122	3	4	CRC;NSCLC;PDAC	CRC;NSCLC;NSCLC_Salcher;PDAC_Steele
-Melanoma	Melanoma	1	22	False	False	8	9	123	4	5	CRC;HNSCC;NSCLC;PDAC	CRC;HNSCC_Bill;NSCLC;NSCLC_Salcher;PDAC_Steele
-NSCLC	NSCLC;NSCLC_Salcher	2	22	True	False	8	8	123	3	3	CRC;HNSCC;PDAC	CRC;HNSCC_Bill;PDAC_Steele
-Ovarian	HGSOC_Ovarian	1	11	False	False	8	9	134	4	5	CRC;HNSCC;NSCLC;PDAC	CRC;HNSCC_Bill;NSCLC;NSCLC_Salcher;PDAC_Steele
-PDAC	PDAC_Steele	1	16	True	True	8	9	129	3	4	CRC;HNSCC;NSCLC	CRC;HNSCC_Bill;NSCLC;NSCLC_Salcher
-ccRCC	ccRCC_Vilnius	1	6	False	False	8	9	139	4	5	CRC;HNSCC;NSCLC;PDAC	CRC;HNSCC_Bill;NSCLC;NSCLC_Salcher;PDAC_Steele
+held_out_cancer	test_cohorts	n_test_cohorts	n_test_patients	granulocyte_inclusive_test	specimen_site	annotation_tier	n_train_cancers	n_train_cohorts	n_train_patients	n_train_gran_cancers	n_train_gran_cohorts	train_gran_cancers	train_gran_cohorts
+Bladder	Bladder	1	8	False	Primary	SingleR_2.16.0_with_2marker_bounds	8	9	137	4	5	CRC;HNSCC;NSCLC;PDAC	CRC;HNSCC_Bill;NSCLC;NSCLC_Salcher;PDAC_Steele
+Breast	BRCA_Wu	1	26	False	Primary	Author	8	9	119	4	5	CRC;HNSCC;NSCLC;PDAC	CRC;HNSCC_Bill;NSCLC;NSCLC_Salcher;PDAC_Steele
+CRC	CRC	1	11	True	Primary	Author	8	9	134	3	4	HNSCC;NSCLC;PDAC	HNSCC_Bill;NSCLC;NSCLC_Salcher;PDAC_Steele
+HNSCC	HNSCC_Bill	1	23	True	Primary	Author	8	9	122	3	4	CRC;NSCLC;PDAC	CRC;NSCLC;NSCLC_Salcher;PDAC_Steele
+Melanoma	Melanoma	1	22	False	Metastatic	Hybrid_author_malignant_plus_2marker	8	9	123	4	5	CRC;HNSCC;NSCLC;PDAC	CRC;HNSCC_Bill;NSCLC;NSCLC_Salcher;PDAC_Steele
+NSCLC	NSCLC;NSCLC_Salcher	2	22	True	Primary	Author	8	8	123	3	3	CRC;HNSCC;PDAC	CRC;HNSCC_Bill;PDAC_Steele
+Ovarian	HGSOC_Ovarian	1	11	False	Metastatic	Author	8	9	134	4	5	CRC;HNSCC;NSCLC;PDAC	CRC;HNSCC_Bill;NSCLC;NSCLC_Salcher;PDAC_Steele
+PDAC	PDAC_Steele	1	16	True	Primary	SingleR_2.16.0_with_2marker_bounds	8	9	129	3	4	CRC;HNSCC;NSCLC	CRC;HNSCC_Bill;NSCLC;NSCLC_Salcher
+ccRCC	ccRCC_Vilnius	1	6	False	Primary	Author	8	9	139	4	5	CRC;HNSCC;NSCLC;PDAC	CRC;HNSCC_Bill;NSCLC;NSCLC_Salcher;PDAC_Steele

@@ -1,0 +1,281 @@
+cancer	signature	n_tumors	n_parent_2m	n_other_2m	y_2m_lower	y_2m_upper	y_2m_6named	y_singler	undetermined_2m
+Bladder	3CA_B_MP1_Plasma	8	0	7	0	1	0	0	True
+Bladder	3CA_B_MP3_CellCycle	8	0	0	0	0	0	0	False
+Bladder	3CA_B_MP4_Stress	8	1	2	0	0	0	0	False
+Bladder	3CA_B_MP5_Bcells1	8	0	3	0	0	0	0	False
+Bladder	3CA_B_MP8_IFN	8	0	1	0	0	0	0	False
+Bladder	3CA_CD4_MP10_Stress	8	2	1	0	0	0	0	False
+Bladder	3CA_CD4_MP1_Treg	8	2	4	0	1	1	1	True
+Bladder	3CA_CD4_MP6_IFN	8	2	1	0	0	0	0	False
+Bladder	3CA_CD8_MP10_HSP	8	2	1	0	0	0	0	False
+Bladder	3CA_CD8_MP12_Dysfunc	8	2	3	0	1	1	1	True
+Bladder	3CA_CD8_MP1_Cytotoxic	8	2	5	0	1	1	1	True
+Bladder	3CA_CD8_MP2_CellCycle	8	3	0	0	0	0	0	False
+Bladder	3CA_CD8_MP4_IFN	8	2	1	0	0	0	0	False
+Bladder	3CA_Cancer_MP12_EMTI	8	1	3	0	1	0	0	True
+Bladder	3CA_Cancer_MP13_EMTII	8	4	2	1	1	1	1	False
+Bladder	3CA_Cancer_MP17_IFN	8	3	1	0	1	0	1	True
+Bladder	3CA_Cancer_MP1_CellCycle	8	4	0	1	1	1	0	False
+Bladder	3CA_Cancer_MP5_Stress	8	4	2	1	1	1	1	False
+Bladder	3CA_Endo_MP10_IFN	8	1	1	0	0	0	0	False
+Bladder	3CA_Endo_MP2_MHCII	8	3	1	0	1	0	0	True
+Bladder	3CA_Endo_MP3_Endo1	8	2	4	0	1	1	1	True
+Bladder	3CA_Endo_MP4_Stress	8	1	2	0	0	0	0	False
+Bladder	3CA_Fib_MP1_CAF1	8	3	2	0	1	1	1	True
+Bladder	3CA_Fib_MP20_MHCII	8	1	3	0	1	0	0	True
+Bladder	3CA_Fib_MP4_Stress	8	1	1	0	0	0	0	False
+Bladder	3CA_Fib_MP6_CellCycle	8	1	0	0	0	0	0	False
+Bladder	3CA_Fib_MP7_IFN	8	1	1	0	0	0	0	False
+Bladder	3CA_Fib_MP8_Myofib	8	3	1	0	1	0	0	True
+Bladder	3CA_Mac_MP1_Lipid	8	7	0	1	1	1	1	False
+Bladder	3CA_Mac_MP3_CellCycle	8	0	0	0	0	0	0	False
+Bladder	3CA_Mac_MP4_IFN	8	3	1	0	1	0	0	True
+Bladder	3CA_Mac_MP6_MAC1	8	6	0	1	1	1	1	False
+Bladder	3CA_Mac_MP7_StressHSP	8	2	0	0	0	0	0	False
+Bladder	Ayers 18-gene GEP	8	2	5	0	1	0	1	True
+Bladder	Bagaev_Angiogenesis	8	2	3	0	1	1	0	True
+Bladder	Bagaev_B_cells	8	3	5	0	1	1	1	True
+Bladder	Bagaev_CAF	8	4	3	1	1	1	1	False
+Bladder	Bagaev_Checkpoint_inhibition	8	3	4	0	1	1	1	True
+Bladder	Bagaev_EMT_signature	8	1	3	0	1	0	0	True
+Bladder	Bagaev_Effector_cells	8	6	2	1	1	1	1	False
+Bladder	Bagaev_Endothelium	8	3	3	0	1	1	1	True
+Bladder	Bagaev_Granulocyte_traffic	8	0	3	0	0	0	0	False
+Bladder	Bagaev_M1_signatures	8	4	0	1	1	1	1	False
+Bladder	Bagaev_MDSC	8	5	1	1	1	1	1	False
+Bladder	Bagaev_MHCII	8	8	0	1	1	1	1	False
+Bladder	Bagaev_Macrophages	8	8	0	1	1	1	1	False
+Bladder	Bagaev_Matrix	8	3	3	0	1	0	0	True
+Bladder	Bagaev_Matrix_remodeling	8	2	3	0	1	0	0	True
+Bladder	Bagaev_NK_cells	8	4	4	1	1	1	1	False
+Bladder	Bagaev_Neutrophil_signature	8	1	2	0	0	0	0	False
+Bladder	Bagaev_Proliferation_rate	8	4	1	1	1	1	0	False
+Bladder	Bagaev_T_cells	8	6	2	1	1	1	1	False
+Bladder	Bagaev_Th1_signature	8	5	3	1	1	1	1	False
+Bladder	Bagaev_Treg	8	3	3	0	1	1	1	True
+Bladder	Bolli2026_NeutPred_pos37	8	0	3	0	0	0	0	False
+Bladder	CD8 exhaustion	8	4	4	1	1	1	1	False
+Bladder	Cabrita2020_TLS_Nature	8	0	3	0	0	0	0	False
+Bladder	Chakravarthy2018_CECM_up50	8	3	2	0	1	1	0	True
+Bladder	Cheng2021_cDC1_CLEC9A	8	6	0	1	1	1	1	False
+Bladder	Cheng2021_mregDC_LAMP3	8	6	0	1	1	1	1	False
+Bladder	Chu2023_CD4_Tisg_IFN	8	2	1	0	0	0	0	False
+Bladder	Chu2023_CD4_Treg	8	2	4	0	1	1	1	True
+Bladder	Chu2023_CD4_Tstr_HSP	8	2	1	0	0	0	0	False
+Bladder	Chu2023_CD8_Teff	8	2	5	0	1	0	1	True
+Bladder	Chu2023_CD8_Tex	8	2	6	0	1	1	1	True
+Bladder	Chu2023_CD8_Tisg_IFN	8	2	1	0	0	0	0	False
+Bladder	Chu2023_CD8_Trm	8	2	4	0	1	1	1	True
+Bladder	Chu2023_CD8_Tstr_HSP	8	2	1	0	0	0	0	False
+Bladder	Danaher_B-cells	8	3	3	0	1	1	1	True
+Bladder	Danaher_Cytotoxic_cells	8	4	4	1	1	1	1	False
+Bladder	Danaher_DC	8	7	0	1	1	1	1	False
+Bladder	Danaher_Exhausted_CD8	8	5	2	1	1	1	1	False
+Bladder	Danaher_Macrophages	8	8	0	1	1	1	1	False
+Bladder	Danaher_NK_cells	8	3	5	0	1	1	1	True
+Bladder	Danaher_Neutrophils	8	0	1	0	0	0	0	False
+Bladder	Danaher_T-cells	8	6	2	1	1	1	1	False
+Bladder	Fibroblast S01	8	1	4	0	1	0	0	True
+Bladder	Fibroblast S02	8	3	3	0	1	0	0	True
+Bladder	Fibroblast S03	8	3	3	0	1	1	1	True
+Bladder	Fibroblast S04	8	1	0	0	0	0	0	False
+Bladder	Fibroblast S05	8	1	0	0	0	0	0	False
+Bladder	Fibroblast S06	8	1	1	0	0	0	0	False
+Bladder	Fibroblast S07	8	0	2	0	0	0	0	False
+Bladder	Fibroblast S08	8	1	3	0	1	0	0	True
+Bladder	IMmotion150 Angio	8	2	3	0	1	0	0	True
+Bladder	IMmotion150 Myeloid	8	5	0	1	1	1	1	False
+Bladder	IMmotion150 Teff	8	5	3	1	1	1	1	False
+Bladder	ISG.RS	8	4	1	1	1	1	1	False
+Bladder	Jiang2018_TIDE_CAF	8	3	2	0	1	1	0	True
+Bladder	Jiang2018_TIDE_MDSC	8	0	1	0	0	0	0	False
+Bladder	Jiang2018_TIDE_Tex	8	2	2	0	1	0	0	True
+Bladder	Kieffer2020_IFNg_iCAF	8	3	0	0	0	0	0	False
+Bladder	Kieffer2020_IL_iCAF	8	3	2	0	1	0	0	True
+Bladder	Kieffer2020_TGFb_myCAF	8	3	2	0	1	0	0	True
+Bladder	Kieffer2020_detox_iCAF	8	3	2	0	1	1	1	True
+Bladder	Kieffer2020_ecm_myCAF	8	3	2	0	1	1	0	True
+Bladder	Leader2021_CAF	8	3	2	0	1	1	0	True
+Bladder	Leader2021_LCAM_hi	8	0	7	0	1	0	0	True
+Bladder	Leader2021_MoMac	8	2	1	0	0	0	0	False
+Bladder	Leader2021_Tcycle	8	2	1	0	0	0	0	False
+Bladder	Leader2021_Tumor_BEC	8	3	2	0	1	0	1	True
+Bladder	Mariathasan2018_EMT2	8	0	4	0	1	0	0	True
+Bladder	Monocyte/macrophage S01	8	6	2	1	1	1	1	False
+Bladder	Monocyte/macrophage S02	8	6	0	1	1	1	1	False
+Bladder	Monocyte/macrophage S03	8	8	0	1	1	1	1	False
+Bladder	Monocyte/macrophage S04	8	7	1	1	1	1	1	False
+Bladder	Monocyte/macrophage S05	8	1	3	0	1	0	0	True
+Bladder	Monocyte/macrophage S06	8	1	2	0	0	0	0	False
+Bladder	Monocyte/macrophage S07	8	0	2	0	0	0	0	False
+Bladder	Monocyte/macrophage S08	8	0	1	0	0	0	0	False
+Bladder	Monocyte/macrophage S09	8	0	0	0	0	0	0	False
+Bladder	NeuMap_hAPC_Ig_top20	8	0	7	0	1	0	0	True
+Bladder	NeuMap_hIFN_top20	8	0	2	0	0	0	0	False
+Bladder	NeuMap_hImmature_top20	8	0	3	0	0	0	0	False
+Bladder	NeuMap_hImmunoSilent_top20	8	0	5	0	1	0	0	True
+Bladder	NeuMap_hImmunosupp_CCL3_top20	8	0	1	0	0	0	0	False
+Bladder	NeuMap_hPreNeu_cycle_top20	8	0	1	0	0	0	0	False
+Bladder	NeutIFN-15	8	0	1	0	0	0	0	False
+Bladder	Neutrophil abundance	8	0	1	0	0	0	0	False
+Bladder	Pan-F-TBRS (CAF)	8	3	2	0	1	0	0	True
+Bladder	Patil2022_Follicular_B	8	2	2	0	1	0	0	True
+Bladder	Patil2022_GC_B	8	0	3	0	0	0	0	False
+Bladder	Patil2022_Plasma_B	8	3	5	0	1	1	1	True
+Bladder	Rooney2015_B_cells	8	2	5	0	1	0	1	True
+Bladder	Rooney2015_CYT	8	4	4	1	1	1	1	False
+Bladder	Rooney2015_Macrophages	8	6	0	1	1	1	1	False
+Bladder	Rooney2015_Neutrophils	8	0	1	0	0	0	0	False
+Bladder	Senbabaoglu_Angiogenesis	8	3	4	0	1	1	1	True
+Bladder	Senbabaoglu_B_cells	8	1	6	0	1	0	0	True
+Bladder	Senbabaoglu_CD8_T_cells	8	2	2	0	1	0	0	True
+Bladder	Senbabaoglu_Cytotoxic_cells	8	3	4	0	1	1	1	True
+Bladder	Senbabaoglu_Macrophages	8	6	0	1	1	1	1	False
+Bladder	Senbabaoglu_NK_cells	8	1	3	0	1	0	0	True
+Bladder	Senbabaoglu_Neutrophils	8	0	1	0	0	0	0	False
+Bladder	Senbabaoglu_T_cells	8	6	2	1	1	1	1	False
+Bladder	TLS / B-cell	8	3	4	0	1	1	1	True
+Bladder	Veglia2021_PMN_MDSC_50	8	0	0	0	0	0	0	False
+Bladder	Zhang2022_NETs_19	8	0	1	0	0	0	0	False
+Bladder	Zhang2022_NETs_lit38	8	0	0	0	0	0	0	False
+Bladder	Zhang2022_NETs_neut31	8	0	1	0	0	0	0	False
+PDAC	3CA_B_MP1_Plasma	16	1	10	0	1	0	0	True
+PDAC	3CA_B_MP3_CellCycle	16	0	9	0	1	0	0	True
+PDAC	3CA_B_MP4_Stress	16	0	10	0	1	0	0	True
+PDAC	3CA_B_MP5_Bcells1	16	0	11	0	1	0	0	True
+PDAC	3CA_B_MP8_IFN	16	0	8	0	1	0	0	True
+PDAC	3CA_CD4_MP10_Stress	16	1	10	0	1	0	0	True
+PDAC	3CA_CD4_MP1_Treg	16	1	13	0	1	0	0	True
+PDAC	3CA_CD4_MP6_IFN	16	2	8	0	1	0	0	True
+PDAC	3CA_CD8_MP10_HSP	16	1	10	0	1	0	0	True
+PDAC	3CA_CD8_MP12_Dysfunc	16	2	10	0	1	0	0	True
+PDAC	3CA_CD8_MP1_Cytotoxic	16	3	13	0	1	1	1	True
+PDAC	3CA_CD8_MP2_CellCycle	16	1	10	0	1	0	0	True
+PDAC	3CA_CD8_MP4_IFN	16	2	8	0	1	0	0	True
+PDAC	3CA_Cancer_MP12_EMTI	16	0	8	0	1	0	0	True
+PDAC	3CA_Cancer_MP13_EMTII	16	4	11	0	1	1	1	True
+PDAC	3CA_Cancer_MP17_IFN	16	3	11	0	1	1	1	True
+PDAC	3CA_Cancer_MP1_CellCycle	16	3	10	0	1	1	1	True
+PDAC	3CA_Cancer_MP5_Stress	16	4	11	0	1	1	1	True
+PDAC	3CA_Endo_MP10_IFN	16	0	8	0	1	0	0	True
+PDAC	3CA_Endo_MP2_MHCII	16	0	13	0	1	0	0	True
+PDAC	3CA_Endo_MP3_Endo1	16	0	13	0	1	0	1	True
+PDAC	3CA_Endo_MP4_Stress	16	0	9	0	1	0	0	True
+PDAC	3CA_Fib_MP1_CAF1	16	10	6	1	1	1	1	False
+PDAC	3CA_Fib_MP20_MHCII	16	0	12	0	1	0	0	True
+PDAC	3CA_Fib_MP4_Stress	16	0	11	0	1	0	0	True
+PDAC	3CA_Fib_MP6_CellCycle	16	0	9	0	1	0	0	True
+PDAC	3CA_Fib_MP7_IFN	16	0	9	0	1	0	0	True
+PDAC	3CA_Fib_MP8_Myofib	16	1	11	0	1	1	0	True
+PDAC	3CA_Mac_MP1_Lipid	16	12	4	1	1	1	1	False
+PDAC	3CA_Mac_MP3_CellCycle	16	1	10	0	1	0	0	True
+PDAC	3CA_Mac_MP4_IFN	16	2	9	0	1	0	0	True
+PDAC	3CA_Mac_MP6_MAC1	16	12	3	1	1	1	1	False
+PDAC	3CA_Mac_MP7_StressHSP	16	3	9	0	1	0	0	True
+PDAC	Ayers 18-gene GEP	16	1	14	0	1	1	1	True
+PDAC	Bagaev_Angiogenesis	16	2	12	0	1	1	1	True
+PDAC	Bagaev_B_cells	16	9	7	1	1	1	1	False
+PDAC	Bagaev_CAF	16	9	7	1	1	1	1	False
+PDAC	Bagaev_Checkpoint_inhibition	16	5	11	0	1	1	1	True
+PDAC	Bagaev_EMT_signature	16	1	12	0	1	0	0	True
+PDAC	Bagaev_Effector_cells	16	8	8	1	1	1	1	False
+PDAC	Bagaev_Endothelium	16	7	9	0	1	1	1	True
+PDAC	Bagaev_Granulocyte_traffic	16	2	10	0	1	0	0	True
+PDAC	Bagaev_M1_signatures	16	7	7	0	1	1	1	True
+PDAC	Bagaev_MDSC	16	11	4	1	1	1	1	False
+PDAC	Bagaev_MHCII	16	12	2	1	1	1	1	False
+PDAC	Bagaev_Macrophages	16	15	1	1	1	1	1	False
+PDAC	Bagaev_Matrix	16	1	15	0	1	1	1	True
+PDAC	Bagaev_Matrix_remodeling	16	1	13	0	1	0	0	True
+PDAC	Bagaev_NK_cells	16	2	14	0	1	1	1	True
+PDAC	Bagaev_Neutrophil_signature	16	10	1	1	1	1	0	False
+PDAC	Bagaev_Proliferation_rate	16	3	11	0	1	1	1	True
+PDAC	Bagaev_T_cells	16	16	0	1	1	1	1	False
+PDAC	Bagaev_Th1_signature	16	11	5	1	1	1	1	False
+PDAC	Bagaev_Treg	16	4	12	0	1	1	1	True
+PDAC	Bolli2026_NeutPred_pos37	16	1	8	0	1	0	0	True
+PDAC	CD8 exhaustion	16	4	12	0	1	1	1	True
+PDAC	Cabrita2020_TLS_Nature	16	0	15	0	1	0	0	True
+PDAC	Chakravarthy2018_CECM_up50	16	5	10	0	1	1	1	True
+PDAC	Cheng2021_cDC1_CLEC9A	16	10	6	1	1	1	1	False
+PDAC	Cheng2021_mregDC_LAMP3	16	7	6	0	1	1	1	True
+PDAC	Chu2023_CD4_Tisg_IFN	16	1	9	0	1	0	0	True
+PDAC	Chu2023_CD4_Treg	16	2	14	0	1	1	1	True
+PDAC	Chu2023_CD4_Tstr_HSP	16	0	11	0	1	0	0	True
+PDAC	Chu2023_CD8_Teff	16	1	15	0	1	1	1	True
+PDAC	Chu2023_CD8_Tex	16	2	14	0	1	1	1	True
+PDAC	Chu2023_CD8_Tisg_IFN	16	1	9	0	1	0	0	True
+PDAC	Chu2023_CD8_Trm	16	4	9	0	1	1	1	True
+PDAC	Chu2023_CD8_Tstr_HSP	16	0	11	0	1	0	0	True
+PDAC	Danaher_B-cells	16	9	7	1	1	1	1	False
+PDAC	Danaher_Cytotoxic_cells	16	5	11	0	1	1	1	True
+PDAC	Danaher_DC	16	12	3	1	1	1	1	False
+PDAC	Danaher_Exhausted_CD8	16	7	9	0	1	1	1	True
+PDAC	Danaher_Macrophages	16	15	1	1	1	1	1	False
+PDAC	Danaher_NK_cells	16	1	15	0	1	1	1	True
+PDAC	Danaher_Neutrophils	16	5	1	0	0	0	0	False
+PDAC	Danaher_T-cells	16	16	0	1	1	1	1	False
+PDAC	Fibroblast S01	16	0	12	0	1	0	0	True
+PDAC	Fibroblast S02	16	2	12	0	1	1	1	True
+PDAC	Fibroblast S03	16	8	7	1	1	1	1	False
+PDAC	Fibroblast S04	16	0	8	0	1	0	0	True
+PDAC	Fibroblast S05	16	0	9	0	1	0	0	True
+PDAC	Fibroblast S06	16	0	11	0	1	0	0	True
+PDAC	Fibroblast S07	16	0	7	0	0	0	0	False
+PDAC	Fibroblast S08	16	0	9	0	1	0	0	True
+PDAC	IMmotion150 Angio	16	5	9	0	1	1	1	True
+PDAC	IMmotion150 Myeloid	16	6	5	0	1	1	1	True
+PDAC	IMmotion150 Teff	16	6	10	0	1	1	1	True
+PDAC	ISG.RS	16	4	11	0	1	1	1	True
+PDAC	Jiang2018_TIDE_CAF	16	8	8	1	1	1	1	False
+PDAC	Jiang2018_TIDE_MDSC	16	0	12	0	1	0	0	True
+PDAC	Jiang2018_TIDE_Tex	16	0	12	0	1	0	0	True
+PDAC	Kieffer2020_IFNg_iCAF	16	3	12	0	1	1	1	True
+PDAC	Kieffer2020_IL_iCAF	16	2	13	0	1	1	1	True
+PDAC	Kieffer2020_TGFb_myCAF	16	7	8	0	1	1	1	True
+PDAC	Kieffer2020_detox_iCAF	16	8	7	1	1	1	1	False
+PDAC	Kieffer2020_ecm_myCAF	16	10	5	1	1	1	1	False
+PDAC	Leader2021_CAF	16	7	8	0	1	1	1	True
+PDAC	Leader2021_LCAM_hi	16	0	16	0	1	0	0	True
+PDAC	Leader2021_MoMac	16	6	7	0	1	1	0	True
+PDAC	Leader2021_Tcycle	16	1	9	0	1	0	0	True
+PDAC	Leader2021_Tumor_BEC	16	0	13	0	1	0	0	True
+PDAC	Mariathasan2018_EMT2	16	0	9	0	1	0	0	True
+PDAC	Monocyte/macrophage S01	16	10	4	1	1	1	1	False
+PDAC	Monocyte/macrophage S02	16	14	2	1	1	1	1	False
+PDAC	Monocyte/macrophage S03	16	14	2	1	1	1	1	False
+PDAC	Monocyte/macrophage S04	16	14	1	1	1	1	1	False
+PDAC	Monocyte/macrophage S05	16	1	13	0	1	0	0	True
+PDAC	Monocyte/macrophage S06	16	1	7	0	1	0	0	True
+PDAC	Monocyte/macrophage S07	16	1	11	0	1	0	0	True
+PDAC	Monocyte/macrophage S08	16	1	8	0	1	0	0	True
+PDAC	Monocyte/macrophage S09	16	1	10	0	1	0	0	True
+PDAC	NeuMap_hAPC_Ig_top20	16	0	12	0	1	0	0	True
+PDAC	NeuMap_hIFN_top20	16	2	9	0	1	0	0	True
+PDAC	NeuMap_hImmature_top20	16	1	10	0	1	0	0	True
+PDAC	NeuMap_hImmunoSilent_top20	16	1	14	0	1	0	0	True
+PDAC	NeuMap_hImmunosupp_CCL3_top20	16	1	12	0	1	0	0	True
+PDAC	NeuMap_hPreNeu_cycle_top20	16	0	10	0	1	0	0	True
+PDAC	NeutIFN-15	16	2	8	0	1	0	0	True
+PDAC	Neutrophil abundance	16	5	5	0	1	0	0	True
+PDAC	Pan-F-TBRS (CAF)	16	0	14	0	1	1	1	True
+PDAC	Patil2022_Follicular_B	16	5	4	0	1	0	0	True
+PDAC	Patil2022_GC_B	16	1	9	0	1	0	0	True
+PDAC	Patil2022_Plasma_B	16	5	11	0	1	1	1	True
+PDAC	Rooney2015_B_cells	16	4	11	0	1	1	1	True
+PDAC	Rooney2015_CYT	16	4	12	0	1	1	1	True
+PDAC	Rooney2015_Macrophages	16	13	3	1	1	1	1	False
+PDAC	Rooney2015_Neutrophils	16	3	3	0	0	0	0	False
+PDAC	Senbabaoglu_Angiogenesis	16	6	9	0	1	1	1	True
+PDAC	Senbabaoglu_B_cells	16	4	11	0	1	1	1	True
+PDAC	Senbabaoglu_CD8_T_cells	16	2	9	0	1	0	0	True
+PDAC	Senbabaoglu_Cytotoxic_cells	16	4	12	0	1	1	1	True
+PDAC	Senbabaoglu_Macrophages	16	8	6	1	1	1	1	False
+PDAC	Senbabaoglu_NK_cells	16	0	12	0	1	0	0	True
+PDAC	Senbabaoglu_Neutrophils	16	5	2	0	0	0	0	False
+PDAC	Senbabaoglu_T_cells	16	13	3	1	1	1	1	False
+PDAC	TLS / B-cell	16	9	7	1	1	1	1	False
+PDAC	Veglia2021_PMN_MDSC_50	16	2	4	0	0	0	0	False
+PDAC	Zhang2022_NETs_19	16	2	5	0	0	0	0	False
+PDAC	Zhang2022_NETs_lit38	16	2	5	0	0	0	0	False
+PDAC	Zhang2022_NETs_neut31	16	6	2	0	1	0	0	True

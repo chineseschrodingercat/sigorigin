@@ -4,6 +4,7 @@
   - Supplementary_Figure_17: Outcome-blind bulk deconvolution rescue ceiling across granulocyte-inclusive tumors
     (n=264 LOCO pairs) and real physical bulk BRCA24 (n=24 paired scRNA-bulk).
 """
+import os
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -15,9 +16,20 @@ from matplotlib.patches import Patch
 from matplotlib.lines import Line2D
 from scipy.stats import spearmanr, mannwhitneyu, wilcoxon
 
-ROOT = Path(r"e:\public_oncology_ideas_20261121")
-PAN  = ROOT / "data" / "pan_literature_audit" / "results"
-OUT  = ROOT / "manuscript" / "figures"
+ROOT = Path(os.environ.get("NEUTIFN_ROOT", Path(__file__).resolve().parents[2]))
+DATA = Path(os.environ.get("NEUTIFN_DATA", ROOT / "data"))
+def _pick_dir(*cands):
+    for c in cands:
+        if c.exists():
+            return c
+    return cands[0]
+PAN = _pick_dir(
+    DATA / "pan_literature_audit" / "results",
+    DATA / "pan_literature_audit",
+    Path(__file__).resolve().parent / "reference_tables",
+)
+OUT = Path(os.environ.get("NEUTIFN_FIG_OUT", ROOT / "manuscript" / "figures"))
+OUT.mkdir(parents=True, exist_ok=True)
 
 plt.rcParams.update({
     "font.family": "sans-serif",
@@ -48,6 +60,14 @@ DARK  = "#1D2A3A"
 GRAY  = "#7F8C8D"
 
 
+def fmt_p(p):
+    if p < 1e-3:
+        exp = int(np.floor(np.log10(p)))
+        mant = p / (10.0 ** exp)
+        return rf"{mant:.1f} \times 10^{{{exp}}}"
+    return f"{p:.3f}"
+
+
 def save_both(fig, stem):
     for ext in ("png", "svg"):
         p = OUT / f"{stem}.{ext}"
@@ -57,25 +77,20 @@ def save_both(fig, stem):
 
 
 def make_sfig_16():
-    cal = pd.read_csv(PAN / "tcga_30cancers_sota_epic_quantiseq.tsv", sep="\t")
-    ltpm = pd.read_csv(PAN / "a03_tcga_30cancers_lenTPM_vs_RSEM.tsv", sep="\t")
-    cal = cal.merge(
-        ltpm[["cancer", "tpm_medr_lk", "tpm_qseq_lk", "tpm_epic_mrna_lk", "tpm_epic_cell_lk"]],
-        on="cancer", how="left",
-    )
-    pr  = pd.read_csv(PAN / "tcga_pruning_deep_diagnostics.tsv", sep="\t")
+    cal = pd.read_csv(PAN / "a03_tcga_30cancers_lenTPM_vs_RSEM.tsv", sep="\t")
+    pr  = pd.read_csv(PAN / "tcga_pruning_nonoverlapping.tsv", sep="\t")
 
     fig = plt.figure(figsize=(18.4, 13.8))
     gs = gridspec.GridSpec(2, 2, figure=fig, wspace=0.25, hspace=0.36, left=0.065, right=0.975, top=0.945, bottom=0.070)
 
-    # ---- a: All 30 TCGA cancers: Length-normalized TPM comparison (MedR vs quanTIseq vs EPIC) + RSEM NNLS ----
+    # ---- a: All 30 TCGA cancers: Length-normalized TPM comparison (cancer-excluded MedR vs quanTIseq vs EPIC) + RSEM NNLS ----
     ax_a = fig.add_subplot(gs[0, 0])
-    cal_s = cal.sort_values("tpm_medr_lk", ascending=True).reset_index(drop=True)
+    cal_s = cal.sort_values("tpm_medr_excl_lk", ascending=True).reset_index(drop=True)
     ya = np.arange(len(cal_s))
     ax_a.axvline(0, color="#555555", ls=":", lw=0.9)
     for i, r in cal_s.iterrows():
-        v_nn = r["nnls_rho_imm_vs_meth_leuk"]
-        v_mr = r["tpm_medr_lk"]
+        v_nn = r["rsem_nnls_excl_lk"]
+        v_mr = r["tpm_medr_excl_lk"]
         v_qs = r["tpm_qseq_lk"]
         v_ep = r["tpm_epic_mrna_lk"]
         if np.isfinite(v_nn) and np.isfinite(v_mr):
@@ -90,51 +105,55 @@ def make_sfig_16():
             ax_a.scatter([v_qs], [i], s=26, marker="D", color=GOLD, edgecolors="#444444", lw=0.45, alpha=0.92, zorder=4)
         if np.isfinite(v_mr):
             ax_a.scatter([v_mr], [i], s=36, color=clr, edgecolors="white", lw=0.5, zorder=5)
-    lbls_a = [f"{r['cancer']} (n={r['n_tumors']})" + ("*" if (r['group']=='Epithelial_carcinoma' and not r['seen_in_9sc']) else ("†" if r['group']!='Epithelial_carcinoma' else "")) for _, r in cal_s.iterrows()]
+    lbls_a = [f"{r['cancer']} (n={int(r['n_tumors'])})" + ("*" if (r['group']=='Epithelial_carcinoma' and not r['seen_in_9sc']) else ("†" if r['group']!='Epithelial_carcinoma' else "")) for _, r in cal_s.iterrows()]
     ax_a.set_yticks(ya); ax_a.set_yticklabels(lbls_a, fontsize=6.9)
     ax_a.set_xlim(-0.34, 0.90)
     ax_a.set_xlabel(r"Within-cancer Spearman $\rho$ (immune $\hat{f}$ vs 450K DNA-meth leukocyte; Len-TPM)")
-    ax_a.set_title("a   TCGA 30-cancer calibration on GENCODE v22 Len-TPM (n = 8,577)", loc="left", pad=8)
+    ax_a.set_title("a   TCGA 30-cancer calibration on Len-TPM (non-overlapping ref, n = 8,577)", loc="left", pad=8)
+    s_epi = cal[(cal["group"] == "Epithelial_carcinoma") & cal["seen_in_9sc"]]
+    u_epi = cal[(cal["group"] == "Epithelial_carcinoma") & (~cal["seen_in_9sc"])]
+    e22   = cal[cal["group"] == "Epithelial_carcinoma"]
+    ne8   = cal[cal["group"] != "Epithelial_carcinoma"]
+    p_tq  = wilcoxon(e22["tpm_medr_excl_lk"], e22["tpm_qseq_lk"]).pvalue
     leg_a = [
-        Line2D([0], [0], marker="o", color="w", markerfacecolor=TEAL, markersize=6.2, label="sigorigin med-ratio: 10 seen epi (+0.630)"),
-        Line2D([0], [0], marker="o", color="w", markerfacecolor=SBLUE, markersize=6.2, label="sigorigin med-ratio: 12 unseen* (+0.590)"),
-        Line2D([0], [0], marker="o", color="w", markerfacecolor=PLUM, markersize=6.2, label="sigorigin med-ratio: 8 non-epi† (+0.358)"),
-        Line2D([0], [0], marker="D", color="w", markerfacecolor=GOLD, markeredgecolor="#444444", markersize=5.2, label="quanTIseq 1.22.0 Len-TPM (22 epi +0.555; P=0.21)"),
-        Line2D([0], [0], marker="o", color="w", markerfacecolor="white", markeredgecolor="#666666", markersize=5.2, label="sigorigin NNLS RSEM (22 epi +0.448)"),
-        Line2D([0], [0], marker="^", color="w", markerfacecolor=RUST, markersize=5.5, label="EPIC 1.1.7 Len-TPM mRNA (22 epi +0.370)"),
+        Line2D([0], [0], marker="o", color="w", markerfacecolor=TEAL, markersize=6.2, label=f"sigorigin MedR (excl ref): 10 seen epi ({s_epi['tpm_medr_excl_lk'].median():+.3f})"),
+        Line2D([0], [0], marker="o", color="w", markerfacecolor=SBLUE, markersize=6.2, label=f"sigorigin MedR: 12 unseen* epi ({u_epi['tpm_medr_excl_lk'].median():+.3f})"),
+        Line2D([0], [0], marker="o", color="w", markerfacecolor=PLUM, markersize=6.2, label=f"sigorigin MedR: 8 non-epi† ({ne8['tpm_medr_excl_lk'].median():+.3f})"),
+        Line2D([0], [0], marker="D", color="w", markerfacecolor=GOLD, markeredgecolor="#444444", markersize=5.2, label=f"quanTIseq 1.22.0 Len-TPM (22 epi {e22['tpm_qseq_lk'].median():+.3f}; P={p_tq:.3f})"),
+        Line2D([0], [0], marker="o", color="w", markerfacecolor="white", markeredgecolor="#666666", markersize=5.2, label=f"sigorigin NNLS RSEM (22 epi {e22['rsem_nnls_excl_lk'].median():+.3f})"),
+        Line2D([0], [0], marker="^", color="w", markerfacecolor=RUST, markersize=5.5, label=f"EPIC 1.1.7 Len-TPM mRNA (22 epi {e22['tpm_epic_mrna_lk'].median():+.3f})"),
     ]
     ax_a.legend(handles=leg_a, loc="upper left", fontsize=5.8, frameon=True, framealpha=0.95, edgecolor="#DDDDDD")
 
     # ---- b: Biological negative control: Epithelial mRNA-mass fraction across 22 carcinomas vs 8 non-epithelial cancers ----
     ax_b = fig.add_subplot(gs[0, 1])
-    cal_b = cal.sort_values("medr_med_epi", ascending=True).reset_index(drop=True)
+    cal_b = cal.sort_values("rsem_medr_excl_med_epi", ascending=True).reset_index(drop=True)
     yb = np.arange(len(cal_b))
     cols_b = [PLUM if r["group"] != "Epithelial_carcinoma" else (TEAL if r["seen_in_9sc"] else SBLUE) for _, r in cal_b.iterrows()]
-    ax_b.barh(yb, 100.0 * cal_b["medr_med_epi"], height=0.72, color=cols_b, alpha=0.88, edgecolor="white", lw=0.4)
+    ax_b.barh(yb, 100.0 * cal_b["rsem_medr_excl_med_epi"], height=0.72, color=cols_b, alpha=0.88, edgecolor="white", lw=0.4)
     for i, r in cal_b.iterrows():
-        v = 100.0 * r["medr_med_epi"]
+        v = 100.0 * r["rsem_medr_excl_med_epi"]
         if r["group"] != "Epithelial_carcinoma" or r["cancer"] in ("ACC", "LIHC"):
             ax_b.text(v + 1.2, i, f"{v:.1f}%", va="center", ha="left", fontsize=6.7, fontweight="bold",
                       color=PLUM if r["group"] != "Epithelial_carcinoma" else "#444444")
     ax_b.set_yticks(yb); ax_b.set_yticklabels(cal_b["cancer"].tolist(), fontsize=6.9)
     ax_b.set_xlim(0, 102)
-    ax_b.set_xlabel("Median-Ratio estimated epithelial mRNA-mass fraction (%)")
+    ax_b.set_xlabel("Median-Ratio estimated epithelial mRNA-mass fraction (%, cancer-excluded ref)")
     ax_b.set_title("b   Biological specificity: 22 carcinomas vs 8 non-epithelial solid cancers", loc="left", pad=8)
-    epi_m = 100.0 * cal.loc[cal["group"] == "Epithelial_carcinoma", "medr_med_epi"].median()
-    ne_m  = 100.0 * cal.loc[cal["group"] != "Epithelial_carcinoma", "medr_med_epi"].median()
-    p_neg = mannwhitneyu(cal.loc[cal["group"] == "Epithelial_carcinoma", "medr_med_epi"],
-                         cal.loc[cal["group"] != "Epithelial_carcinoma", "medr_med_epi"]).pvalue
+    epi_m = 100.0 * e22["rsem_medr_excl_med_epi"].median()
+    ne_m  = 100.0 * ne8["rsem_medr_excl_med_epi"].median()
+    p_neg = mannwhitneyu(e22["rsem_medr_excl_med_epi"], ne8["rsem_medr_excl_med_epi"]).pvalue
     ax_b.text(0.98, 0.05,
               f"22 epithelial carcinomas: med {epi_m:.1f}%\n"
               f"8 non-epithelial solid cancers: med {ne_m:.1f}%\n"
-              f"SARC 0.2% · GBM 0.8% · PCPG 0.8% · LGG 1.5%\n"
-              r"Mann–Whitney $P = 6.5 \times 10^{-6}$",
+              "SARC 0.2% · GBM 0.7% · PCPG 0.7% · LGG 1.3%\n"
+              rf"Mann–Whitney $P = {fmt_p(p_neg)}$",
               transform=ax_b.transAxes, fontsize=7.3, fontweight="bold", va="bottom", ha="right",
               bbox=dict(boxstyle="round,pad=0.32", fc="white", ec="#CCCCCC", alpha=0.95))
 
-    # ---- c: TCGA physical-bulk pruning payoff (n=34 pruned non-epi cores across 7,179 epithelial tumors) ----
+    # ---- c: TCGA physical-bulk pruning payoff (n=22 non-overlapping pruned non-epi cores, 7,179 tumors) ----
     ax_c = fig.add_subplot(gs[1, 0]); ax_c.axis("off")
-    ax_c.set_title("c   TCGA physical-bulk pruning audit (n = 34 non-epithelial cores, 7,179 tumors)", loc="left", pad=18)
+    ax_c.set_title(f"c   TCGA non-overlapping physical-bulk pruning audit (n = {len(pr)} cores, 7,179 tumors)", loc="left", pad=18)
     sgs = gridspec.GridSpecFromSubplotSpec(1, 2, subplot_spec=gs[1, 0], wspace=0.34)
 
     def pair_sub(sax, ov, pv, ttl, ylab, pstr, good="up", ylim=None):
@@ -151,32 +170,37 @@ def make_sfig_16():
         sax.set_xlim(-0.44, 1.44)
         if ylim: sax.set_ylim(*ylim)
         sax.set_ylabel(ylab, fontsize=7.9); sax.set_title(ttl, fontsize=8.4, fontweight="bold", pad=5)
-        sax.text(0.5, 0.96, pstr, transform=sax.transAxes, ha="center", va="top", fontsize=7.4, fontweight="bold", color=GREEN,
+        sax.text(0.5, 0.96, pstr, transform=sax.transAxes, ha="center", va="top", fontsize=7.2, fontweight="bold", color=GREEN,
                  bbox=dict(boxstyle="round,pad=0.22", fc="white", ec="#DDDDDD", alpha=0.92))
         sax.spines["top"].set_visible(False); sax.spines["right"].set_visible(False)
 
+    ec = pr[pr["sc_epi_leads_pct"] >= 15.0]
+    p_ea_all = wilcoxon(pr["o_epiA"], pr["p_epiA"]).pvalue
+    p_ea_ec  = wilcoxon(ec["o_epiA"], ec["p_epiA"]).pvalue
+    p_pa_all = wilcoxon(pr["o_parA"], pr["p_parA"]).pvalue
+    p_pa_ec  = wilcoxon(ec["o_parA"], ec["p_parA"]).pvalue
     pair_sub(fig.add_subplot(sgs[0, 0]), pr["o_epiA"].values, pr["p_epiA"].values,
-             "Canonical epithelial anchor (n = 34)", r"TCGA median $\rho$ (↓ better)",
-             "All: P = 0.0065\nEpi-contam (n=20): P = 0.0020", "down", (-0.32, 0.34))
+             f"Canonical epithelial anchor (n = {len(pr)})", r"TCGA median $\rho$ (↓ better)",
+             f"All: P = {p_ea_all:.4f}\nEpi-contam (n={len(ec)}): P = {p_ea_ec:.4f}", "down", (-0.30, 0.30))
     pair_sub(fig.add_subplot(sgs[0, 1]), pr["o_parA"].values, pr["p_parA"].values,
-             "Target parent-lineage anchor (n = 34)", r"TCGA median $\rho$ (↑ better)",
-             r"All: $P = 6.2 \times 10^{-5}$" + "\n" + r"Epi-contam (n=20): $P = 3.6 \times 10^{-5}$", "up", (-0.10, 1.05))
+             f"Target parent-lineage anchor (n = {len(pr)})", r"TCGA median $\rho$ (↑ better)",
+             rf"All: $P = {fmt_p(p_pa_all)}$" + "\n" + rf"Epi-contam (n={len(ec)}): $P = {fmt_p(p_pa_ec)}$", "up", (0.05, 1.05))
 
-    # ---- d: DNA-methylation Leukocyte Fraction shift on epithelial-contaminated immune signatures + honest stroma contrast ----
+    # ---- d: DNA-methylation Leukocyte Fraction shift on non-overlapping pruned immune & stromal cores ----
     ax_d = fig.add_subplot(gs[1, 1])
     SHOW_D = [
-        ("3CA_Mac_MP7_StressHSP",   "3CA Mac Stress/HSP [Myel]",  GOLD),
-        ("3CA_CD8_MP10_HSP",        "3CA CD8 HSP [T/NK]",         TEAL),
-        ("Senbabaoglu_NK_cells",    "Senbabaoglu NK [T/NK]",      GOLD),
-        ("Senbabaoglu_CD8_T_cells", "Senbabaoglu CD8 T [T/NK]",   TEAL),
-        ("3CA_B_MP1_Plasma",        "3CA Plasma B [B]",           TEAL),
-        ("Jiang2018_TIDE_Tex",      "Jiang TIDE Tex [T/NK]",      GOLD),
-        ("3CA_CD4_MP6_IFN",         "3CA CD4 IFN [T/NK]",         TEAL),
-        ("3CA_CD8_MP4_IFN",         "3CA CD8 IFN [T/NK]",         TEAL),
-        ("3CA_Mac_MP4_IFN",         "3CA Mac IFN [Myel]",         TEAL),
-        ("NeutIFN-15",              "NeutIFN-15 [Neut, RED]",     RUST),
-        ("Fibroblast S06",          "EcoTyper Fib S06 [Stroma]*", PLUM),
-        ("3CA_Fib_MP20_MHCII",      "3CA Fib MHCII [Stroma]†",    PLUM),
+        ("3CA_CD8_MP10_HSP",           "3CA CD8 HSP [T/NK]",          TEAL),
+        ("3CA_Mac_MP7_StressHSP",      "3CA Mac Stress/HSP [Myel]",   TEAL),
+        ("Senbabaoglu_NK_cells",       "Senbabaoglu NK [T/NK, fail]", GOLD),
+        ("3CA_B_MP1_Plasma",           "3CA Plasma B [B]",            TEAL),
+        ("Monocyte/macrophage S05",    "EcoTyper Mono/Mac S05 [Myel]",TEAL),
+        ("Jiang2018_TIDE_Tex",         "Jiang TIDE Tex [T/NK, fail]", GOLD),
+        ("3CA_CD8_MP4_IFN",            "3CA CD8 IFN [T/NK]",          TEAL),
+        ("3CA_CD4_MP6_IFN",            "3CA CD4 IFN [T/NK]",          TEAL),
+        ("3CA_B_MP4_Stress",           "3CA B Stress [B]",            TEAL),
+        ("3CA_Mac_MP4_IFN",            "3CA Mac IFN [Myel]",          TEAL),
+        ("Fibroblast S01",             "EcoTyper Fib S01 [Stroma]",   PLUM),
+        ("3CA_Fib_MP20_MHCII",         "3CA Fib MHCII [Stroma]†",     PLUM),
     ]
     pr_map = pr.set_index("signature")
     yd = np.arange(len(SHOW_D))[::-1]
@@ -195,15 +219,16 @@ def make_sfig_16():
         ha = "left" if delta >= 0 else "right"
         ax_d.text(tx, yy, f"{delta:+.2f}", va="center", ha=ha, fontsize=7.0, fontweight="bold", color=clr)
     ax_d.set_yticks(yd); ax_d.set_yticklabels([x[1] for x in SHOW_D], fontsize=7.6)
-    ax_d.set_xlim(-0.20, 0.82)
+    ax_d.set_xlim(-0.08, 0.88)
     ax_d.set_xlabel(r"TCGA 22-carcinoma z-score $\rho$ vs 450K DNA-meth leukocyte fraction (○ unpruned → ● pruned)")
-    ax_d.set_title("d   DNA-methylation leukocyte shift on pruned immune & stromal cores", loc="left", pad=8)
-    ax_d.text(0.02, 0.40,
-              "15 epi-contaminated immune cores:\n"
-              "DNA-meth leuk z-score +0.465 → +0.578\n"
-              "(Wilcoxon P = 0.035)\n"
-              "*Fib S06: DNA pur +0.22 → +0.03 (CAF −0.04→+0.29)\n"
-              "†Fib MHCII: 7/7 HLA/CD74 dropped → leuk +0.59→+0.33",
+    ax_d.set_title("d   DNA-methylation leukocyte shift on non-overlapping pruned cores", loc="left", pad=8)
+    imm_pr = pr[pr["named_parent"].isin(["T_NK", "B", "myeloid", "Neutrophil"])]
+    p_ilk = wilcoxon(imm_pr["o_lk_z"], imm_pr["p_lk_z"]).pvalue
+    ax_d.text(0.02, 0.42,
+              f"16 non-overlapping immune cores:\n"
+              f"DNA-meth leuk z-score {imm_pr['o_lk_z'].median():+.3f} → {imm_pr['p_lk_z'].median():+.3f}\n"
+              f"(Wilcoxon P = {p_ilk:.3f})\n"
+              "†Fib MHCII: 7/7 HLA/CD74 dropped\n(leuk +0.59 → +0.33)",
               transform=ax_d.transAxes, fontsize=6.7, va="center", ha="left",
               bbox=dict(boxstyle="round,pad=0.26", fc="#FAFAFA", ec="#CCCCCC", alpha=0.96))
 
@@ -222,7 +247,7 @@ def make_sfig_17():
     tier_col = {"GREEN": GREEN, "AMBER": GOLD, "RED": RUST}
     for t in ["RED", "AMBER", "GREEN"]:
         s = dec_g[dec_g["tl"] == t]
-        ax_a.scatter(100.0 * s["med_mol_share"], s["prho_bp_upd"], s=26, color=tier_col[t],
+        ax_a.scatter(100.0 * s["med_mol_share"], s["par_epi_bp_upd"], s=26, color=tier_col[t],
                      alpha=0.72, edgecolors="white", lw=0.35, label=f"{t} (n={len(s)})", zorder=4)
     ax_a.axhline(0, color="#666666", ls=":", lw=0.9)
     ax_a.axvline(20, color=RUST, ls="--", lw=1.0, alpha=0.7); ax_a.axvline(50, color=GREEN, ls="--", lw=1.0, alpha=0.7)
@@ -230,24 +255,30 @@ def make_sfig_17():
     ax_a.set_xlabel("Eq. (1) named-parent molecular share in tumor (%)")
     ax_a.set_ylabel(r"BayesPrism 2.2.3 partial $\rho$ (parent intrinsic | epi)")
     ax_a.set_title("a   Eq. (1) share tracks official BayesPrism 2.2.3 recovery (CRC + NSCLC, n = 264)", loc="left", pad=8)
+    r_g, p_g = spearmanr(dec_g["med_mol_share"], dec_g["par_epi_bp_gibbs"])
+    r_u, p_u = spearmanr(dec_g["med_mol_share"], dec_g["par_epi_bp_upd"])
+    r_r, p_r = spearmanr(dec_g["med_mol_share"], dec_g["par_epi_refpost"])
+    r_s, _   = spearmanr(dec_g["med_mol_share"], dec_g["par_epi_subhires"])
+    nn_g, nn_r = dec_g[dec_g["tl_pred_bulk_nnls"] == "GREEN"], dec_g[dec_g["tl_pred_bulk_nnls"] == "RED"]
+    p_nn = mannwhitneyu(nn_g["par_epi_bp_upd"], nn_r["par_epi_bp_upd"]).pvalue
     ax_a.text(0.98, 0.04,
-              r"BayesPrism 2.2.3 (Gibbs $Z$): $\rho = +0.411$ ($P = 3.6 \times 10^{-12}$)" + "\n"
-              r"BayesPrism 2.2.3 (Upd $\psi$): $\rho = +0.407$ ($P = 5.8 \times 10^{-12}$)" + "\n"
-              r"Prospective bulk-NNLS tier: G $+0.81$ vs R $+0.59$ ($P = 3.0 \times 10^{-6}$)" + "\n"
-              r"RefPost: $\rho = +0.520$ ($P = 1.2 \times 10^{-19}$) · SubHiRes: $+0.359$",
-              transform=ax_a.transAxes, fontsize=6.7, fontweight="bold", va="bottom", ha="right",
+              rf"BayesPrism 2.2.3 (Gibbs $Z$): $\rho = {r_g:+.3f}$ ($P = {fmt_p(p_g)}$)" + "\n"
+              rf"BayesPrism 2.2.3 (Upd $\psi$): $\rho = {r_u:+.3f}$ ($P = {fmt_p(p_u)}$)" + "\n"
+              rf"Bulk-NNLS tier: G ${nn_g['par_epi_bp_upd'].median():+.2f}$ vs R ${nn_r['par_epi_bp_upd'].median():+.2f}$ ($P = {fmt_p(p_nn)}$)" + "\n"
+              rf"RefPost: $\rho = {r_r:+.3f}$ ($P = {fmt_p(p_r)}$) · SubHiRes: ${r_s:+.3f}$",
+              transform=ax_a.transAxes, fontsize=6.6, fontweight="bold", va="bottom", ha="right",
               bbox=dict(boxstyle="round,pad=0.26", fc="white", ec="#CCCCCC", alpha=0.95))
     ax_a.legend(loc="lower left", fontsize=7.3, frameon=True, edgecolor="#DDDDDD")
 
-    # ---- b: Conditional epithelial bleed-through rho(X, E | P) across GREEN / AMBER / RED in CRC + NSCLC ----
+    # ---- b: Signed & absolute conditional epithelial bleed-through across GREEN / AMBER / RED ----
     ax_b = fig.add_subplot(gs[0, 1])
     tier_ord = ["GREEN", "AMBER", "RED"]
     xb = np.arange(3); bw = 0.22
     for mi, (col, lbl, clr) in enumerate([
         ("true_rho_PE",       r"True biological $\rho(P,E)$",      "#B0B7C3"),
         ("bleed_epi_direct",  r"Direct bulk $\rho(X,E|P)$",        "#6C757D"),
-        ("bleed_epi_bp_upd",  r"BayesPrism 2.2.3 $\rho(X,E|P)$",   TEAL),
-        ("bleed_epi_refpost", r"RefPost $\rho(X,E|P)$",            SBLUE),
+        ("bleed_epi_bp_upd",  r"BayesPrism signed $\rho(X,E|P)$",  TEAL),
+        ("abs_bleed_bp_upd",  r"BayesPrism abs. $|\rho(X,E|P)|$",  RUST),
     ]):
         meds = [dec_g.loc[dec_g["tl"] == t, col].median() for t in tier_ord]
         q25s = [dec_g.loc[dec_g["tl"] == t, col].quantile(0.25) for t in tier_ord]
@@ -257,20 +288,22 @@ def make_sfig_17():
         ax_b.errorbar(xb + offs, meds, yerr=[np.array(meds) - np.array(q25s), np.array(q75s) - np.array(meds)],
                       fmt="none", ecolor="#333333", lw=0.9, capsize=2.2, zorder=4)
         for xi, mv, qv in zip(xb + offs, meds, q75s):
-            ax_b.text(xi, qv + 0.022, f"{mv:+.2f}", ha="center", va="bottom", fontsize=6.4, fontweight="bold", color=clr if mi >= 2 else "#444444")
+            ax_b.text(xi, qv + 0.022, f"{mv:+.2f}" if mi < 3 else f"{mv:.2f}", ha="center", va="bottom", fontsize=6.4, fontweight="bold", color=clr if mi >= 2 else "#444444")
     ax_b.axhline(0, color="#666666", ls=":", lw=0.9)
-    ax_b.set_xticks(xb); ax_b.set_xticklabels(["GREEN (n=83)", "AMBER (n=60)", "RED (n=121)"], fontsize=8.3)
-    ax_b.set_ylim(-0.10, 1.05)
-    ax_b.set_ylabel(r"Conditional epithelial bleed-through $\rho(X,E|P)$ & true $\rho(P,E)$")
-    ax_b.set_title("b   Conditional bleed-through ρ(X,E|P) separates GREEN vs RED beyond biology", loc="left", pad=8)
-    ax_b.legend(loc="upper left", fontsize=6.8, frameon=True, edgecolor="#DDDDDD", ncol=2)
+    n_t = [int((dec_g["tl"] == t).sum()) for t in tier_ord]
+    ax_b.set_xticks(xb); ax_b.set_xticklabels([f"{t} (n={n})" for t, n in zip(tier_ord, n_t)], fontsize=8.3)
+    ax_b.set_ylim(-0.10, 1.08)
+    ax_b.set_ylabel(r"Conditional epithelial bleed-through $\rho(X,E|P)$ / $|\rho|$")
+    ax_b.set_title("b   Signed & absolute bleed-through separate GREEN vs RED beyond biology", loc="left", pad=8)
+    ax_b.legend(loc="upper left", fontsize=6.7, frameon=True, edgecolor="#DDDDDD", ncol=2)
+    gg, gr = dec_g[dec_g["tl"] == "GREEN"], dec_g[dec_g["tl"] == "RED"]
     ax_b.text(0.98, 0.97,
-              r"BP $\rho(X,E|P)$: G $+0.11$ vs R $+0.33$ ($P = 2.7 \times 10^{-5}$)" + "\n"
-              r"Bulk-NNLS tier: G $+0.15$ vs R $+0.31$ ($P = 3.3 \times 10^{-3}$)",
-              transform=ax_b.transAxes, fontsize=6.6, fontweight="bold", va="top", ha="right",
+              rf"Signed BP bleed: G ${gg['bleed_epi_bp_upd'].median():+.2f}$ vs R ${gr['bleed_epi_bp_upd'].median():+.2f}$ ($P = {fmt_p(mannwhitneyu(gg['bleed_epi_bp_upd'], gr['bleed_epi_bp_upd']).pvalue)}$)" + "\n"
+              rf"Absolute BP |bleed|: G {gg['abs_bleed_bp_upd'].median():.2f} vs R {gr['abs_bleed_bp_upd'].median():.2f} ($P = {fmt_p(mannwhitneyu(gg['abs_bleed_bp_upd'], gr['abs_bleed_bp_upd']).pvalue)}$)",
+              transform=ax_b.transAxes, fontsize=6.5, fontweight="bold", va="top", ha="right",
               bbox=dict(boxstyle="round,pad=0.24", fc="white", ec="#CCCCCC", alpha=0.95))
 
-    # ---- c: Real physical bulk BRCA24 (n=24): BayesPrism 2.2.3 conditional bleed-through rho(X,E|P) vs mol_share ----
+    # ---- c: Real physical bulk BRCA24 (n=24): BayesPrism 2.2.3 conditional |bleed| vs mol_share ----
     ax_c = fig.add_subplot(gs[1, 0])
     for t in ["RED", "AMBER", "GREEN"]:
         s = dec_b[dec_b["tl_brca"] == t]
@@ -295,24 +328,28 @@ def make_sfig_17():
     ax_c.set_xlim(-4, 104); ax_c.set_ylim(-0.62, 0.98)
     ax_c.set_xlabel("Matched breast scRNA named-parent molecular share (%, n = 24)")
     ax_c.set_ylabel(r"BRCA24 physical bulk BayesPrism conditional bleed $\rho(X,E|P)$")
-    ax_c.set_title("c   BRCA24 physical bulk (n = 24): conditional ρ(X,E|P) & paired bleed reduction", loc="left", pad=8)
+    ax_c.set_title("c   BRCA24 physical bulk (n = 24): conditional ρ(X,E|P) & |bleed| reduction", loc="left", pad=8)
+    bg, br_ = dec_b[dec_b["tl_brca"] == "GREEN"], dec_b[dec_b["tl_brca"] == "RED"]
+    p_ab_lvl = mannwhitneyu(bg["abs_bleed_bp_upd"].dropna(), br_["abs_bleed_bp_upd"].dropna()).pvalue
+    p_ab_del = mannwhitneyu(bg["delta_abs_bleed_bp_upd"].dropna(), br_["delta_abs_bleed_bp_upd"].dropna()).pvalue
+    r_rb, p_rb = spearmanr(dec_b["brca_sc_mol_share"], dec_b["bleed_epi_refpost"], nan_policy="omit")
     ax_c.text(0.98, 0.96,
-              r"BP cond. $\rho(X,E|P)$: $\rho = -0.186$ ($P = 0.048$; MW $P = 0.082$)" + "\n"
-              r"Paired $\Delta$bleed (BP−Direct): G $-0.157$ vs R $-0.038$ ($P = 0.0026$)" + "\n"
-              r"RefPost $\rho(X,E|P)$: $\rho = -0.270$ ($P = 0.0037$; MW $P = 0.033$)" + "\n"
-              r"Note: true biological $\rho(P,E)$ is G $+0.252$ vs R $+0.549$",
+              rf"BP abs. |bleed|: G {bg['abs_bleed_bp_upd'].median():.3f} vs R {br_['abs_bleed_bp_upd'].median():.3f} (MW $P = {p_ab_lvl:.3f}$)" + "\n"
+              rf"Paired $\Delta$|bleed|: G ${bg['delta_abs_bleed_bp_upd'].median():+.3f}$ vs R ${br_['delta_abs_bleed_bp_upd'].median():+.3f}$ ($P = {p_ab_del:.4f}$)" + "\n"
+              rf"RefPost $\rho(X,E|P)$ vs share: $\rho = {r_rb:+.3f}$ ($P = {p_rb:.4f}$)" + "\n"
+              rf"True biological $\rho(P,E)$: G ${bg['true_rho_PE'].median():+.3f}$ vs R ${br_['true_rho_PE'].median():+.3f}$",
               transform=ax_c.transAxes, fontsize=6.4, fontweight="bold", va="top", ha="right",
               bbox=dict(boxstyle="round,pad=0.24", fc="white", ec="#CCCCCC", alpha=0.95))
     ax_c.legend(loc="lower left", fontsize=7.2, frameon=True, edgecolor="#DDDDDD")
 
-    # ---- d: BRCA24 n=24 par|epi comparison across Direct, BayesPrism 2.2.3, RefPost, SubHiRes ----
+    # ---- d: BRCA24 n=24 UNIFIED par|epi comparison across Direct, BayesPrism 2.2.3, RefPost, SubHiRes ----
     ax_d = fig.add_subplot(gs[1, 1])
     xd = np.arange(3); bw = 0.19
     for mi, (col, lbl, clr) in enumerate([
-        ("par_epi_direct",             "Direct bulk",                    "#8D99AE"),
-        ("prho_bp_upd",                "BayesPrism 2.2.3 (Gibbs+upd ψ)", TEAL),
-        ("par_epi_refpost",            "RefPost (fixed ref)",            SBLUE),
-        ("prho_sub_nn_par_ctrl_epi",   "SubHiRes (zero-scRNA f)",        PLUM),
+        ("par_epi_direct",   "Direct bulk (unified mask)",     "#8D99AE"),
+        ("par_epi_bp_upd",   "BayesPrism 2.2.3 (Gibbs+upd ψ)", TEAL),
+        ("par_epi_refpost",  "RefPost (fixed ref)",            SBLUE),
+        ("par_epi_subhires", "SubHiRes (zero-scRNA f)",        PLUM),
     ]):
         meds = [dec_b.loc[dec_b["tl_brca"] == t, col].median() for t in tier_ord]
         q25s = [dec_b.loc[dec_b["tl_brca"] == t, col].quantile(0.25) for t in tier_ord]
@@ -324,15 +361,17 @@ def make_sfig_17():
         for xi, mv, qv in zip(xd + offs, meds, q75s):
             ax_d.text(xi, qv + 0.022, f"{mv:+.2f}", ha="center", va="bottom", fontsize=6.6, fontweight="bold", color=clr if mi > 0 else "#444444")
     ax_d.axhline(0, color="#666666", ls=":", lw=0.9)
-    ax_d.set_xticks(xd); ax_d.set_xticklabels(["GREEN (n=44)", "AMBER (n=24)", "RED (n=46)"], fontsize=8.3)
-    ax_d.set_ylim(-0.22, 0.82)
+    n_b = [int((dec_b["tl_brca"] == t).sum()) for t in tier_ord]
+    ax_d.set_xticks(xd); ax_d.set_xticklabels([f"{t} (n={n})" for t, n in zip(tier_ord, n_b)], fontsize=8.3)
+    ax_d.set_ylim(-0.22, 0.85)
     ax_d.set_ylabel(r"BRCA24 physical bulk partial $\rho$ (parent intrinsic | epi)")
-    ax_d.set_title("d   BRCA24 physical bulk (n = 24): directional level & paired BayesPrism gain", loc="left", pad=8)
+    ax_d.set_title("d   BRCA24 physical bulk (n = 24): unified level & paired BayesPrism gain", loc="left", pad=8)
     ax_d.legend(loc="upper right", fontsize=6.8, frameon=True, edgecolor="#DDDDDD")
+    p_lvl = mannwhitneyu(bg["par_epi_bp_upd"].dropna(), br_["par_epi_bp_upd"].dropna()).pvalue
+    p_gn  = mannwhitneyu(bg["gain_bp_upd_vs_direct"].dropna(), br_["gain_bp_upd_vs_direct"].dropna()).pvalue
     ax_d.text(0.02, 0.96,
-              "BP level: G +0.290 vs R +0.129 (MW P = 0.12)\n"
-              "Paired BP−Direct gain: G +0.142 vs R +0.039 (P = 0.049)\n"
-              "Bulk-MedR tier level: G +0.338 vs R +0.150 (P = 0.36)",
+              f"BP level: G {bg['par_epi_bp_upd'].median():+.3f} vs R {br_['par_epi_bp_upd'].median():+.3f} (MW P = {p_lvl:.2f})\n"
+              f"Unified paired BP−Direct gain: G {bg['gain_bp_upd_vs_direct'].median():+.3f} vs R {br_['gain_bp_upd_vs_direct'].median():+.3f} (P = {p_gn:.4f})",
               transform=ax_d.transAxes, fontsize=6.4, fontweight="bold", va="top", ha="left",
               bbox=dict(boxstyle="round,pad=0.24", fc="white", ec="#CCCCCC", alpha=0.95))
 

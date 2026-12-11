@@ -1,21 +1,23 @@
 signature	named_parent	paper_status	paper_rho_drop	paper_rho_part	cli_status	cli_rho_drop	cli_rho_part	match
-Fibroblast S01	stroma	WARN	0.024	0.587	WARN_COLLAPSE	0.062	0.649	True
-Fibroblast S07	stroma	WARN	0.313	0.345	WARN_COLLAPSE	0.312	0.363	True
-Monocyte/macrophage S05	myeloid	PASS	0.655	0.67	PASS	0.674	0.681	True
-Bagaev_Granulocyte_traffic	Neutrophil	WARN	-0.01	0.502	WARN_COLLAPSE	-0.027	0.505	True
-Zhang2022_NETs_19	Neutrophil	PASS	0.469	0.877	PASS	0.326	0.889	True
-Senbabaoglu_CD8_T_cells	T_NK	PASS	0.509	0.635	PASS	0.419	0.622	True
-Senbabaoglu_NK_cells	T_NK	WARN	0.083	0.625	WARN_COLLAPSE	0.104	0.645	True
-3CA_Fib_MP8_Myofib	stroma	PASS	0.818	0.917	PASS	0.792	0.917	True
-3CA_Fib_MP20_MHCII	stroma	PASS	0.612	0.754	PASS	0.535	0.683	True
-3CA_Mac_MP4_IFN	myeloid	PASS	0.663	0.88	PASS	0.654	0.846	True
-3CA_Mac_MP7_StressHSP	myeloid	WARN	0.603	0.447	WARN_COLLAPSE	0.556	0.434	True
-3CA_CD8_MP4_IFN	T_NK	PASS	0.786	0.827	PASS	0.737	0.772	True
-3CA_CD8_MP10_HSP	T_NK	PASS	0.623	0.663	PASS	0.652	0.729	True
-3CA_CD4_MP6_IFN	T_NK	PASS	0.818	0.861	PASS	0.729	0.798	True
-3CA_B_MP1_Plasma	B	PASS	0.714	0.909	PASS	0.714	0.904	True
-3CA_B_MP5_Bcells1	B	PASS	0.545	0.57	PASS	0.464	0.607	True
-Leader2021_LCAM_hi	B	PASS	0.423	0.829	PASS	0.445	0.829	True
-Leader2021_MoMac	myeloid	PASS	0.703	0.862	PASS	0.641	0.862	True
-Kieffer2020_IL_iCAF	stroma	PASS	0.657	0.928	PASS	0.52	0.928	True
-Jiang2018_TIDE_Tex	T_NK	WARN	0.127	0.476	WARN_COLLAPSE	0.127	0.509	True
+3CA_B_MP1_Plasma	B	Pass_within_parent_corr_screen	0.7142857142857143	0.9129382846871388	PASS	0.692	0.904	True
+3CA_B_MP4_Stress	B	Pass_within_parent_corr_screen	0.6431394692264258	0.8096068144194535	PASS	0.714	0.81	True
+3CA_B_MP5_Bcells1	B	Pass_within_parent_corr_screen	0.5235294117647059	0.5594507125545661	PASS	0.524	0.559	True
+3CA_CD4_MP6_IFN	T_NK	Pass_within_parent_corr_screen	0.6943589743589742	0.7401725187269167	PASS	0.701	0.748	True
+3CA_CD8_MP10_HSP	T_NK	Pass_within_parent_corr_screen	0.6225296442687748	0.6766603915910085	PASS	0.608	0.667	True
+3CA_CD8_MP4_IFN	T_NK	Pass_within_parent_corr_screen	0.6764705882352942	0.6973532870552572	PASS	0.681	0.692	True
+3CA_Fib_MP20_MHCII	stroma	Pass_within_parent_corr_screen	0.6589497459062676	0.7429986798962203	PASS	0.527	0.707	True
+3CA_Fib_MP4_Stress	stroma	Pass_within_parent_corr_screen	0.5601355166572559	0.6709308588369334	PASS	0.607	0.563	True
+3CA_Fib_MP7_IFN	stroma	Pass_within_parent_corr_screen	0.6571428571428573	0.6684733892096234	PASS	0.623	0.668	True
+3CA_Fib_MP8_Myofib	stroma	Pass_within_parent_corr_screen	0.8085470085470086	0.9195011025389622	PASS	0.837	0.92	True
+3CA_Mac_MP4_IFN	myeloid	Pass_within_parent_corr_screen	0.6571428571428573	0.825	PASS	0.657	0.813	True
+3CA_Mac_MP7_StressHSP	myeloid	Pass_within_parent_corr_screen	0.8147058823529412	0.771701822310962	PASS	0.782	0.732	True
+Bagaev_Granulocyte_traffic	Neutrophil	Fail_within_parent_corr_screen	-0.0098249576510446	0.6912674323107557	WARN_COLLAPSE	-0.027	0.696	True
+Fibroblast S01	stroma	Fail_within_parent_corr_screen	0.2523997741389046	0.6317512634524857	WARN_COLLAPSE	0.203	0.607	True
+Fibroblast S07	stroma	Fail_within_parent_corr_screen	0.2844155844155844	0.3768716224728072	WARN_COLLAPSE	0.373	0.379	True
+Jiang2018_TIDE_Tex	T_NK	Fail_within_parent_corr_screen	0.0413675213675213	0.4738814140272378	WARN_COLLAPSE	0.086	0.474	True
+Leader2021_LCAM_hi	B	Pass_within_parent_corr_screen	0.5302089215132695	0.8594284647815503	PASS	0.527	0.869	True
+Leader2021_MoMac	myeloid	Pass_within_parent_corr_screen	0.7144268774703557	0.8952380952380953	PASS	0.588	0.762	True
+Monocyte/macrophage S05	myeloid	Pass_within_parent_corr_screen	0.55	0.6071114014165537	PASS	0.582	0.689	True
+Senbabaoglu_NK_cells	T_NK	Fail_within_parent_corr_screen	0.0830039525691699	0.5043788261191446	WARN_COLLAPSE	0.104	0.504	True
+Zhang2022_NETs_19	Neutrophil	Pass_within_parent_corr_screen	0.3684712027103332	0.7922668262983725	PASS	0.381	0.792	True
+Zhang2022_NETs_neut31	Neutrophil	Pass_within_parent_corr_screen	0.575	0.9792555536929908	PASS	0.545	0.978	True

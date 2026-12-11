@@ -318,7 +318,7 @@ def export_pdfs_via_word(docx_entries):
 if __name__ == "__main__":
     outs = [
         render_doc(MAIN, f"{MAIN}.md", 6, "main"),
-        render_doc("Supplementary Information", "Supplementary Information.md", 19, "si"),
+        render_doc("Supplementary Information", "Supplementary Information.md", 20, "si"),
         render_doc("Cover letter", "Cover letter.md", 0, "cover"),
     ]
     export_pdfs_via_word(outs)
