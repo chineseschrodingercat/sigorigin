@@ -1,0 +1,22 @@
+input	scope	measured_tier	n	direct_median_abs	model_median_abs	estimate
+granulocyte_tumors_deconv_bayesprism.tsv	all_including_control	AMBER	65	0.3481277006864677	0.2624195705759106	BayesPrism get.exp
+granulocyte_tumors_deconv_bayesprism.tsv	all_including_control	GREEN	83	0.3121728151987114	0.2642587728413312	BayesPrism get.exp
+granulocyte_tumors_deconv_bayesprism.tsv	all_including_control	RED	116	0.46816067485916757	0.4279935652100392	BayesPrism get.exp
+granulocyte_tumors_deconv_bayesprism.tsv	single_lineage	AMBER	65	0.3481277006864677	0.2624195705759106	BayesPrism get.exp
+granulocyte_tumors_deconv_bayesprism.tsv	single_lineage	GREEN	81	0.3121728151987114	0.2613999732916266	BayesPrism get.exp
+granulocyte_tumors_deconv_bayesprism.tsv	single_lineage	RED	116	0.46816067485916757	0.4279935652100392	BayesPrism get.exp
+granulocyte_tumors_deconv_bayesprism.tsv	IFN-gamma-6_reference	GREEN	2	0.24048359706853906	0.36287389179382623	BayesPrism get.exp
+brca24_physical_bulk_deconv_bayesprism.tsv	all_including_control	AMBER	24	0.3955787957269461	0.42000328338673354	BayesPrism get.exp
+brca24_physical_bulk_deconv_bayesprism.tsv	all_including_control	GREEN	44	0.4519810326683224	0.3223070932703531	BayesPrism get.exp
+brca24_physical_bulk_deconv_bayesprism.tsv	all_including_control	RED	46	0.3884034876829719	0.3886971696552026	BayesPrism get.exp
+brca24_physical_bulk_deconv_bayesprism.tsv	single_lineage	AMBER	24	0.3955787957269461	0.42000328338673354	BayesPrism get.exp
+brca24_physical_bulk_deconv_bayesprism.tsv	single_lineage	GREEN	43	0.4516559034208047	0.3059920343999364	BayesPrism get.exp
+brca24_physical_bulk_deconv_bayesprism.tsv	single_lineage	RED	46	0.3884034876829719	0.3886971696552026	BayesPrism get.exp
+brca24_physical_bulk_deconv_bayesprism.tsv	IFN-gamma-6_reference	GREEN	1	0.4708701347623779	0.403614259202782	BayesPrism get.exp
+semisynthetic_orthogonal_bleed.tsv	all_including_control	AMBER	36	0.5545543559919576	0.6377818114860268	RefPost (oracle fractions)
+semisynthetic_orthogonal_bleed.tsv	all_including_control	GREEN	40	0.1422267108055555	0.2924321589671739	RefPost (oracle fractions)
+semisynthetic_orthogonal_bleed.tsv	all_including_control	RED	56	0.5615902191464033	0.5135485780211403	RefPost (oracle fractions)
+semisynthetic_orthogonal_bleed.tsv	single_lineage	AMBER	36	0.5545543559919576	0.6377818114860268	RefPost (oracle fractions)
+semisynthetic_orthogonal_bleed.tsv	single_lineage	GREEN	39	0.1369369213551039	0.2920422709919094	RefPost (oracle fractions)
+semisynthetic_orthogonal_bleed.tsv	single_lineage	RED	56	0.5615902191464033	0.5135485780211403	RefPost (oracle fractions)
+semisynthetic_orthogonal_bleed.tsv	IFN-gamma-6_reference	GREEN	1	0.4868093360738143	0.6340301017297135	RefPost (oracle fractions)

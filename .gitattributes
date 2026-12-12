@@ -1,0 +1,2 @@
+# Figure input checksums use original helper bytes on all platforms.
+analysis/nc_revision/helpers/** -text

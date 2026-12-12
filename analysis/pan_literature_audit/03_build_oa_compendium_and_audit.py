@@ -296,7 +296,7 @@ def build_oa_signature_compendium():
     lcam_df = pd.read_excel(xl_m, sheet_name="LCAM axis")
     lcam_hi = [g.strip() for g in lcam_df.columns[1].split(",") if g.strip()]
     add("Leader2021_LCAM_hi", "B", "B_and_TLS", "Composite_clinical",
-        "Leader et al., Cancer Cell 2021", "10.1016/j.ccell.2021.09.006", "Salcher_merad_lcam.xlsx", lcam_hi)
+        "Leader et al., Cancer Cell 2021", "10.1016/j.ccell.2021.10.009", "Salcher_merad_lcam.xlsx", lcam_hi)
     msig = pd.read_excel(xl_m, sheet_name="Signature scores")
     for col, lbl, par, dom, dt in [
         ("Figure S6 - CAF", "Leader2021_CAF", "stroma", "CAF_Stroma_Endo", "Lineage_identity"),
@@ -306,7 +306,7 @@ def build_oa_signature_compendium():
     ]:
         gl = msig[col].dropna().astype(str).head(40).tolist()
         add(lbl, par, dom, dt, "Leader et al., Cancer Cell 2021",
-            "10.1016/j.ccell.2021.09.006", "Salcher_merad_lcam.xlsx", gl)
+            "10.1016/j.ccell.2021.10.009", "Salcher_merad_lcam.xlsx", gl)
 
     # --- 10. Kieffer 2020 (Cancer Discov), Cabrita 2020 (Nature), Rooney 2015 (Cell), Cheng 2021 (Cell), Jiang/Peng 2018 (Nat Med TIDE) ---
     sc = json.loads((SUPP / "IOBR_signature_collection.json").read_text(encoding="utf-8"))

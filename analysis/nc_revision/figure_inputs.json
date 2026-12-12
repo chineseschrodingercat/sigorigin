@@ -1,0 +1,497 @@
+[
+  {
+    "project_path": "data/clinical_reanalysis/patient_scores.tsv",
+    "sha256": "760d23d01ffc7c15ee9ec294e3da37f035b2c7156b5fbd2a692b54ed863eb55a",
+    "source_member": "clinical_reanalysis/patient_scores.tsv"
+  },
+  {
+    "project_path": "data/clinical_reanalysis/published_vs_measured.tsv",
+    "sha256": "e6ec84d1909cb05f9f36ee5555e7e0f2fde8d4a1d5951d9159d6feefa8a8fd47",
+    "source_member": "clinical_reanalysis/published_vs_measured.tsv"
+  },
+  {
+    "project_path": "data/figure_source/Figure_1.xlsx",
+    "sha256": "d962ea011c06f625b760187b7f3ef080061abbe407d9dcbf1ee4a3e5a9110f79",
+    "source_member": "Figure_1.xlsx"
+  },
+  {
+    "project_path": "data/figure_source/Figure_2.xlsx",
+    "sha256": "1837cbeeeb47ef823156139c426e3effb550fffff153f68e8cb530f51a3b53d5",
+    "source_member": "Figure_2.xlsx"
+  },
+  {
+    "project_path": "data/figure_source/Figure_3b_CRC_lineage_shares.tsv",
+    "sha256": "7fb2f50450deae668fd045732aa68e31a133a1adf0a99d5cc23efe77ac3ad023",
+    "source_member": "Figure_3b_CRC_lineage_shares.tsv"
+  },
+  {
+    "project_path": "data/figure_source/Figure_3b_nuclear.tsv",
+    "sha256": "34bd4b4a7288bcec07860f0445e640a2de513cd0641c7f8ab473d424173aca75",
+    "source_member": "nuclear_spatial_shares.tsv"
+  },
+  {
+    "project_path": "data/figure_source/Figure_3cd_HNSCC_shares.tsv",
+    "sha256": "209fd4e4e27a69dbbdf35e8a22cb7c047ed45d6b7d5af5eb4eb2b65a10ba8202",
+    "source_member": "Figure_3cd_HNSCC_shares.tsv"
+  },
+  {
+    "project_path": "data/figure_source/Figure_4a_b_organoid_RNA.tsv",
+    "sha256": "75d85095f41d24c79eeb67ff86150d79b11efda6368ea8bb36e53c464c5b3b51",
+    "source_member": "Figure_4a_b_organoid_RNA.tsv"
+  },
+  {
+    "project_path": "data/figure_source/Figure_4c_organoid_proteins.tsv",
+    "sha256": "0156122f1513206af1620c457baf4b233c329edd3133503663b9680732f4a9ae",
+    "source_member": "Figure_4c_organoid_proteins.tsv"
+  },
+  {
+    "project_path": "data/figure_source/IMvigor_partition_tests.tsv",
+    "sha256": "c9937e1e5386cab6674d14aaf9f6d95d3f01df1024b47bdeda43e34b10bf60f2",
+    "source_member": "Supplementary_Figure_7e.tsv"
+  },
+  {
+    "project_path": "data/figure_source/JAVELIN_partition_models.tsv",
+    "sha256": "4121c546aa1a0c5c86c8ae5d9ab22bae78b4e06e0a54f5a16dbcf2b200b7ef10",
+    "source_member": "JAVELIN_partition_models.tsv"
+  },
+  {
+    "project_path": "data/figure_source/NeutIFN15_partition.tsv",
+    "sha256": "d05fe88086c38d607c62239ac42211b71f42a76ef55c0984b8b10cc67c5bd519",
+    "source_member": "NeutIFN15_partition.tsv"
+  },
+  {
+    "project_path": "data/figure_source/Supplementary_Figure_1.xlsx",
+    "sha256": "775fc2da7528638c57553b131b3c199b4a69247bbff3e7c2be0e46b71eea5263",
+    "source_member": "Supplementary_Figure_1.xlsx"
+  },
+  {
+    "project_path": "data/figure_source/Supplementary_Figure_2.xlsx",
+    "sha256": "484502f350cd0c66691ca931d40020fd86fa4955b839beb242f73bf26449bf5a",
+    "source_member": "Supplementary_Figure_2.xlsx"
+  },
+  {
+    "project_path": "data/figure_source/Supplementary_Figure_3a_identity_retention.tsv",
+    "sha256": "90fcbd8f8cc5de346f32a7b72425a68156edc331b35179f479d962d001fdc540",
+    "source_member": "Supplementary_Figure_3a_identity_retention.tsv"
+  },
+  {
+    "project_path": "data/figure_source/Supplementary_Figure_3b_HNSCC_denominators.tsv",
+    "sha256": "ed2e882ba8bb91d221d4ff73f705580233bceadf438adc0f93d6763222bad4fa",
+    "source_member": "Supplementary_Figure_3b_HNSCC_denominators.tsv"
+  },
+  {
+    "project_path": "data/figure_source/Supplementary_Figure_3c_breast_region_proteins.tsv",
+    "sha256": "3e6d0d5a70d0cf35bfd23ec2f7952f26a4fa32f61ec37ce88ab6035b0afeeaf7",
+    "source_member": "Supplementary_Figure_3c_breast_region_proteins.tsv"
+  },
+  {
+    "project_path": "data/figure_source/Supplementary_Figure_3d_CRC_region_proteins.tsv",
+    "sha256": "e7b531165c0b3fb2b42742907a399d92025c3786ff2e754517db0ab43ce01c93",
+    "source_member": "Supplementary_Figure_3d_CRC_region_proteins.tsv"
+  },
+  {
+    "project_path": "data/figure_source/Supplementary_Figure_4a_comparator_RNA.tsv",
+    "sha256": "05338c2454d2381a7f325fca1d91a6f32089d966220dddfbd817e82684adda4c",
+    "source_member": "Supplementary_Figure_4a_comparator_RNA.tsv"
+  },
+  {
+    "project_path": "data/figure_source/Supplementary_Figure_4b_melanoma_pathway.tsv",
+    "sha256": "ed09e8baea445c89966db6da798249ec1cad52109e1cb3c536ade4d5d13a1394",
+    "source_member": "Supplementary_Figure_4b_melanoma_pathway.tsv"
+  },
+  {
+    "project_path": "data/figure_source/Supplementary_Figure_4c_matched_MHCII.tsv",
+    "sha256": "0ca711ddad7aed192d65939e9c3c67606c40f8e104d41cb93d8b123917395cf4",
+    "source_member": "Supplementary_Figure_4c_matched_MHCII.tsv"
+  },
+  {
+    "project_path": "data/figure_source/Supplementary_Figure_5a.tsv",
+    "sha256": "d9c90d0bb50270881350dd84bbd75f112731d8dce294d08507246c6ddf5d96f9",
+    "source_member": "Supplementary_Figure_5a.tsv"
+  },
+  {
+    "project_path": "data/figure_source/Supplementary_Figure_5b.tsv",
+    "sha256": "b7645d179eaa8ddec1cc2eeabe9d6720bb9705a1d373c50bb965799152d6a3cc",
+    "source_member": "Supplementary_Figure_5b.tsv"
+  },
+  {
+    "project_path": "data/figure_source/Supplementary_Figure_5c.tsv",
+    "sha256": "099a7bf8b9f6db0a0c03f5d63995a8cdcb8e4d957a17b6dfb4d0228c6ac95ace",
+    "source_member": "Supplementary_Figure_5c.tsv"
+  },
+  {
+    "project_path": "data/figure_source/Supplementary_Figure_5d.tsv",
+    "sha256": "0de31d879022b0fcb3de385107c80d8ca2ced925c30e44e515a0ba5737982d04",
+    "source_member": "Supplementary_Figure_5d.tsv"
+  },
+  {
+    "project_path": "data/figure_source/Supplementary_Figure_5e.tsv",
+    "sha256": "ab716248f4455b428dbd4e897b472521f917fc5e3be0d1df4c7ef0a59ce77b6b",
+    "source_member": "Supplementary_Figure_5e.tsv"
+  },
+  {
+    "project_path": "data/figure_source/Supplementary_Figure_5f.tsv",
+    "sha256": "123fed9d12ac42bc6b547b2707445034c990e634bf0af7e5c3b9e63717a27418",
+    "source_member": "Supplementary_Figure_5f.tsv"
+  },
+  {
+    "project_path": "data/figure_source/Supplementary_Figure_7a.tsv",
+    "sha256": "f5d1656837409623779d771532b7935c018e8a6bf2ba564147456e2757a7053b",
+    "source_member": "Supplementary_Figure_7a.tsv"
+  },
+  {
+    "project_path": "data/figure_source/Supplementary_Figure_7b.tsv",
+    "sha256": "7e4e58838e015a25c375872a50d9c717640bf324ef3195682f5088091c8aa72e",
+    "source_member": "Supplementary_Figure_7b.tsv"
+  },
+  {
+    "project_path": "data/figure_source/Supplementary_Figure_7c.tsv",
+    "sha256": "d378b22242916c5e291b4410504295078ba3a430edee5444d177f1ec57b729f8",
+    "source_member": "Supplementary_Figure_7c.tsv"
+  },
+  {
+    "project_path": "data/figure_source/Supplementary_Figure_7e.tsv",
+    "sha256": "c9937e1e5386cab6674d14aaf9f6d95d3f01df1024b47bdeda43e34b10bf60f2",
+    "source_member": "Supplementary_Figure_7e.tsv"
+  },
+  {
+    "project_path": "data/figure_source/Supplementary_Figure_7f.tsv",
+    "sha256": "4f2659963ed4ad5cecc86bc0a7fdbc03e2fcd419e33ac6fcf67efd1b27c2965b",
+    "source_member": "Supplementary_Figure_7f.tsv"
+  },
+  {
+    "project_path": "data/nc_upgrade_20261205/geomx_patient_quantitative.tsv",
+    "sha256": "9bf642e09783d5524986e5474ade47ccd56e583f9bd6b9e161e727935377d4f0",
+    "source_member": "clinical_pancohort_benchmark/geomx_patient_quantitative.tsv"
+  },
+  {
+    "project_path": "data/nc_upgrade_20261205/multicohort_group_simulation.tsv",
+    "sha256": "43bb546fb22548e19e89006deef8303ea569ec860b2605774881f1064a462f3a",
+    "source_member": "clinical_pancohort_benchmark/multicohort_group_simulation.tsv"
+  },
+  {
+    "project_path": "data/nc_upgrade_20261205/multimethod_observed.tsv",
+    "sha256": "ae216fa5029d5ca8f61030f2135bb1a31bc42971cedc43802a07485e98e220e3",
+    "source_member": "clinical_pancohort_benchmark/multimethod_observed.tsv"
+  },
+  {
+    "project_path": "data/nc_upgrade_20261205/multimethod_observed_summary.tsv",
+    "sha256": "aebffdd452ff9b7cc3848726387f45098d9e6f5d3a69c99dc867a4edb250f685",
+    "source_member": "clinical_pancohort_benchmark/multimethod_observed_summary.tsv"
+  },
+  {
+    "project_path": "data/nc_upgrade_20261205/multimethod_permutations.tsv",
+    "sha256": "a8c097f723a98a7954740ce4a478dd181f43892e4a4724ab198d660218568ab2",
+    "source_member": "clinical_pancohort_benchmark/multimethod_permutations.tsv"
+  },
+  {
+    "project_path": "data/nc_upgrade_20261205/pancohort_correlations.tsv",
+    "sha256": "c6a5910ee3abd59c8f94892ae7f37bc8b26f6c28b98549ab73d757b3718ab66b",
+    "source_member": "clinical_pancohort_benchmark/pancohort_correlations.tsv"
+  },
+  {
+    "project_path": "data/nc_upgrade_20261205/pancohort_incremental_response.tsv",
+    "sha256": "578acd7f6634246e0d651a9f59238f6bb7ed588d641f137617deeebe09caa316",
+    "source_member": "clinical_pancohort_benchmark/pancohort_incremental_response.tsv"
+  },
+  {
+    "project_path": "data/nc_upgrade_20261205/pancohort_os_cox.tsv",
+    "sha256": "976484cc976c5afb18e8785d7799a39dee823b6c8d0beb92287e87c592ed961a",
+    "source_member": "clinical_pancohort_benchmark/pancohort_os_cox.tsv"
+  },
+  {
+    "project_path": "data/nc_upgrade_20261205/pancohort_os_meta.tsv",
+    "sha256": "f47deccc839d3cc3069ac21ca3d9ebae78018b3f25bcd22bf6123b1426472277",
+    "source_member": "clinical_pancohort_benchmark/pancohort_os_meta.tsv"
+  },
+  {
+    "project_path": "data/nc_upgrade_20261205/pancohort_stratification.tsv",
+    "sha256": "5f833408e712282b59a5128ced1b1a31a4aa574e306438edcf3e90063620b664",
+    "source_member": "clinical_pancohort_benchmark/pancohort_stratification.tsv"
+  },
+  {
+    "project_path": "data/open_group_simulation/IM210_open_patient_neutrophil_scores.tsv",
+    "sha256": "170bf42cdeb6515ffd8cd94143a894659be5ab1a9e33798ea8e87dce2ec0183d",
+    "source_member": "open_group_simulation/IM210_open_patient_neutrophil_scores.tsv"
+  },
+  {
+    "project_path": "data/open_group_simulation/IM210_parent11_fractions_open.tsv",
+    "sha256": "8f2a308bc5e2eb89be341458c4f2d23f63003e861570b144c4ac8b39c9164d0e",
+    "source_member": "open_group_simulation/IM210_parent11_fractions_open.tsv"
+  },
+  {
+    "project_path": "data/open_group_simulation/inputs/contrasts.tsv",
+    "sha256": "208d8109a71e2a40f82847c2cb0b2d184bf3a8466a67eae3c810e5cbd88ec1a0",
+    "source_member": "clinical_and_mechanism_audit/replay_inputs/open_group_simulation/inputs/contrasts.tsv"
+  },
+  {
+    "project_path": "data/open_group_simulation/inputs/design_membership.tsv",
+    "sha256": "5bef1214ca71fe1a2bdbd8a6cd5328691770e92c39bedf55ec4d775ec17e8404",
+    "source_member": "clinical_and_mechanism_audit/replay_inputs/open_group_simulation/inputs/design_membership.tsv"
+  },
+  {
+    "project_path": "data/open_group_simulation/inputs/fixed_bulk_scores.tsv",
+    "sha256": "1dd75d08c638fe85ac928516e854b4b0b862677d8f44aae892669296f410f2d7",
+    "source_member": "clinical_and_mechanism_audit/replay_inputs/open_group_simulation/inputs/fixed_bulk_scores.tsv"
+  },
+  {
+    "project_path": "data/open_group_simulation/open_group_runs.tsv",
+    "sha256": "429e2ad2452316b22952923d7b329324dcfa8da13c1df9d95e7b88b9a4e96f74",
+    "source_member": "clinical_and_mechanism_audit/replay_inputs/open_group_simulation/open_group_runs.tsv"
+  },
+  {
+    "project_path": "data/open_group_simulation/open_group_size_summary.tsv",
+    "sha256": "0508e2f1494c95c4338fad1773dbfa53cf0d486215a81f173fe4fdad151a5602",
+    "source_member": "open_group_simulation/open_group_size_summary.tsv"
+  },
+  {
+    "project_path": "data/open_group_simulation/open_patient_neutrophil.json",
+    "sha256": "7370f3bd17c67558f8b0d6c9f5b84afeecbf622c37de0e2c15686c10ab6da6b8",
+    "source_member": "open_group_simulation/open_patient_neutrophil.json"
+  },
+  {
+    "project_path": "data/pan_literature_20261209/results/a03_tcga_30cancers_lenTPM_vs_RSEM.tsv",
+    "sha256": "5b1d76bd883803ae64269ad4d2cf233abc2b2a4d695d07a4832771e0fa3dcfc9",
+    "source_member": "pan_literature_audit/a03_tcga_30cancers_lenTPM_vs_RSEM.tsv"
+  },
+  {
+    "project_path": "data/pan_literature_20261209/results/brca24_matched24_benchmark.tsv",
+    "sha256": "5f8f367f136d24f21daf935b6ea52e9150a9f769696994aed59bc55458b6f085",
+    "source_member": "pan_literature_audit/brca24_matched24_benchmark.tsv"
+  },
+  {
+    "project_path": "data/pan_literature_20261209/results/brca24_matched_bulk_vs_sc.tsv",
+    "sha256": "861ad098a757f5126df9aa4c5ab143150bc5e9b8d7cc8b6cac4fdde815317eaf",
+    "source_member": "pan_literature_audit/brca24_matched_bulk_vs_sc.tsv"
+  },
+  {
+    "project_path": "data/pan_literature_20261209/results/brca24_physical_bulk_deconv_bayesprism.tsv",
+    "sha256": "a237e8201d0b7356ce60919bde11af2087740e40314f00e1f28ad72323d4b328",
+    "source_member": "pan_literature_audit/brca24_physical_bulk_deconv_bayesprism.tsv"
+  },
+  {
+    "project_path": "data/pan_literature_20261209/results/expanded_multisig_group_sim_32seeds.tsv",
+    "sha256": "eed08ccacffa28994067e9386f581847bcaa2463d91a8df3971bc5bec4b6d73f",
+    "source_member": "pan_literature_audit/expanded_multisig_group_sim_32seeds.tsv"
+  },
+  {
+    "project_path": "data/pan_literature_20261209/results/granulocyte_tumors_deconv_bayesprism.tsv",
+    "sha256": "bef6d9e6f8a634ed60abd2db9c7147add6fac54bab38e82934836f1f9c862fb9",
+    "source_member": "pan_literature_audit/granulocyte_tumors_deconv_bayesprism.tsv"
+  },
+  {
+    "project_path": "data/pan_literature_20261209/results/loco_l2co_pairwise_ranking.tsv",
+    "sha256": "7af029e277ab56ec4c17af8186b2ecca7cafa5dd7a34696c77ea424d90bf78dc",
+    "source_member": "pan_literature_audit/loco_l2co_pairwise_ranking.tsv"
+  },
+  {
+    "project_path": "data/pan_literature_20261209/results/loco_sensitivity_matrix.tsv",
+    "sha256": "9335768697f84a26fb69b2883b3542d15241d16bea597dda985e92a4403cf7c0",
+    "source_member": "pan_literature_audit/loco_sensitivity_matrix.tsv"
+  },
+  {
+    "project_path": "data/pan_literature_20261209/results/loco_with_bulk_fhat_and_medratio.tsv",
+    "sha256": "6080a7fcde5dba5e6722302d3cd82ded0c6bb34be3bf4a9ce76d9886fe3a5ada",
+    "source_member": "pan_literature_audit/loco_with_bulk_fhat_and_medratio.tsv"
+  },
+  {
+    "project_path": "data/pan_literature_20261209/results/master_141sigs_multimodal_audit.tsv",
+    "sha256": "6f4aedd1642812b0406f771d9a8be1b6cf5676018aad5bad37d2a2dcb6360708",
+    "source_member": "pan_literature_audit/master_141sigs_multimodal_audit.tsv"
+  },
+  {
+    "project_path": "data/pan_literature_20261209/results/pan_literature_9cancers_patients.tsv.gz",
+    "sha256": "0f219e2a31aa0d4b84f392afdd3dbce936f991079ab9f1b72ba1e001a0de82a9",
+    "source_member": "pan_literature_audit/pan_literature_9cancers_patients.tsv.gz"
+  },
+  {
+    "project_path": "data/pan_literature_20261209/results/pruning_strict_summary.tsv",
+    "sha256": "a534af86c5729e752ee31f1668530a2c0404787186684c24b446f37e82a94e8b",
+    "source_member": "pan_literature_audit/pruning_strict_summary.tsv"
+  },
+  {
+    "project_path": "data/pan_literature_20261209/results/r1m2_controlled_derivation_heldout.tsv",
+    "sha256": "76d557184e02fd9a499e169ab09e291cce8ad6360f1a54fcc159f8a16edbf8a9",
+    "source_member": "pan_literature_audit/r1m2_controlled_derivation_heldout.tsv"
+  },
+  {
+    "project_path": "data/pan_literature_20261209/results/semisynthetic_orthogonal_bleed.tsv",
+    "sha256": "8782c0aff90eb15f36c4ce4346ff969c1a0ebf6ec33fc07d914511b0fc869cc5",
+    "source_member": "pan_literature_audit/semisynthetic_orthogonal_bleed.tsv"
+  },
+  {
+    "project_path": "data/pan_literature_20261209/results/tcga_141sigs_dual_dna_audit.tsv",
+    "sha256": "149772f4da03a350df88d00bc474af53748319a7fb494442561d4b9c9cd77d11",
+    "source_member": "pan_literature_audit/tcga_141sigs_dual_dna_audit.tsv"
+  },
+  {
+    "project_path": "data/pan_literature_20261209/results/tcga_pruning_nonoverlapping.tsv",
+    "sha256": "6e6f142012cd2f2f28fd9166e225cb7d2853daf041c04d1a1d04f2ebfca6030b",
+    "source_member": "pan_literature_audit/tcga_pruning_nonoverlapping.tsv"
+  },
+  {
+    "project_path": "data/pan_literature_20261209/results/upgrade3_geomx_pruning_validation.tsv",
+    "sha256": "99944e5e14250b03afbf3579345a1b12436c6ad34c42fc8c6ab05fe8a439bd9a",
+    "source_member": "pan_literature_audit/loco_geomx_pruning_validation.tsv"
+  },
+  {
+    "project_path": "data/pan_literature_20261209/results/upgrade3_pruning_multimodal_validation.tsv",
+    "sha256": "a465da3db33dfc852c6751415b9ebdf4f79d02049ad3ab4f911b4c6fb9481637",
+    "source_member": "pan_literature_audit/loco_pruning_multimodal_validation.tsv"
+  },
+  {
+    "project_path": "data/review_20261204/cell_lines/depmap_by_lineage.tsv",
+    "sha256": "68fff5dfdb9062e294d2c0303709ce9e15bfa53ebc0e0518b0baaa3107bc2e76",
+    "source_member": "clinical_and_mechanism_audit/cell_lines/depmap_by_lineage.tsv"
+  },
+  {
+    "project_path": "data/review_20261204/cell_lines/depmap_model_scores.tsv",
+    "sha256": "6f32af04e6efc8ea0f9d1c1c9308d066c199f71a0940f336c3dd4e85eb7c7cc4",
+    "source_member": "clinical_and_mechanism_audit/cell_lines/depmap_model_scores.tsv"
+  },
+  {
+    "project_path": "data/review_20261204/cell_lines/pdx_model_scores.tsv",
+    "sha256": "d41982742bc27a18e7aeeb0a1a362aca1d0f2b6d092091b25adcae468fa11ed3",
+    "source_member": "clinical_and_mechanism_audit/cell_lines/pdx_model_scores.tsv"
+  },
+  {
+    "project_path": "data/review_20261204/clinical/pretreatment_auc_and_paired_differences.tsv",
+    "sha256": "f12f2806da98495628751c2d307e49ada731cf19e7d942e17fd9997416b6d1ad",
+    "source_member": "clinical_and_mechanism_audit/clinical/pretreatment_auc_and_paired_differences.tsv"
+  },
+  {
+    "project_path": "data/review_20261204/clinical/pretreatment_random_effects.tsv",
+    "sha256": "453527e72dcbb4be8c62b630f38176bb593920b2c47a0cc1c3a86b565a4072fc",
+    "source_member": "clinical_and_mechanism_audit/clinical/pretreatment_random_effects.tsv"
+  },
+  {
+    "project_path": "data/review_20261204/mechanism/dependence_observed.tsv",
+    "sha256": "e56dab4e33108265244723e298010744126d55d6d9abe2ecf9899226701e7a09",
+    "source_member": "clinical_and_mechanism_audit/mechanism/dependence_observed.tsv"
+  },
+  {
+    "project_path": "data/review_20261204/mechanism/dependence_permutation.tsv",
+    "sha256": "a9bc384bf221b3cdf89f08cf7875f4996666044db2b973acb684e73538329682",
+    "source_member": "clinical_and_mechanism_audit/mechanism/dependence_permutation.tsv"
+  },
+  {
+    "project_path": "data/review_20261204/melanoma/equal_cell_sensitivity.tsv",
+    "sha256": "17d9275e972b76738a0d66684f001442dcc2dab7b813afe4c4db32b501ce40ff",
+    "source_member": "clinical_and_mechanism_audit/melanoma/equal_cell_sensitivity.tsv"
+  },
+  {
+    "project_path": "data/review_20261204/melanoma/patient_compartment_scores.tsv",
+    "sha256": "e9dd166ce2a502308bd170afcc258daec054ebf97b3e2577b33e9d8f7b0e6400",
+    "source_member": "clinical_and_mechanism_audit/melanoma/patient_compartment_scores.tsv"
+  },
+  {
+    "project_path": "data/review_20261204/melanoma/response_by_compartment.tsv",
+    "sha256": "7f0337cb79270c6e57cc1f445f00b43c33df377cdd74158a967e0903334b6fd2",
+    "source_member": "clinical_and_mechanism_audit/melanoma/response_by_compartment.tsv"
+  },
+  {
+    "project_path": "data/review_20261204/resource/leading_source_by_cohort.tsv",
+    "sha256": "14c8a594494b687782696d779c607e5f1d2800eb8e78b1fe87fb08602af41fcf",
+    "source_member": "clinical_and_mechanism_audit/resource/leading_source_by_cohort.tsv"
+  },
+  {
+    "project_path": "data/second_paradigm_20261207/module1_depmap_by_lineage.tsv",
+    "sha256": "48544f2cdea7f44edaac61a5b0e12ab3962691e922a39e9c5f7725f1eabb9cd3",
+    "source_member": "fibroblast_s05_validation/module1_depmap_by_lineage.tsv"
+  },
+  {
+    "project_path": "data/second_paradigm_20261207/module1_depmap_per_model.tsv",
+    "sha256": "9f11bd8f5bbc9fce7048e91ae9147611d0f90fffe02eb791c79ac2d576ef05a4",
+    "source_member": "fibroblast_s05_validation/module1_depmap_per_model.tsv"
+  },
+  {
+    "project_path": "data/second_paradigm_20261207/module1_pdx_per_model.tsv",
+    "sha256": "fb8b22ae73bc0d3a74fbd08e9e9980db6cb9faffdd51561d80761aef5135e094",
+    "source_member": "fibroblast_s05_validation/module1_pdx_per_model.tsv"
+  },
+  {
+    "project_path": "data/second_paradigm_20261207/module2_geomx_patient_summary.tsv",
+    "sha256": "23bf5b782f8ba6c6e619692d5722ab0a32a36dac0a1113af23fb3844ac7ad790",
+    "source_member": "fibroblast_s05_validation/module2_geomx_patient_summary.tsv"
+  },
+  {
+    "project_path": "data/second_paradigm_20261207/module2_visium_hd_summary.tsv",
+    "sha256": "9628748ecce54b5c7a4c577f3b6cf9633e74769c820db9dc398fed86032dd403",
+    "source_member": "fibroblast_s05_validation/module2_visium_hd_summary.tsv"
+  },
+  {
+    "project_path": "data/second_paradigm_20261207/module3_braun_purity_patients.tsv",
+    "sha256": "0d1f0bdfb1d3a8afcd43a56e82035919877b8660e8cf6c4ec4e15e19c9de6f6c",
+    "source_member": "fibroblast_s05_validation/module3_braun_purity_patients.tsv"
+  },
+  {
+    "project_path": "data/second_paradigm_20261207/module3_clinical_bulk_fibro.tsv",
+    "sha256": "a507301a8dbf0952af6f6d19dae6626003ccbd76239e4fcca18399f2d9973353",
+    "source_member": "fibroblast_s05_validation/module3_clinical_bulk_fibro.tsv"
+  },
+  {
+    "project_path": "data/second_paradigm_20261207/module3_imvigor210_lund2.tsv",
+    "sha256": "5f97b554f88ef22e1b8ef14bd0c2bd796eb3135dc16a02a1a552e2441f9d62cd",
+    "source_member": "fibroblast_s05_validation/module3_imvigor210_lund2.tsv"
+  },
+  {
+    "project_path": "data/second_paradigm_20261207/module3_imvigor210_phenotype.tsv",
+    "sha256": "19988fd934b31267603a3f9114811c21fd21521b40620a0da602cc7559979eca",
+    "source_member": "fibroblast_s05_validation/module3_imvigor210_phenotype.tsv"
+  },
+  {
+    "project_path": "data/second_paradigm_20261207/module3_response_auc_9cohorts.tsv",
+    "sha256": "08fd043d2112128dde889aaea48c2c5628e1ccca9a64a6912f6b5e58962f9890",
+    "source_member": "fibroblast_s05_validation/module3_response_auc_9cohorts.tsv"
+  },
+  {
+    "project_path": "data/second_paradigm_20261207/module4_multisig_group_sim.tsv",
+    "sha256": "045e9ca07c39a5cd2b88b306ff9dddddac7ec947fdeef66a61fabdb8d7aa840c",
+    "source_member": "fibroblast_s05_validation/module4_multisig_group_sim.tsv"
+  },
+  {
+    "project_path": "data/second_paradigm_20261207/module4_sensitivity_nb100x_and_loggauss.tsv",
+    "sha256": "76c9268002428cc387ba123b6ec9b1709f0b754026abc7914b1fe385318fe913",
+    "source_member": "fibroblast_s05_validation/module4_sensitivity_nb100x_and_loggauss.tsv"
+  },
+  {
+    "project_path": "data/spatial_validation/results/visium_section_summary.tsv",
+    "sha256": "4982ef1cbbf1b6ef3567d339808300f2d87d3fc9f9b9b6ae598fde6da11bfd63",
+    "source_member": "spatial_validation/visium_section_summary.tsv"
+  },
+  {
+    "project_path": "source code/nc_upgrade_20261205/make_main_figures.py",
+    "sha256": "e8133d8149bf5e952f2f1ee73ae879133e8d19f0d2624e29d25fd32d2b929d60",
+    "code": "helpers/nc_upgrade_20261205/make_main_figures.py"
+  },
+  {
+    "project_path": "source code/nc_upgrade_20261205/make_supp_figures.py",
+    "sha256": "184f6349d4910259b0261a40d8ad1553dfb9fe10d854a0be68e4c06d6ee9c124",
+    "code": "helpers/nc_upgrade_20261205/make_supp_figures.py"
+  },
+  {
+    "project_path": "source code/second_paradigm_20261207/make_fig8_and_sfigs.py",
+    "sha256": "8f6fa1eae6c5b0ec8fc7b9d441ce5b61d80cb52f12dd8f56eeef37d834a958c0",
+    "code": "helpers/second_paradigm_20261207/make_fig8_and_sfigs.py"
+  },
+  {
+    "project_path": "data/validation/Fig_3b_cohort_outcomes.tsv",
+    "source_member": "validation/Fig_3b_cohort_outcomes.tsv",
+    "sha256": "57a80e10bb9fc4163d5e5c746f1fc7494dadfc3c25aad00f1a850936a978a778"
+  },
+  {
+    "project_path": "data/validation/Fig_5e_microdissection.tsv",
+    "source_member": "validation/Fig_5e_microdissection.tsv",
+    "sha256": "c375f1650b8cb14accda5f31b7efd2c9254196b3643f2d0618a72db70527f037"
+  },
+  {
+    "project_path": "data/validation/Fig_S20e_other_cohorts.tsv",
+    "source_member": "validation/Fig_S20e_other_cohorts.tsv",
+    "sha256": "c38330a57718a619407394d54e96543d5a79514a1da3d84658fa97a994881846"
+  },
+  {
+    "project_path": "data/validation/Fig_S20f_paired_responses.tsv",
+    "source_member": "validation/Fig_S20f_paired_responses.tsv",
+    "sha256": "e99b6b5cf742f905bcaf15fe5927659f3d492a6420843ec20c4f2c49347bf5c0"
+  }
+]

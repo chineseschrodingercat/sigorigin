@@ -1,0 +1,13 @@
+analysis	predictor	pairs	faithful	auc
+All pairs	tr_bal_leads_univ	1260	629	0.9273001443692223
+All pairs	f_exact	1260	629	0.7206480741951983
+All pairs	R_train_sigorigin	1260	629	0.7868513148181275
+All pairs	share_hat_exact	1260	629	0.9369940463442841
+All pairs	share_hat_nnls	1260	629	0.9089995187692587
+All pairs	share_hat_medratio	1260	629	0.9037034610820385
+Granulocyte-eligible pairs	tr_bal_leads_univ	1170	629	0.9211199891856627
+Granulocyte-eligible pairs	f_exact	1170	629	0.6741754802535492
+Granulocyte-eligible pairs	R_train_sigorigin	1170	629	0.8302663324409546
+Granulocyte-eligible pairs	share_hat_exact	1170	629	0.9295099165709148
+Granulocyte-eligible pairs	share_hat_nnls	1170	629	0.8979955273311803
+Granulocyte-eligible pairs	share_hat_medratio	1170	629	0.9057477614615812

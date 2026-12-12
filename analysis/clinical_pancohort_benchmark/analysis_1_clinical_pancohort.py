@@ -367,7 +367,8 @@ def main():
             df_pat = df_pat.reset_index()
 
         df_eval["study"] = study
-        all_patient_rows.append(df_eval[["study", "patient", "response_class", "os_months", "os_event", *ALL_SETS]])
+        df_eval["Neut_IFN15_for_correlations"] = df_eval["Neut_IFN15_sec"] if study == "Van Allen" else df_eval["Neut_IFN15"]
+        all_patient_rows.append(df_eval[["study", "patient", "response_class", "os_months", "os_event", *ALL_SETS, "Neut_IFN15_for_correlations"]])
         df_pat["study"] = study
         os_sub = df_pat.dropna(subset=["os_months", "os_event"]).copy()
         os_sub = os_sub.loc[os_sub["os_months"] > 0]
